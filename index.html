@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kate Cairns — Speaker · Trainer · Consultant</title>
-  <meta name="description" content="Kate Cairns — Speaker, Trainer and Consultant on Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics. RAEng Visiting Professor at Durham University. FICE, CEng, CEnv." />
-  <meta property="og:title" content="Kate Cairns — Speaker · Trainer · Consultant" />
+  <title>Kate Cairns — Speaker · Trainer · Advocate</title>
+  <meta name="description" content="Kate Cairns — Speaker, Trainer and Advocate on Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics. RAEng Visiting Professor at Durham University. FICE, CEng, CEnv." />
+  <meta property="og:title" content="Kate Cairns — Speaker · Trainer · Advocate" />
   <meta property="og:description" content="Two decades of frontline expertise in sustainability, safety and inclusivity — backed by a personal story that changed European law." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,7 +256,7 @@
       padding-left: max(2.5rem, calc((100vw - 1120px) / 2 + 2.5rem));
     }
     .hero-eyebrow {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em;
+      font-size: clamp(0.75rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: 0.18em;
       text-transform: uppercase; color: var(--green); margin-bottom: 1.75rem;
       display: flex; align-items: center; gap: 0.75rem;
     }
@@ -344,6 +344,8 @@
       flex-shrink: 0; white-space: nowrap;
     }
     .seen-in-logos { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+    .seen-logo-img { height: 36px; width: auto; border-radius: 4px; opacity: 0.75; transition: opacity 0.2s; }
+    .seen-logo-img:hover { opacity: 1; }
     .seen-logo {
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
       text-transform: uppercase; color: #c0c0c0;
@@ -458,7 +460,7 @@
        SPEAKING
     ───────────────────────────────────────── */
     .speaking-meta {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
       margin-top: 3rem; padding-top: 3rem; border-top: 1px solid #ebebeb;
     }
     .speaking-meta-head {
@@ -529,7 +531,7 @@
        IMPACT — SMSM
     ───────────────────────────────────────── */
     .smsm-section { background: var(--charcoal); padding: 100px 0; position: relative; }
-    .smsm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .smsm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 3.5rem; }
     .smsm-text { }
     .smsm-text p { font-size: 0.97rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 1.1rem; }
     .smsm-text p strong { color: var(--white); }
@@ -549,11 +551,15 @@
     .smsm-result:last-child { margin-bottom: 0; }
     .smsm-result-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 6px; }
     .smsm-result p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.55; }
-    .smsm-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .smsm-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .smsm-photos { align-items: stretch; }
     .smsm-photos img {
-      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      width: 100%; height: 480px; object-fit: cover;
       border-radius: 5px;
       transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    }
+    .smsm-photos img:last-child {
+      object-fit: contain; background: #111;
     }
     .smsm-photos img:hover { transform: scale(1.04); box-shadow: 0 16px 48px rgba(0,0,0,0.4); z-index: 2; position: relative; }
 
@@ -608,6 +614,10 @@
     .tc-quote::after  { content: '\201D'; color: var(--green); font-size: 1.8rem; line-height: 0; vertical-align: -0.3em; margin-left: 0.1rem; }
     .tc-attr-name { font-size: 0.88rem; font-weight: 700; color: var(--green); margin-bottom: 0.2rem; }
     .tc-attr-role { font-size: 0.76rem; color: rgba(255,255,255,0.35); }
+    .tc-cat { display: inline-block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.22rem 0.7rem; border-radius: 2rem; margin-bottom: 1.1rem; }
+    .tc-cat--speaking  { background: rgba(106,168,79,0.15);  color: #6aa84f; }
+    .tc-cat--training  { background: rgba(59,130,246,0.15);  color: #60a5fa; }
+    .tc-cat--advocacy  { background: rgba(245,158,11,0.15);  color: #fbbf24; }
     .tc-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
@@ -717,9 +727,10 @@
       .hero-photo::before { background: linear-gradient(to bottom, var(--charcoal) 0%, transparent 30%); }
       .about-grid      { grid-template-columns: 1fr; gap: 3rem; }
       .about-visual    { flex-direction: row; align-items: flex-start; gap: 2rem; }
-      .speaking-meta    { grid-template-columns: 1fr; gap: 2.5rem; }
+      .speaking-meta    { grid-template-columns: 1fr 1fr; gap: 2rem; }
       .stats-grid      { grid-template-columns: repeat(2,1fr); }
-      .smsm-grid       { grid-template-columns: 1fr; gap: 3rem; }
+      .smsm-grid       { grid-template-columns: 1fr; gap: 2.5rem; }
+      .smsm-photos     { grid-template-columns: 1fr; }
       .awards-grid     { grid-template-columns: 1fr 1fr; }
       .testimonials-grid{ grid-template-columns: 1fr; }
       .footer-grid     { grid-template-columns: 1fr 1fr; }
@@ -749,8 +760,7 @@
 <nav id="nav">
   <div class="wrap nav-inner">
     <a href="#" class="nav-logo">
-      <span class="nav-logo-name">Kate Cairns</span>
-      <span class="nav-logo-tag">Cairns Consultancy</span>
+      <img src="images/logo-cc.jpg" alt="Cairns Consultancy" style="height:36px;width:auto;display:block;" />
     </a>
     <ul class="nav-links">
       <li><a href="#about"    data-section="about">About</a></li>
@@ -810,8 +820,8 @@
   <svg class="hero-shape" style="top:30%;left:48%;width:70px;height:70px;opacity:0.04;animation:float 11s ease-in-out infinite;animation-delay:-2s;" viewBox="0 0 70 70"><polygon points="35,4 66,62 4,62" fill="rgba(106,168,79,0.8)" stroke="none"/></svg>
 
   <div class="hero-text">
-    <p class="hero-eyebrow">Speaker &nbsp;·&nbsp; Advisor &nbsp;·&nbsp; Advocate</p>
-    <h1>Engineering<br><em>Change.</em><br>Advancing Safety.</h1>
+    <p class="hero-eyebrow">Speaker &nbsp;<span style="color:var(--green);font-weight:300;padding:0 0.2rem;">|</span>&nbsp; Trainer &nbsp;<span style="color:var(--green);font-weight:300;padding:0 0.2rem;">|</span>&nbsp; Consultant</p>
+    <h1>Engineering<br><em>Change.</em><br>Advancing <em>Safety.</em></h1>
     <p class="hero-desc">Sustainability. Safety. Inclusivity — across Engineering, Construction and Logistics. Two decades of frontline expertise, backed by a personal story that changed European law.</p>
     <div class="hero-actions">
       <a href="#services" class="btn btn--green">Explore Services</a>
@@ -851,6 +861,7 @@
         <span class="seen-logo">London Assembly</span>
         <span class="seen-logo">ITV News</span>
         <span class="seen-logo">LBC 97.3FM</span>
+        <img src="images/logo-clocs.jpg" alt="CLOCS" class="seen-logo-img" title="CLOCS — Construction Logistics and Community Safety" />
       </div>
     </div>
   </div>
@@ -1070,44 +1081,42 @@
       </div>
     </div>
 
-    <!-- Topics + Appearances -->
+    <!-- Appearances — 4 categories -->
     <div class="speaking-meta">
+
       <div>
-        <p class="speaking-meta-head">Speaking Topics</p>
-        <div class="topics-list">
-          <div class="topic-row">
-            <span class="topic-num">01</span>
-            <div class="topic-content"><h4>Sustainability, Net Zero &amp; Active Travel</h4></div>
-          </div>
-          <div class="topic-row">
-            <span class="topic-num">02</span>
-            <div class="topic-content"><h4>HGV Safety &amp; Vulnerable Road Users</h4></div>
-          </div>
-          <div class="topic-row">
-            <span class="topic-num">03</span>
-            <div class="topic-content"><h4>Construction Logistics &amp; CLOCS</h4></div>
-          </div>
-          <div class="topic-row">
-            <span class="topic-num">04</span>
-            <div class="topic-content"><h4>Inclusivity, Diversity &amp; Culture Change</h4></div>
-          </div>
-          <div class="topic-row">
-            <span class="topic-num">05</span>
-            <div class="topic-content"><h4>Leadership, Advocacy &amp; Policy Influence</h4></div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="speaking-meta-head">Selected Appearances</p>
+        <p class="speaking-meta-head">TV &amp; News</p>
         <div class="appearances-list" style="margin-top:0;">
-          <div class="appearance"><span class="app-type">TV</span><span class="app-title">London News — HGV safety &amp; vulnerable road users</span></div>
-          <div class="appearance"><span class="app-type">Radio</span><span class="app-title">LBC 97.3FM — See Me Save Me &amp; road safety</span></div>
-          <div class="appearance"><span class="app-type">Congress</span><span class="app-title">Global Engineering Congress — Keynote address</span></div>
-          <div class="appearance"><span class="app-type">Parliament</span><span class="app-title">House of Commons Transport Select Committee — cited in road safety report</span></div>
-          <div class="appearance"><span class="app-type">Podcast</span><span class="app-title">MPA: Still Our Responsibility — Embedding CLOCS (2026)</span></div>
-          <div class="appearance"><span class="app-type">Podcast</span><span class="app-title">Culture Lab — "We Need Actions, Not Just Words"</span></div>
+          <a class="appearance" href="https://www.itv.com/news/london/2021-03-02/blind-spot-scheme-hopes-to-cut-hgv-deaths-and-injuries-on-londons-road" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">ITV</span><span class="app-title">London News — HGV safety &amp; vulnerable road users ↗</span></a>
         </div>
       </div>
+
+      <div>
+        <p class="speaking-meta-head">Radio</p>
+        <div class="appearances-list" style="margin-top:0;">
+          <div class="appearance"><span class="app-type">LBC</span><span class="app-title">LBC 97.3FM — See Me Save Me &amp; road safety</span></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="speaking-meta-head">Parliament &amp; Events</p>
+        <div class="appearances-list" style="margin-top:0;">
+          <a class="appearance" href="https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Parliament</span><span class="app-title">House of Commons Transport Select Committee — cited in road safety report ↗</span></a>
+          <a class="appearance" href="https://www.ice.org.uk/events/global-engineering-congress-day-three" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Congress</span><span class="app-title">Global Engineering Congress — Keynote address ↗</span></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="speaking-meta-head">Podcasts</p>
+        <div class="appearances-list" style="margin-top:0;">
+          <a class="appearance" href="https://majorprojects.org/resources/still-our-responsibility-embedding-clocs-and-safer-logistics-into-major-projects/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">MPA</span><span class="app-title">Still Our Responsibility — Embedding CLOCS (2026) ↗</span></a>
+          <a class="appearance" href="https://podcasts.apple.com/gb/podcast/episode-3-an-interview-with-kate-cairns-road/id1422738957?i=1000422420465" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">ITT</span><span class="app-title">Interview with Kate Cairns — road safety campaigner ↗</span></a>
+          <a class="appearance" href="https://www.agabajer.com/culture-lab-podcast/we-need-actions-not-just-words-with-kate-cairns/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Culture</span><span class="app-title">"We Need Actions, Not Just Words" ↗</span></a>
+          <a class="appearance" href="https://activetrainingteam.co.uk/insights/episode-5-women-in-construction/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">ATT</span><span class="app-title">Women in Construction — who benefits? ↗</span></a>
+          <a class="appearance" href="https://podcasts.musixmatch.com/podcast/fleet-fyis-a-podcast-by-utilimarc-01hbrnta78y7kvfsfvegpnef7s/episode/the-uk-is-one-of-the-worlds-sustainability-leaders%E2%80%A6will-01hbrnta78y7kvfsfvegpnef9q" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Fleet</span><span class="app-title">The UK as a Sustainability Leader — Fleet FYI ↗</span></a>
+        </div>
+      </div>
+
     </div>
 
     <div style="text-align:center; margin-top:3rem;">
@@ -1118,13 +1127,6 @@
 </section>
 
 <!-- ══════════ PULL QUOTE ══════════ -->
-<div class="pull-quote-section">
-  <div class="wrap">
-    <svg width="36" height="28" viewBox="0 0 36 28" fill="none" style="margin:0 auto 1.5rem;display:block;opacity:0.3;"><path d="M0 28V16.8C0 7.47 5.6 1.87 16.8 0L18.67 2.8C13.07 4.2 9.8 7.47 9.33 12.13H16.8V28H0ZM19.2 28V16.8C19.2 7.47 24.8 1.87 36 0L37.87 2.8C32.27 4.2 29 7.47 28.53 12.13H36V28H19.2Z" fill="white"/></svg>
-    <p class="pull-quote">"Construction has traditionally wreaked havoc on our planet. I wanted to help change that."</p>
-    <p class="pull-quote-attr">Kate Cairns &nbsp;·&nbsp; CLOCS Ambassador &amp; Trainer · CEEQUAL Board Director</p>
-  </div>
-</div>
 
 <!-- ══════════ IMPACT — STATS ══════════ -->
 <div class="impact-stats" id="impact">
@@ -1133,22 +1135,22 @@
     <h2 class="title">Change at Scale</h2>
     <p class="sub" style="margin-bottom:0;">Real outcomes — from legislation to lives saved.</p>
     <div class="stats-grid" style="margin-top:3rem;">
-      <div class="stat-card reveal d1">
+      <a href="https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/" target="_blank" rel="noopener" class="stat-card reveal d1" style="text-decoration:none;cursor:pointer;" title="Source: Road Safety GB">
         <div class="stat-num" data-target="50" data-suffix="%">50%</div>
-        <div class="stat-label">Reduction in HGV deaths and serious injuries in London under the Mayor's lorry safety scheme</div>
-      </div>
-      <div class="stat-card reveal d2">
+        <div class="stat-label">Reduction in HGV deaths and serious injuries in London under the Mayor's lorry safety scheme <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Road Safety GB</span></div>
+      </a>
+      <a href="https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/" target="_blank" rel="noopener" class="stat-card reveal d2" style="text-decoration:none;cursor:pointer;" title="Source: Loughborough University">
         <div class="stat-num">EU</div>
-        <div class="stat-label">Law changed on lorry blind-spot technology — driven by Kate's campaigning and engineering expertise</div>
-      </div>
-      <div class="stat-card reveal d3">
-        <div class="stat-num">Top 50</div>
-        <div class="stat-label">Women in Engineering — The Telegraph / WES, recognising exceptional contribution to the profession</div>
-      </div>
-      <div class="stat-card reveal d4">
-        <div class="stat-num">RAEng</div>
-        <div class="stat-label">Visiting Professor at Durham University — embedding Sustainability &amp; Inclusivity in engineering education</div>
-      </div>
+        <div class="stat-label">Law changed on lorry blind-spot technology — driven by Kate's campaigning and engineering expertise <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Loughborough University</span></div>
+      </a>
+      <a href="https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1" target="_blank" rel="noopener" class="stat-card reveal d3" style="text-decoration:none;cursor:pointer;" title="Source: Motor Transport">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">of fleet managers say drivers feel safer than they did five years ago <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Motor Transport</span></div>
+      </a>
+      <a href="https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1" target="_blank" rel="noopener" class="stat-card reveal d4" style="text-decoration:none;cursor:pointer;" title="Source: Motor Transport">
+        <div class="stat-num">83%</div>
+        <div class="stat-label">said in-cab camera systems helped prevent a serious accident involving one of their drivers <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Motor Transport</span></div>
+      </a>
     </div>
   </div>
 </div>
@@ -1159,13 +1161,15 @@
     <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0 C480,70 960,0 1440,70 L1440,0 Z" fill="#1c1c1c"/></svg>
   </div>
   <div class="wrap">
+    <span class="label" style="color:rgba(255,255,255,0.4);">Campaign Legacy</span>
+    <h2 class="title title--white" style="margin-bottom:2.5rem;">See Me Save Me</h2>
     <div class="smsm-grid">
       <div class="smsm-text reveal left">
-        <span class="label" style="color:rgba(255,255,255,0.4);">Campaign Legacy</span>
-        <h2 class="title title--white">See Me Save Me</h2>
         <p>In 2009, Kate's sister <strong>Eilidh</strong> was killed by an HGV with a blind spot the driver couldn't see past. Kate — a civil engineer with the technical knowledge to understand exactly what had happened and why — refused to accept it was inevitable.</p>
         <p>She founded the <strong>See Me Save Me</strong> campaign to change the law. It worked. EU regulations on HGV blind-spot technology were overhauled, and London introduced the <strong>Direct Vision Standard</strong> — contributing to a <strong style="color:var(--green);">50% reduction</strong> in HGV-related deaths and serious injuries in the capital.</p>
         <p>This campaign is the origin of Kate's expertise — and why she speaks about safety not from a textbook, but from experience.</p>
+      </div>
+      <div class="smsm-text reveal right">
         <div class="smsm-results">
           <div class="smsm-results-label">What the campaign achieved</div>
           <div class="smsm-result"><div class="smsm-result-dot"></div><p>EU law changed — mandatory blind-spot safety technology on HGVs across Europe</p></div>
@@ -1174,10 +1178,10 @@
           <div class="smsm-result"><div class="smsm-result-dot"></div><p>Raised at the London Assembly and cited in Parliamentary reports</p></div>
         </div>
       </div>
-      <div class="smsm-photos reveal right">
-        <img src="images/kate-hgv.png"      alt="Kate demonstrating HGV blind spot" />
-        <img src="images/kate-nce-cover.png" alt="Kate on the cover of New Civil Engineer magazine" />
-      </div>
+    </div>
+    <div class="smsm-photos reveal">
+      <img src="images/kate-hgv.png"      alt="Kate demonstrating HGV blind spot" />
+      <img src="images/kate-nce-cover.png" alt="Kate on the cover of New Civil Engineer magazine" />
     </div>
   </div>
 </section>
@@ -1228,76 +1232,123 @@
     <div class="tc-outer">
       <div class="tc-carousel" id="tcCarousel">
 
-        <div class="tc-slide active">
+        <div class="tc-slide active" data-category="speaking">
+          <span class="tc-cat tc-cat--speaking">Speaking</span>
           <p class="tc-quote">This was one of the most profound and thought-provoking presentations I've ever heard. If you get the chance, listen to her, and learn.</p>
           <div class="tc-attr-name">Malcolm Wilson</div>
           <div class="tc-attr-role">Conference delegate</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="speaking">
+          <span class="tc-cat tc-cat--speaking">Speaking</span>
           <p class="tc-quote">I have never experienced such an impactful and impassioned delivery of such an important message. Kate's presentation had a tangible influence on the room that will hopefully inspire significant improvement in construction logistics safety.</p>
           <div class="tc-attr-name">Matt Sharp</div>
           <div class="tc-attr-role">Chief Digital Officer</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
           <p class="tc-quote">Kate in three words: Clever, conscientious, committed.</p>
           <div class="tc-attr-name">John Holmes</div>
           <div class="tc-attr-role">Principal Lecturer, Northumbria University</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
           <p class="tc-quote">Her combination of compassion and hard evidence makes for a poignant and profound message. I can't imagine anyone who would not be both moved and inspired on hearing her speak. Kate is the 'Go-To Expert' on work-related road risk.</p>
           <div class="tc-attr-name">Dave Algeo</div>
           <div class="tc-attr-role">Wellbeing Speaker &amp; Trainer | Coach</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
           <p class="tc-quote">Kate is a driving force of inspirational change — a super-competent and engaging professional who applies the highest standards of pragmatic professionalism to her work and is always a pleasure to work with.</p>
           <div class="tc-attr-name">Paul Wright</div>
           <div class="tc-attr-role">Health, Safety &amp; Security Director, HS2</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
           <p class="tc-quote">Kate is a brilliant communicator and tireless campaigner.</p>
           <div class="tc-attr-name">Edmund King OBE</div>
           <div class="tc-attr-role">President, The AA</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="speaking">
+          <span class="tc-cat tc-cat--speaking">Speaking</span>
           <p class="tc-quote">She was brilliant, both in style — passionate, witty &amp; down to earth — and in content: inclusion, safety &amp; sustainability. We need more female engineers on stage talking about society and business' most relevant challenges. She's a role model.</p>
           <div class="tc-attr-name">Thimon De Jong</div>
           <div class="tc-attr-role">Keynote Speaker &amp; Author, WHETSTON</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="speaking">
+          <span class="tc-cat tc-cat--speaking">Speaking</span>
           <p class="tc-quote">Kate delivered an expert and thought-provoking keynote. Her passion, knowledge and expertise was evident in her presentation style. Kate speaks with authority and has successfully influenced change in areas of road safety. Her advice and guidance has been invaluable.</p>
           <div class="tc-attr-name">Simon Bradshaw</div>
           <div class="tc-attr-role">Cycling Road Safety Manager, Cycling Scotland</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
           <p class="tc-quote">Kate is knowledgeable and passionate, presenting a compelling case for why work-related road risk should form part of decision-making and risk management. The feedback from my team and suppliers affirms my view of Kate as a valuable, high quality speaker, trainer and advocate.</p>
           <div class="tc-attr-name">Emma Kent</div>
           <div class="tc-attr-role">Managing Director | Civil Engineer | Industry Leader</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
           <p class="tc-quote">Kate is extremely knowledgeable and passionate about her subject and safety. Kate was supportive and engaging with her target audience. I thoroughly recommend her training style.</p>
           <div class="tc-attr-name">Brian Deegan</div>
           <div class="tc-attr-role">Director of Inspections, Active Travel England</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
           <p class="tc-quote">Kate has been instrumental to our achievements. She is wholly committed to her cause and I highly recommend her for speaking, training and constructive challenge to achieve improvements in safety and sustainability.</p>
           <div class="tc-attr-name">Andy Brown</div>
           <div class="tc-attr-role">Operations Director</div>
         </div>
 
-        <div class="tc-slide">
+        <div class="tc-slide" data-category="speaking">
+          <span class="tc-cat tc-cat--speaking">Speaking</span>
           <p class="tc-quote">Her words were both inspiring and challenging. She encouraged us to think about how the construction sector can do more on sustainability, safety and diversity. Delegate feedback shows she really hit the mark.</p>
           <div class="tc-attr-name">Martin Riley</div>
           <div class="tc-attr-role">SVP Climate Performance, Tarmac</div>
+        </div>
+
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
+          <p class="tc-quote">In 2013 Mace launched our Cycle Safety campaign. Kate assisted us with our engagement strategy — she met and spoke with several members of our team from business leaders to managers. Her work is truly amazing; she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address. I believe Kate is not only a leader in this important area, but also an inspiration for women who wish to pursue a career in science, technology and engineering.</p>
+          <div class="tc-attr-name">Mark Reynolds</div>
+          <div class="tc-attr-role">CEO, Mace</div>
+        </div>
+
+        <div class="tc-slide" data-category="training">
+          <span class="tc-cat tc-cat--training">Training</span>
+          <p class="tc-quote">I have worked with Kate through the CLOCS. She is extremely motivated, driven and professional. She successfully engages with people at all levels from all parties to achieve concrete improvements. Kate has taken cycling and VRU safety to an entirely different level. She is 'The' go to person on VRU and road safety consultation and peer review.</p>
+          <div class="tc-attr-name">Catherine Beeckmans</div>
+          <div class="tc-attr-role">H&amp;S Manager, Thames Tideway</div>
+        </div>
+
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
+          <p class="tc-quote">Kate's work on cycle safety has had a profound impact. She moved cycle safety into the mainstream and made politicians of all persuasions take it seriously. Because of the high profile she brought, EU law was changed. HGVs across Europe will look different and be safer because of her work.</p>
+          <div class="tc-attr-name">Fiona Hall MEP</div>
+          <div class="tc-attr-role">MEP, Strasbourg</div>
+        </div>
+
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
+          <p class="tc-quote">Kate has made an invaluable contribution to making HGVs and lorries safer; her obvious commitment to this cause was a major reason behind the success of bringing the concern of these dangerous vehicles to the attention of Brussels and the EU institutions.</p>
+          <div class="tc-attr-name">Ceri Woolsgrove</div>
+          <div class="tc-attr-role">Policy Officer, European Cyclists' Federation, Brussels</div>
+        </div>
+
+        <div class="tc-slide" data-category="advocacy">
+          <span class="tc-cat tc-cat--advocacy">Advocacy</span>
+          <p class="tc-quote">Kate has been extremely effective in raising the awareness of local and national politicians and policy makers. She has challenged influencers and decision makers at every level. She presents a highly professional and compelling case for change and this is evidenced by reference to her campaign in debates in both Houses of Parliament.</p>
+          <div class="tc-attr-name">Jenny Jones</div>
+          <div class="tc-attr-role">Baroness of Moulescombe</div>
         </div>
 
       </div><!-- /tc-carousel -->
@@ -1386,7 +1437,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand-name">Kate Cairns &nbsp;<span>|</span>&nbsp; Cairns Consultancy</div>
+        <img src="images/logo-cc.jpg" alt="Cairns Consultancy" style="height:44px;width:auto;opacity:0.85;margin-bottom:1rem;display:block;" />
         <p class="footer-tagline">
           Advancing Sustainability · Safety · Inclusivity<br>
           in Engineering · Construction · Logistics
@@ -1523,13 +1574,15 @@
 
   // ── Testimonial carousel ──
   (function(){
-    const slides = Array.from(document.querySelectorAll('.tc-slide'));
-    const bar    = document.getElementById('tcBar');
-    const count  = document.getElementById('tcCount');
+    const slides   = Array.from(document.querySelectorAll('.tc-slide'));
+    const carousel = document.querySelector('.tc-carousel');
+    const bar      = document.getElementById('tcBar');
+    const count    = document.getElementById('tcCount');
     const pauseBtn = document.getElementById('tcPause');
     const prevBtn  = document.getElementById('tcPrev');
     const nextBtn  = document.getElementById('tcNext');
     if (!slides.length) return;
+    const CAT_COLORS = { speaking: '#6aa84f', training: '#60a5fa', advocacy: '#fbbf24' };
     const DUR = 7000;
     let cur = 0, paused = false, rafId = null, ts0 = null;
     function show(n) {
@@ -1537,6 +1590,8 @@
       cur = ((n % slides.length) + slides.length) % slides.length;
       slides[cur].classList.add('active');
       if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
+      if (carousel) carousel.style.borderLeftColor = CAT_COLORS[slides[cur].dataset.category] || CAT_COLORS.speaking;
+      if (bar) bar.style.background = CAT_COLORS[slides[cur].dataset.category] || CAT_COLORS.speaking;
       ts0 = null;
       if (bar) bar.style.width = '0%';
     }
