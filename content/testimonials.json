@@ -1,0 +1,142 @@
+{
+  "hero": {
+    "kicker": "Testimonials",
+    "heading": "What people say about Kate.",
+    "intro": "Chief executives, regulators, politicians and conference delegates on Kate’s keynotes, training and campaigning.",
+    "button": "Book Kate",
+    "link": "Watch Kate speak"
+  },
+  "testimonials": {
+    "items": [
+      {
+        "quote": "This was one of the most profound and thought-provoking presentations I’ve ever heard. If you get the chance, listen to her, and learn.",
+        "name": "Malcolm Wilson",
+        "role": "Conference delegate",
+        "type": "speaking"
+      },
+      {
+        "quote": "In 2013 Mace launched our Cycle Safety campaign. Kate assisted us with our engagement strategy — she met and spoke with several members of our team from business leaders to managers. Her work is truly amazing; she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address. I believe Kate is not only a leader in this important area, but also an inspiration for women who wish to pursue a career in science, technology and engineering.",
+        "name": "Mark Reynolds",
+        "role": "CEO, Mace",
+        "type": "training"
+      },
+      {
+        "quote": "Kate’s work on cycle safety has had a profound impact. She moved cycle safety into the mainstream and made politicians of all persuasions take it seriously. Because of the high profile she brought, EU law was changed. HGVs across Europe will look different and be safer because of her work.",
+        "name": "Fiona Hall MEP",
+        "role": "MEP, Strasbourg",
+        "type": "campaigning"
+      },
+      {
+        "quote": "Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.",
+        "name": "Grant Mobbs",
+        "role": "Strategy & BD Director, Ferrovial",
+        "type": "advisory"
+      },
+      {
+        "quote": "I have never experienced such an impactful and impassioned delivery of such an important message. Kate’s presentation had a tangible influence on the room that will hopefully inspire significant improvement in construction logistics safety.",
+        "name": "Matt Sharp",
+        "role": "Chief Digital Officer",
+        "type": "speaking"
+      },
+      {
+        "quote": "Kate is a brilliant communicator and tireless campaigner.",
+        "name": "Edmund King OBE",
+        "role": "President, The AA",
+        "type": "campaigning"
+      },
+      {
+        "quote": "Thank you for your inspiring presentation. Your story highlights why this work is so important. I would like to thank you for your on-going personal commitment to this groundbreaking initiative.",
+        "name": "Peter Hendy",
+        "role": "Commissioner, Transport for London",
+        "type": "speaking"
+      },
+      {
+        "quote": "Kate is a driving force of inspirational change — a super-competent and engaging professional who applies the highest standards of pragmatic professionalism to her work and is always a pleasure to work with.",
+        "name": "Paul Wright",
+        "role": "Health, Safety & Security Director, HS2",
+        "type": "training"
+      },
+      {
+        "quote": "She was brilliant, both in style — passionate, witty & down to earth — and in content: inclusion, safety & sustainability. We need more female engineers on stage talking about society and business’ most relevant challenges. She’s a role model.",
+        "name": "Thimon De Jong",
+        "role": "Keynote Speaker & Author, WHETSTON",
+        "type": "speaking"
+      },
+      {
+        "quote": "Kate has worked with my team to deliver training and awareness sessions on several occasions, including a session to 80 people from our key supplier framework. A valuable, high-quality speaker, trainer and advocate.",
+        "name": "Emma Kent",
+        "role": "Managing Director, MPS",
+        "type": "training"
+      },
+      {
+        "quote": "I have worked with Kate through the CLOCS. She is extremely motivated, driven and professional. She successfully engages with people at all levels from all parties to achieve concrete improvements. Kate has taken cycling and VRU safety to an entirely different level. She is ’The’ go to person on VRU and road safety consultation and peer review.",
+        "name": "Catherine Beeckmans",
+        "role": "H&S Manager, Thames Tideway",
+        "type": "training"
+      },
+      {
+        "quote": "Kate has been extremely effective in raising the awareness of local and national politicians and policy makers. She has challenged influencers and decision makers at every level. She presents a highly professional and compelling case for change and this is evidenced by reference to her campaign in debates in both Houses of Parliament.",
+        "name": "Jenny Jones",
+        "role": "Baroness Jones of Moulsecoomb",
+        "type": "campaigning"
+      },
+      {
+        "quote": "Kate delivered an expert and thought-provoking keynote. Her passion, knowledge and expertise was evident in her presentation style. Kate speaks with authority and has successfully influenced change in areas of road safety. Her advice and guidance has been invaluable.",
+        "name": "Simon Bradshaw",
+        "role": "Cycling Road Safety Manager, Cycling Scotland",
+        "type": "speaking"
+      },
+      {
+        "quote": "Kate is a leader in road safety and engineering — if I were to call on expert advice again, Kate’s name would be at the top of the list.",
+        "name": "Brian Deegan",
+        "role": "Director of Inspections, Active Travel England",
+        "type": "advisory"
+      },
+      {
+        "quote": "The insights that you delivered gave some real food for thought and the feedback I received from staff was very positive. Thank you for your contribution, it was a key element in making the day the success that it was.",
+        "name": "Ian Prosser",
+        "role": "HM Chief Inspector of Railways, ORR",
+        "type": "speaking"
+      },
+      {
+        "quote": "Kate has made an invaluable contribution to making HGVs and lorries safer; her obvious commitment to this cause was a major reason behind the success of bringing the concern of these dangerous vehicles to the attention of Brussels and the EU institutions.",
+        "name": "Ceri Woolsgrove",
+        "role": "Policy Officer, European Cyclists' Federation, Brussels",
+        "type": "campaigning"
+      },
+      {
+        "quote": "Her words were both inspiring and challenging. She encouraged us to think about how the construction sector can do more on sustainability, safety and diversity. Delegate feedback shows she really hit the mark.",
+        "name": "Martin Riley",
+        "role": "SVP Climate Performance, Tarmac",
+        "type": "speaking"
+      },
+      {
+        "quote": "Her combination of compassion and hard evidence makes for a poignant and profound message. I can’t imagine anyone who would not be both moved and inspired on hearing her speak. Kate is the ’Go-To Expert’ on work-related road risk.",
+        "name": "Dave Algeo",
+        "role": "Wellbeing Speaker & Trainer | Coach",
+        "type": "campaigning"
+      },
+      {
+        "quote": "Kate has been instrumental to our achievements. She is wholly committed to her cause and I highly recommend her for speaking, training and constructive challenge to achieve improvements in safety and sustainability.",
+        "name": "Andy Brown",
+        "role": "Operations Director",
+        "type": "training"
+      },
+      {
+        "quote": "Kate in three words: Clever, conscientious, committed.",
+        "name": "John Holmes",
+        "role": "Principal Lecturer, Northumbria University",
+        "type": "training"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Work with Kate.",
+    "text": "Keynotes, workshops and advisory support for organisations serious about safety, sustainability and inclusion.",
+    "button": "Get in touch"
+  },
+  "seo": {
+    "title": "Testimonials · Kate Cairns",
+    "description": "What chief executives, regulators, politicians and delegates say about Kate Cairns as a keynote speaker, trainer and campaigner."
+  }
+}

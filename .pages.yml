@@ -259,6 +259,7 @@ content:
                     - { value: speaking, label: Speaking }
                     - { value: training, label: Training }
                     - { value: advisory, label: Advisory }
+                    - { value: campaigning, label: Campaigning }
       - name: cta
         component: bottom_box
       - name: seo
@@ -662,6 +663,112 @@ content:
               - name: description
                 label: Description
                 type: text
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Media ───────────────────────────────────────────────────────────────────
+  - name: media
+    label: Media page
+    icon: News
+    type: file
+    path: content/media.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: groups
+        label: Sections
+        description: Each section is a heading with a list of links. Use Add for a new section, and drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{heading}'
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text under the heading (optional)
+            type: text
+          - name: items
+            label: Links
+            description: Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: source
+                label: Where it was published
+                description: Shown small above the title, such as New Civil Engineer.
+                type: string
+                required: true
+              - name: note
+                label: Smaller text under the title (optional)
+                type: string
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Testimonials ────────────────────────────────────────────────────────────
+  - name: testimonials
+    label: Testimonials page
+    icon: MessageMultiple01
+    type: file
+    path: content/testimonials.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: testimonials
+        label: Testimonials
+        type: object
+        fields:
+          - name: items
+            label: Testimonials
+            description: They fill the page down each column in this order. Use Add to put in a new one, and drag to reorder. The homepage has its own shorter list.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name}'
+            fields:
+              - name: quote
+                label: What they said
+                type: text
+                required: true
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: role
+                label: Job title and organisation
+                type: string
+              - name: type
+                label: Label on the testimonial
+                type: select
+                default: speaking
+                options:
+                  values:
+                    - { value: speaking, label: Speaking }
+                    - { value: training, label: Training }
+                    - { value: advisory, label: Advisory }
+                    - { value: campaigning, label: Campaigning }
       - name: cta
         component: bottom_box
       - name: seo

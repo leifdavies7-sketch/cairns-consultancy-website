@@ -219,7 +219,7 @@ GLOBE = svg('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20
 SERVICE_ICONS = {"inspire": MIC, "align": COMPASS, "embed": TARGET}
 CREDENTIAL_ICONS = {"star": STAR, "badge": BADGE, "leaf": LEAF, "people": USERS, "graduation": CAP,
                     "building": BUILDING, "layers": LAYERS, "truck": TRUCK, "award": AWARD}
-TESTIMONIAL_TYPES = {"training": "Training", "advisory": "Advisory", "speaking": "Speaking"}
+TESTIMONIAL_TYPES = {"training": "Training", "advisory": "Advisory", "speaking": "Speaking", "campaigning": "Campaigning"}
 
 PILLARS = f"""<div class="pillars{{center}}">
             <span class="pillars-label">Across three pillars</span>
@@ -230,7 +230,8 @@ PILLARS = f"""<div class="pillars{{center}}">
             </span>
           </div>"""
 
-NAV = [("about", "About"), ("services", "Services"), ("speaking", "Speaking"), ("impact", "Impact")]
+NAV = [("about", "About"), ("services", "Services"), ("speaking", "Speaking"), ("impact", "Impact"),
+       ("media", "Media"), ("testimonials", "Testimonials")]
 
 
 # ── Shared parts ─────────────────────────────────────────────────────────────
@@ -335,10 +336,11 @@ def footer(b, home, float_cta=True):
           <p class="footer-head">Explore</p>
           <ul>
             <li><a href="{b}about">About Kate</a></li>
-            <li><a href="{b}speaking">Speaking &amp; Media</a></li>
+            <li><a href="{b}speaking">Speaking</a></li>
+            <li><a href="{b}media">Media &amp; Publications</a></li>
             <li><a href="{b}impact">Impact</a></li>
             <li><a href="{b}impact#awards">Awards</a></li>
-            <li><a href="{home}#testimonials">Testimonials</a></li>
+            <li><a href="{b}testimonials">Testimonials</a></li>
           </ul>
         </div>
         <div class="footer-col footer-contact">
@@ -609,6 +611,7 @@ def home_page():
             <span class="tc-count">1 / {len(items)}</span>
           </div>
         </div>
+        <a class="link-arrow tc-more reveal" href="testimonials">Read all testimonials {ARROW}</a>
       </div>
     </section>
 """
@@ -818,16 +821,19 @@ def speaking_page():
 
 {video_html}
     <!-- ═════════════ PODCASTS & WEBINARS ═════════════ -->
-    <section class="section bg-white" aria-labelledby="media-title">
+    <section class="section bg-white" id="podcasts" aria-labelledby="media-title">
       <div class="container split">
         <div class="split-head reveal">
           <p class="kicker">{t(media['kicker'])}</p>
           <h2 id="media-title">{t(media['heading'])}</h2>
           {opt('p', media['intro'])}
         </div>
-        <ul class="media-list reveal d1">
+        <div class="reveal d1">
+          <ul class="media-list">
 {items}
-        </ul>
+          </ul>
+          <a class="link-arrow media-more" href="media">Press coverage, articles &amp; interviews {ARROW}</a>
+        </div>
       </div>
     </section>
 
@@ -931,6 +937,83 @@ def impact_page():
     out += footer(b, home)
     return out
 
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  TESTIMONIALS
+# ══════════════════════════════════════════════════════════════════════════════
+def testimonials_page():
+    b, home = "", "./"
+    p = load("testimonials")
+    seo, hero = p["seo"], p["hero"]
+    out = head(b, seo["title"], seo["description"])
+    out += header(b, "testimonials", home)
+    out += page_hero(hero, actions(hero, "contact", "speaking#videos"),
+                     ("kate-global-engineering-congress.webp", "Kate Cairns giving a keynote at the Global Engineering Congress", 1366, 768, "72% 40%"))
+    cards = []
+    for item in p["testimonials"]["items"]:
+        kind = plain(item["type"]) or "speaking"
+        role = f'<span class="quote-role">{t(item["role"])}</span>' if plain(item["role"]) else ""
+        cards.append(f"""          <figure class="quote-card reveal">
+            <span class="tc-cat">{t(TESTIMONIAL_TYPES.get(kind, kind.title()))}</span>
+            <blockquote>{t(item['quote'])}</blockquote>
+            <figcaption><span class="quote-name">{t(item['name'])}</span>{role}</figcaption>
+          </figure>""")
+    cards = "\n".join(cards)
+    out += f"""
+    <!-- ═════════════ ALL TESTIMONIALS ═════════════ -->
+    <section class="section bg-paper" aria-label="Testimonials">
+      <div class="container">
+        <div class="quote-grid">
+{cards}
+        </div>
+      </div>
+    </section>
+"""
+    out += cta_band(p["cta"], "contact")
+    out += footer(b, home)
+    return out
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  MEDIA
+# ══════════════════════════════════════════════════════════════════════════════
+def media_page():
+    b, home = "", "./"
+    p = load("media")
+    seo, hero = p["seo"], p["hero"]
+    out = head(b, seo["title"], seo["description"])
+    out += header(b, "media", home)
+    out += page_hero(hero, actions(hero, "contact", "speaking#podcasts"),
+                     ("kate-nce-cover.webp", "Kate Cairns on the cover of New Civil Engineer magazine", 1000, 1370, "50% 30%"))
+    for g, group in enumerate(p["groups"]):
+        rows = []
+        for m in group["items"]:
+            url = web(m["url"])
+            if not url:
+                continue
+            note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
+            rows.append(f"""            <li><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-source">{t(m['source'])}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}</span></a></li>""")
+        if not rows:
+            continue
+        rows = "\n".join(rows)
+        bg = "bg-white" if g % 2 == 0 else "bg-paper"
+        out += f"""
+    <!-- ═════════════ {plain(group['heading']).upper()} ═════════════ -->
+    <section class="section {bg}" aria-labelledby="media-{g}">
+      <div class="container split">
+        <div class="split-head reveal">
+          <h2 id="media-{g}">{t(group['heading'])}</h2>
+          {opt('p', group['intro'])}
+        </div>
+        <ul class="press-list reveal d1">
+{rows}
+        </ul>
+      </div>
+    </section>
+"""
+    out += cta_band(p["cta"], "contact")
+    out += footer(b, home)
+    return out
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  CONTACT
@@ -1086,6 +1169,8 @@ PAGES = {
     "services.html": services_page,
     "speaking.html": speaking_page,
     "impact.html": impact_page,
+    "media.html": media_page,
+    "testimonials.html": testimonials_page,
     "contact.html": contact_page,
     "privacy.html": privacy_page,
     "404.html": not_found_page,

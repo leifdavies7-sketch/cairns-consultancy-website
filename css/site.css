@@ -226,7 +226,7 @@ html.menu-open .float-cta { opacity: 0; pointer-events: none; }
 .site-header.is-scrolled { box-shadow: 0 10px 30px -18px rgba(38, 46, 51, 0.35); }
 .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: block; flex-shrink: 0; }
-.brand img { height: 40px; width: auto; mix-blend-mode: multiply; }
+.brand img { height: 40px; width: auto; }
 .main-nav { margin-left: auto; }
 .main-nav ul { display: flex; align-items: center; gap: clamp(1.4rem, 2.6vw, 2.5rem); }
 .main-nav a {
@@ -447,7 +447,7 @@ html.menu-open { overflow: hidden; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; font-size: 0.95rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; }
-.footer-brand img { height: 42px; width: auto; mix-blend-mode: multiply; }
+.footer-brand img { height: 42px; width: auto; }
 .footer-tagline { margin-top: 1.1rem; max-width: 22rem; color: var(--muted); line-height: 1.6; }
 .footer-head { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 1.1rem; }
 .footer-col ul { display: grid; gap: 0.65rem; }
@@ -560,6 +560,37 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   pointer-events: none;
 }
 
+.media-more { margin-top: 1.75rem; }
+
+/* ---------- Media page ---------- */
+.press-list { border-top: 1px solid var(--line-accent); }
+.press-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "source go" "title go"; column-gap: 1.5rem; row-gap: 0.3rem; align-items: center;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+}
+.press-source { grid-area: source; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-ink); }
+.press-title { grid-area: title; font-size: 1.08rem; color: var(--charcoal); line-height: 1.45; transition: color 0.2s; }
+.press-title small { display: block; margin-top: 0.15rem; font-size: 0.9rem; color: var(--muted); }
+.press-item .media-go { grid-area: go; }
+a.press-item:hover .press-title { color: var(--green-ink); }
+a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--green-ink); }
+
+/* ---------- Testimonials page ---------- */
+.quote-grid { columns: 3 20rem; column-gap: 1.5rem; }
+.quote-card {
+  break-inside: avoid; margin: 0 0 1.5rem; padding: 1.9rem 1.8rem 1.7rem;
+  background: var(--white); border-top: 3px solid var(--green);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.35);
+}
+.quote-card blockquote { margin-top: 1.1rem; font-size: 1.08rem; line-height: 1.6; font-style: italic; color: var(--charcoal); }
+.quote-card blockquote::before { content: "\201C"; }
+.quote-card blockquote::after { content: "\201D"; }
+.quote-card figcaption { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.quote-name, .quote-role { display: block; }
+.quote-name { font-weight: 600; color: var(--charcoal); line-height: 1.35; }
+.quote-role { font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.tc-more { grid-column: 2; margin-top: -0.5rem; }
+
 /* ---------- Impact page ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-accent); border-bottom: 1px solid var(--line-accent); }
 .stat { display: flex; flex-direction: column; padding: 2.4rem 1.75rem 2rem; border-left: 1px solid var(--line); transition: background-color 0.3s; }
@@ -655,6 +686,7 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 
   .offerings { grid-template-columns: 1fr; gap: 2.75rem; max-width: 36rem; }
   .feature, .split, .testimonials, .smsm, .contact-grid { grid-template-columns: 1fr; }
+  .tc-more { grid-column: 1; margin-top: 0; }
   .feature-media { max-width: 30rem; }
   .press-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 

@@ -1,0 +1,205 @@
+{
+  "hero": {
+    "kicker": "Media",
+    "heading": "In the news, in print, on record.",
+    "intro": "Coverage of Kate’s campaigning and expertise — from Parliament and the European Union to the trade press.",
+    "button": "Media enquiries",
+    "link": "Podcasts & webinars"
+  },
+  "groups": [
+    {
+      "heading": "Proof of impact",
+      "intro": "Kate’s work on lorry safety, in Parliament, at City Hall and in the press.",
+      "items": [
+        {
+          "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
+          "source": "UK Parliament",
+          "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf",
+          "note": "Page 20"
+        },
+        {
+          "title": "See Me Save Me campaign: question to the Mayor",
+          "source": "London Assembly",
+          "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/see-me-save-me-campaign"
+        },
+        {
+          "title": "Vital piece in the jigsaw of lorry blind-spot reduction legislation falls into place",
+          "source": "European Cyclists’ Federation",
+          "url": "https://www.ecf.com/en/news/vital-piece-in-the-jigsaw-of-lorry-blind-spot-reduction-legislation-falls-into-place/",
+          "note": "How Kate helped change EU law"
+        },
+        {
+          "title": "Research leads to Europe-wide safety changes",
+          "source": "Loughborough University",
+          "url": "https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/"
+        },
+        {
+          "title": "Northumberland campaigner helps change the law",
+          "source": "Chronicle Live",
+          "url": "https://www.chroniclelive.co.uk/news/north-east-news/northumberland-campaigner-helps-change-law-27753288"
+        },
+        {
+          "title": "Family support adoption of new safety standards",
+          "source": "Northumberland Gazette",
+          "url": "https://www.northumberlandgazette.co.uk/news/family-support-adoption-of-new-safety-standards-404340"
+        },
+        {
+          "title": "HGV safety and accident prevention",
+          "source": "New Civil Engineer",
+          "url": "https://www.newcivilengineer.com/archive/safety-hgv-accident-prevention-09-10-2018/",
+          "note": "Kate quoted in the trade press"
+        },
+        {
+          "title": "The evolution of CLOCS",
+          "source": "Standards Compliance Magazine",
+          "url": "https://issuu.com/cvmp/docs/standards_compliance_magazine_issue_no_3?fr=sM2EwMzgzNzY1NTc",
+          "note": "Page 15"
+        },
+        {
+          "title": "Vulnerable road user deaths and serious injuries with HGVs fall 50% under the Mayor’s lorry safety scheme",
+          "source": "Wired-Gov",
+          "url": "https://www.wired-gov.net/wg/news.nsf/articles/Vulnerable+Road+Users+deaths+and+serious+injuries+in+collisions+with+HGVs+fall+50+per+cent+under+Mayors+lorry+safety+scheme+17112025160500?open"
+        },
+        {
+          "title": "Fewer deaths since the crackdown on HGVs",
+          "source": "Yahoo News",
+          "url": "https://uk.news.yahoo.com/fewer-deaths-since-crackdown-hgv-160055825.html"
+        },
+        {
+          "title": "HGV safety scheme protecting vulnerable road users in London",
+          "source": "Road Safety GB",
+          "url": "https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/"
+        },
+        {
+          "title": "Mandating vehicle safety technologies in GB type approval",
+          "source": "GOV.UK",
+          "url": "https://www.gov.uk/government/consultations/mandating-vehicle-safety-technologies-in-gb-type-approval",
+          "note": "UK Government consultation on the EU measures Kate campaigned for"
+        }
+      ]
+    },
+    {
+      "heading": "Articles & publications",
+      "intro": "Blogs and peer-reviewed papers by Kate on road risk, active travel, sustainability and inclusion.",
+      "items": [
+        {
+          "title": "Engineers: deterring active travel or designing out road risk?",
+          "source": "ICE blog",
+          "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/engineers-deterring-active-travel-or-designing-out-road-risk"
+        },
+        {
+          "title": "Building safer cities: how CLOCS is reducing construction-related road risk",
+          "source": "Major Projects Association",
+          "url": "https://majorprojects.org/blog/building-safer-cities-how-clocs-is-reducing-construction-related-road-risk/"
+        },
+        {
+          "title": "Civil engineers urged to facilitate active travel",
+          "source": "ICE Proceedings — Civil Engineering",
+          "url": "https://www.emerald.com/jcien/article-abstract/169/4/149/393779/Civil-engineers-urged-to-facilitate-active-travel"
+        },
+        {
+          "title": "Briefing: Active travel — a review of ICE",
+          "source": "ICE Proceedings — Transport",
+          "url": "https://www.emerald.com/jtran/article-abstract/170/1/3/441849/Briefing-Active-travel-a-review-of-ICE"
+        },
+        {
+          "title": "Psychological factors to motivate sustainable behaviour",
+          "source": "ICE Proceedings — Urban Design and Planning",
+          "url": "https://www.emerald.com/jurdp/article-abstract/167/4/165/412499/Psychological-factors-to-motivate-sustainable"
+        },
+        {
+          "title": "Why we need to talk about race",
+          "source": "ICE blog",
+          "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/why-we-need-to-talk-about-race"
+        },
+        {
+          "title": "The sector needs to work together to address sexual harassment",
+          "source": "ICE blog",
+          "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/sector-needs-to-work-together-to-address-sexual-harassment"
+        },
+        {
+          "title": "Sexual harassment in the workplace",
+          "source": "ICE",
+          "url": "https://www.ice.org.uk/download-centre/sexual-harassment-in-the-workplace"
+        },
+        {
+          "title": "Redressing the balance: women engineers",
+          "source": "Building",
+          "url": "https://www.building.co.uk/focus/redressing-the-balance-women-engineers/5085948.article"
+        }
+      ]
+    },
+    {
+      "heading": "Awards coverage",
+      "intro": "",
+      "items": [
+        {
+          "title": "Top 50 Women in Engineering 2018",
+          "source": "The Telegraph / WES",
+          "url": "https://en.wikipedia.org/wiki/Top_50_Influential_Women_in_Engineering#2018_Winners_(Theme:_Returners_and_Transferrers)"
+        },
+        {
+          "title": "Announcing the Top 50 Women in Engineering (WE50) 2018",
+          "source": "P&CT",
+          "url": "https://www.pandct.com/news/announcing-the-top-50-women-in-engineering-we50-2018/"
+        },
+        {
+          "title": "Engineers honoured in Recognising Women in Engineering awards",
+          "source": "New Civil Engineer",
+          "url": "https://www.newcivilengineer.com/latest/engineers-honoured-recognising-women-engineering-awards-24-06-2019/"
+        },
+        {
+          "title": "Northumberland engineer scoops prestigious prize",
+          "source": "NE Connected",
+          "url": "https://neconnected.co.uk/northumberland-engineer-scoops-prestigious-prize/"
+        },
+        {
+          "title": "Kate is commended at glitzy ceremony",
+          "source": "Northumberland Gazette",
+          "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851",
+          "note": "Northern Power Women awards"
+        }
+      ]
+    },
+    {
+      "heading": "Profiles & interviews",
+      "intro": "",
+      "items": [
+        {
+          "title": "An interview with Kate Cairns",
+          "source": "CLOCS",
+          "url": "https://clocs.org.uk/an-interview-with-kate-cairns/"
+        },
+        {
+          "title": "International Women’s Day: an interview with Kate Cairns",
+          "source": "CLOCS Australia",
+          "url": "https://clocs-a.org.au/international-womens-day-an-interview-with-kate-cairns/"
+        },
+        {
+          "title": "Meet the engineers: Kate Cairns",
+          "source": "Institution of Civil Engineers",
+          "url": "https://www.ice.org.uk/what-is-civil-engineering/meet-the-engineers/kate-cairns"
+        },
+        {
+          "title": "CEnv profile: Kate Cairns",
+          "source": "Society for the Environment",
+          "url": "https://socenv.org.uk/resource/cenv-profile-kate-cairns/"
+        },
+        {
+          "title": "European speaker profile",
+          "source": "Brussels Binder",
+          "url": "https://experts.brusselsbinder.org/user/ktc0072/"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Media enquiries.",
+    "text": "Kate is an experienced interviewee on TV, radio and in print, on road safety, construction logistics, sustainability and inclusion.",
+    "button": "Contact Kate"
+  },
+  "seo": {
+    "title": "Media & Publications · Kate Cairns",
+    "description": "Press coverage, publications, awards and interviews: Kate Cairns on lorry safety, EU law, active travel, sustainability and inclusion in engineering."
+  }
+}
