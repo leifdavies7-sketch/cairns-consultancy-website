@@ -112,6 +112,10 @@ strong { font-weight: 600; color: var(--charcoal); }
 .section-head.center { text-align: center; }
 .section-head p { margin-top: 1.25rem; }
 .on-dark .section-head p { color: rgba(255, 255, 255, 0.8); }
+/* Headings kept on one line (Inspire → Align → Embed): the text shrinks to fit narrow screens instead of wrapping */
+.one-line { white-space: nowrap; font-size: min(clamp(2rem, 1.35rem + 2.1vw, 3.1rem), calc((100vw - 2 * var(--gutter)) / 12.5)); }
+.arw { color: var(--green); }
+.on-dark .arw { color: var(--green-light); }
 .prose p + p { margin-top: 1.15rem; }
 .prose .link-arrow { margin-top: 1.6rem; }
 .section--flush-bottom { padding-bottom: 0; }
@@ -264,13 +268,16 @@ html.menu-open { overflow: hidden; }
   box-shadow: 0 34px 60px -28px rgba(0, 0, 0, 0.6);
 }
 .hero-quote {
-  position: absolute; left: -2.75rem; bottom: 2.25rem; z-index: 2; max-width: 16.5rem;
+  position: absolute; left: -2.75rem; bottom: -1.75rem; z-index: 2; max-width: 21rem;
   background: var(--white); color: var(--charcoal);
-  padding: 1.05rem 1.25rem 1.1rem;
+  padding: 1.2rem 1.4rem 1.15rem;
   border-left: 3px solid var(--green);
-  font-size: 0.93rem; line-height: 1.5; font-style: italic;
   box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.55);
 }
+.hero-quote-text { display: block; font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.hero-quote-by { display: block; margin-top: 0.85rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-ink); }
+.hero-quote-role { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--muted); }
+.nowrap { white-space: nowrap; }
 
 /* Smaller hero for inner pages */
 .hero--page { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem); }
@@ -297,6 +304,7 @@ html.menu-open { overflow: hidden; }
 .pillars.center { justify-content: center; }
 .section-head .pillars { margin-top: 2rem; }
 .pillars-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-right: 0.5rem; }
+.chips { display: flex; flex-wrap: nowrap; gap: 0.75rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 0.55rem;
   padding: 0.55rem 1.15rem 0.55rem 0.9rem; border-radius: 100px;
@@ -593,6 +601,14 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   .hero-actions .btn { width: 100%; }
   .hero-badges { flex-direction: column; gap: 0.75rem; }
   .hero-quote { position: relative; right: auto; bottom: auto; left: 0; margin-top: 2.25rem; max-width: none; }
+
+  .pillars { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+  .pillars.center { align-items: center; }
+  .pillars-label { margin-right: 0; }
+  /* The three chips always share one row: they scale down with the screen width */
+  .chips { gap: 0.5em; font-size: min(0.85rem, calc((100vw - 2 * var(--gutter)) / 26)); }
+  .chip { gap: 0.4em; padding: 0.5em 0.85em 0.5em 0.6em; font-size: 1em; }
+  .chip svg { width: 1.15em; height: 1.15em; }
 
   .rows > li { grid-template-columns: 3rem minmax(0, 1fr); }
   .rows > li p { grid-column: 2; }
