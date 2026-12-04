@@ -1,20 +1,21 @@
 /* ==========================================================================
    Cairns Consultancy — shared styles for every page
    Brand colours are sampled from Kate's logo:
-     green #26983F (C80 Y100 K20) · light green #8DC63F (C50 Y100) · charcoal #43515A (C20 K80)
+     green #03953F (C80 Y100 K20) · light green #8DC63F (C50 Y100) · charcoal #42515A (C20 K80)
+     — exact values from Kate's banner (print) and her designer's slide deck (screen)
    Light green is used for accents on charcoal; green for accents on white.
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
 :root {
-  --green:        #26983F;
-  --green-ink:    #1F7F34;   /* small green text and buttons on light backgrounds (readable contrast) */
-  --green-deep:   #196B2B;   /* hover */
+  --green:        #03953F;
+  --green-ink:    #027E35;   /* small green text and buttons on light backgrounds (readable contrast) */
+  --green-deep:   #016A2C;   /* hover */
   --green-light:  #8DC63F;   /* accents on dark backgrounds */
   --green-light-2:#A2D45F;   /* hover */
   --green-pale:   #EEF6E5;
 
-  --charcoal:     #43515A;   /* brand charcoal: headings */
+  --charcoal:     #42515A;   /* brand charcoal: headings */
   --text:         #55626A;   /* body text */
   --muted:        #646F76;   /* small print */
   --dark:         #3A464E;   /* dark sections */
@@ -23,7 +24,7 @@
   --white:        #FFFFFF;
 
   --line:         rgba(58, 70, 78, 0.14);
-  --line-accent:  rgba(38, 152, 63, 0.42);
+  --line-accent:  rgba(3, 149, 63, 0.42);
   --line-dark:    rgba(255, 255, 255, 0.14);
 
   --font: "myriad-pro", "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -132,7 +133,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 .btn svg, .link-arrow svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
 .btn:hover svg, .link-arrow:hover svg { transform: translateX(4px); }
 .btn--primary { background: var(--green-ink); color: var(--white); }
-.btn--primary:hover { background: var(--green-deep); box-shadow: 0 10px 24px -10px rgba(31, 127, 52, 0.55); }
+.btn--primary:hover { background: var(--green-deep); box-shadow: 0 10px 24px -10px rgba(2, 126, 53, 0.55); }
 .btn--accent { background: var(--green-light); color: var(--night); }
 .btn--accent:hover { background: var(--green-light-2); box-shadow: 0 12px 28px -12px rgba(141, 198, 63, 0.6); }
 .btn--outline-light { border: 1px solid rgba(255, 255, 255, 0.4); color: var(--white); }
@@ -162,7 +163,7 @@ strong { font-weight: 600; color: var(--charcoal); }
   padding: 0.9rem 1.4rem; border-radius: 100px;
   background: var(--green-ink); color: var(--white);
   font-size: 0.92rem; font-weight: 600; letter-spacing: 0.01em;
-  box-shadow: 0 14px 34px -12px rgba(31, 127, 52, 0.6), 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px -12px rgba(2, 126, 53, 0.6), 0 2px 8px rgba(0, 0, 0, 0.08);
   opacity: 0; transform: translateY(14px); pointer-events: none;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background-color 0.2s;
 }
@@ -346,7 +347,7 @@ html.menu-open { overflow: hidden; }
 .press-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 2rem; align-items: center; justify-items: center; max-width: 60rem; margin-inline: auto; }
 .press-grid li {
   font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.35;
-  color: #7C878D; text-align: center; transition: color 0.25s;
+  color: var(--muted); text-align: center; transition: color 0.25s;
 }
 .press-grid li:hover { color: var(--charcoal); }
 .press-grid img { height: 54px; width: auto; filter: grayscale(1) contrast(1.1); opacity: 0.6; mix-blend-mode: multiply; transition: opacity 0.25s, filter 0.25s; }
@@ -367,7 +368,7 @@ html.menu-open { overflow: hidden; }
 .tc-initials {
   flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
   background: var(--green-pale); color: var(--green-ink); font-weight: 600; letter-spacing: 0.04em;
-  border: 1px solid rgba(38, 152, 63, 0.25);
+  border: 1px solid rgba(3, 149, 63, 0.25);
 }
 .tc-name, .tc-role { display: block; }
 .tc-name { font-weight: 600; color: var(--charcoal); line-height: 1.35; }
@@ -538,11 +539,11 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field select { appearance: none; -webkit-appearance: none; padding-right: 2.75rem; text-overflow: ellipsis;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7F34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23027E35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 18px; }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #8E979C; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(38, 152, 63, 0.16); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(3, 149, 63, 0.16); }
 .form-actions { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-actions small { font-size: 0.85rem; color: var(--muted); }
 .form-success { display: none; padding: 1.1rem 1.25rem; background: var(--green-pale); color: var(--green-ink); font-weight: 600; border-left: 3px solid var(--green); }
@@ -633,3 +634,13 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   .footer-contact { grid-column: 1 / -1; }
   .results { padding: 1.5rem; }
 }
+
+/* ---------- Privacy notice ---------- */
+.legal { max-width: 46rem; }
+.legal h2 { font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.8rem); margin: 2.75rem 0 0.75rem; }
+.legal h2:first-child { margin-top: 0; }
+.legal p + p { margin-top: 1rem; }
+.legal a, .form-privacy a, .footer-bottom a { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
+.legal .updated { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
+.form-privacy { font-size: 0.85rem; color: var(--muted); }
+.optional { font-weight: 400; color: var(--muted); }
