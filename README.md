@@ -1,0 +1,39 @@
+# Cairns Consultancy website
+
+Kate Cairns's website: https://cairns-consultancy-website.vercel.app
+
+## Changing the words
+
+All the words live in `content/`: one file per page, plus `site.json` for the email address, the LinkedIn link and the footer.
+
+Kate edits them in Pages CMS (https://app.pagescms.org), which gives her a form for each page. The forms are set up in `.pages.yml`.
+When she saves, Pages CMS commits the change to `main`, and Vercel puts it live about a minute later.
+
+If you add a new piece of text to a page, add it to both the content file and `.pages.yml`. Otherwise Pages CMS will drop it the next time Kate saves that page.
+
+## How the pages are made
+
+`build/build.py` turns `content/*.json` into the pages in `dist/` and copies `css/`, `js/`, `fonts/` and `images/` in beside them. It is plain Python 3, so there is nothing to install.
+Vercel runs it on every push (see `vercel.json`).
+
+Layout and design live in `build/build.py`, `css/site.css` and `js/site.js`.
+
+To look at the site on your own computer:
+
+```bash
+python3 build/build.py
+```
+
+```bash
+npx serve dist
+```
+
+If the build fails, Vercel keeps the last good version live.
+
+## Working on a branch
+
+Kate's edits go straight to `main`. Before you merge a branch into `main`, merge `main` into the branch first, so her latest words are kept:
+
+```bash
+git fetch origin && git merge origin/main
+```

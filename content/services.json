@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "kicker": "What Kate offers",
+    "heading": "A three-tier progressive framework for change.",
+    "intro": "Kate helps boards, project directors and supply chains bridge the gap between policy and practice.",
+    "button": "Discuss what you need",
+    "link": "How it works"
+  },
+  "shift": {
+    "kicker": "The progressive shift",
+    "heading": "Awareness. Acceptance. Action.",
+    "intro": "Most organisations have immaculate safety and ESG policies on paper, yet real-world risk continues out of sight and beyond site gates. Kate helps boards, project directors and supply chains bridge the gap between policy and practice through a three-stage progressive shift: Awareness (exposing our blind spots) → Acceptance (of our part) → Action (to make change)."
+  },
+  "journey": {
+    "kicker": "How we work together"
+  },
+  "services": [
+    {
+      "slug": "inspire",
+      "title": "Inspire",
+      "step": "01 · Awareness",
+      "service": "Keynote Speaking",
+      "description": "High-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.",
+      "list_heading": "Signature Topics",
+      "items": [
+        "The Cost of Complacency (Leadership Blind Spots)",
+        "Death is the Antithesis of Social Value",
+        "Creating C.H.A.N.G.E.",
+        "Where Sustainability & Inclusivity Cross Over",
+        "How to Be Heard (Real Media Influence)"
+      ]
+    },
+    {
+      "slug": "align",
+      "title": "Align",
+      "step": "02 · Acceptance",
+      "service": "Workshops & Training",
+      "description": "Executive and supply chain workshops moving clients, designers and contractors from signed paperwork to systemic risk ownership, aligning responsibility with reality.",
+      "list_heading": "Core Programmes",
+      "items": [
+        "Executive Boardroom Briefings",
+        "The 5 Whys × Influence on Behaviour Workshop",
+        "Coal-Face-to-Boardroom Listening Rooms",
+        "CLOCS, CDM & Local Authority Procurement"
+      ]
+    },
+    {
+      "slug": "embed",
+      "title": "Embed",
+      "step": "03 · Action",
+      "service": "Advisory, Tender, Bid & Peer Review",
+      "description": "Strategic bid support, procurement clauses, gap analysis & inclusive masterplanning for major infrastructure.",
+      "list_heading": "Advisory Scope",
+      "items": [
+        "Major Tender & Bid Support",
+        "Procurement & Contract Clauses",
+        "Independent Peer Review & Gap Analysis",
+        "Inclusive Masterplanning & Cultural Governance"
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Discuss what you need.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.",
+    "button": "Get in touch"
+  },
+  "seo": {
+    "title": "Services — Inspire, Align, Embed · Kate Cairns",
+    "description": "A three-tier progressive framework for change: Inspire (keynote speaking), Align (workshops and training) and Embed (advisory, tender, bid and peer review)."
+  }
+}

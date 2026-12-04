@@ -1,0 +1,64 @@
+{
+  "hero": {
+    "kicker": "Keynote speaker",
+    "heading": "Kate in action.",
+    "intro": "From global engineering congresses to national conferences — authority, passion and precision on every stage.",
+    "button": "Book Kate to Speak",
+    "link": "Signature topics"
+  },
+  "topics": {
+    "heading": "Signature topics"
+  },
+  "media": {
+    "kicker": "Listen & watch",
+    "heading": "Podcasts & webinars",
+    "intro": "Kate in conversation on safety, sustainability and inclusion.",
+    "items": [
+      {
+        "title": "Still Our Responsibility — Embedding CLOCS (2026)",
+        "tag": "MPA",
+        "url": "https://majorprojects.org/resources/still-our-responsibility-embedding-clocs-and-safer-logistics-into-major-projects/"
+      },
+      {
+        "title": "Interview with Kate Cairns — road safety campaigner",
+        "tag": "ITT",
+        "url": "https://podcasts.apple.com/gb/podcast/episode-3-an-interview-with-kate-cairns-road/id1422738957?i=1000422420465"
+      },
+      {
+        "title": "“We Need Actions, Not Just Words”",
+        "tag": "Culture",
+        "url": "https://www.agabajer.com/culture-lab-podcast/we-need-actions-not-just-words-with-kate-cairns/"
+      },
+      {
+        "title": "Women in Construction — who benefits?",
+        "tag": "ATT",
+        "url": "https://activetrainingteam.co.uk/insights/episode-5-women-in-construction/"
+      },
+      {
+        "title": "On-Demand Webinar: Logistics Planning with Kate Cairns",
+        "tag": "APS",
+        "note": "50+ member requests",
+        "url": "https://www.aps.org.uk/product/logistics-planning-with-kate-cairns-2024-03-14"
+      },
+      {
+        "title": "The UK as a Sustainability Leader — Fleet FYI",
+        "tag": "Fleet",
+        "url": "https://podcasts.musixmatch.com/podcast/fleet-fyis-a-podcast-by-utilimarc-01hbrnta78y7kvfsfvegpnef7s/episode/the-uk-is-one-of-the-worlds-sustainability-leaders%E2%80%A6will-01hbrnta78y7kvfsfvegpnef9q"
+      }
+    ]
+  },
+  "photos": {
+    "expo": "Safety & Health Expo — Keynote",
+    "congress": "Global Engineering Congress — Keynote",
+    "radio": "LBC 97.3FM — Live Interview"
+  },
+  "cta": {
+    "heading": "Book Kate to speak.",
+    "text": "Speaking dates are typically booked 3–6 months in advance. Get in touch early to check availability.",
+    "button": "Check availability"
+  },
+  "seo": {
+    "title": "Keynote Speaking, Podcasts & Webinars · Kate Cairns",
+    "description": "Book Kate Cairns as a keynote speaker: high-impact, evidence-led, deeply human keynotes for conferences, leadership days and safety stand-downs."
+  }
+}

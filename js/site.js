@@ -81,18 +81,21 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var el = entry.target;
-        var target = parseFloat(el.getAttribute('data-count'));
+        var raw = el.getAttribute('data-count');
+        var target = parseFloat(raw);
+        var decimals = (raw.split('.')[1] || '').length;   /* 2.5 counts up as 0.0 … 2.5 */
         var suffix = el.getAttribute('data-suffix') || '';
         var t0 = null;
         countObs.unobserve(el);
+        if (isNaN(target)) return;
         function step(ts) {
           if (t0 === null) t0 = ts;
           var p = Math.min((ts - t0) / 1600, 1);
           var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(eased * target) + suffix;
+          el.textContent = (eased * target).toFixed(decimals) + suffix;
           if (p < 1) window.requestAnimationFrame(step);
         }
-        el.textContent = '0' + suffix;
+        el.textContent = (0).toFixed(decimals) + suffix;
         window.requestAnimationFrame(step);
       });
     }, { threshold: 0.6 });
@@ -159,15 +162,11 @@
   /* ── Contact form (Formspree) ── */
   var form = document.getElementById('contactForm');
   if (form) {
-    var choices = {
-      inspire: 'Inspire — Keynote Speaking',
-      speaking: 'Inspire — Keynote Speaking',
-      align: 'Align — Workshops & Training',
-      embed: 'Embed — Advisory, Tender, Bid & Peer Review'
-    };
-    var wanted = new URLSearchParams(window.location.search).get('service');
-    var select = form.querySelector('select[name="service"]');
-    if (select && wanted && choices[wanted]) select.value = choices[wanted];
+    /* contact?service=align etc. pre-selects that service (options carry data-service) */
+    var wanted = (new URLSearchParams(window.location.search).get('service') || '').replace(/[^a-z]/g, '');
+    if (wanted === 'speaking') wanted = 'inspire';
+    var option = wanted ? form.querySelector('select[name="service"] option[data-service="' + wanted + '"]') : null;
+    if (option) option.selected = true;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

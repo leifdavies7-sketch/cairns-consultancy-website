@@ -1,0 +1,743 @@
+# Pages CMS (https://app.pagescms.org): the forms Kate uses to change the words on the website.
+# Each entry below is one page. Saving commits the change to content/*.json on GitHub, and
+# Vercel rebuilds the site with build/build.py (live about a minute later).
+# Layout, photos and colours are not editable here: they live in build/build.py and css/site.css.
+
+components:
+  page_top:
+    label: Top of the page
+    type: object
+    fields:
+      - name: kicker
+        label: Small green line above the heading
+        type: string
+        required: true
+      - name: heading
+        label: Main heading
+        type: string
+        required: true
+      - name: intro
+        label: Text under the heading
+        type: text
+        required: true
+      - name: button
+        label: Green button
+        type: string
+        required: true
+      - name: link
+        label: Link next to the button
+        type: string
+        required: true
+
+  bottom_box:
+    label: Box at the bottom of the page
+    type: object
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: text
+        required: true
+      - name: button
+        label: Button
+        type: string
+        required: true
+
+  google:
+    label: Google and link previews
+    description: How this page appears in Google results and when someone shares the link.
+    type: object
+    fields:
+      - name: title
+        label: Page title
+        description: Shown in Google results and on the browser tab.
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: One or two sentences for Google results.
+        type: text
+        required: true
+        options:
+          maxlength: 300
+
+  formatted_text:
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+      media: false
+
+  web_address:
+    type: string
+    pattern:
+      regex: '^https?://\S+$'
+      message: Paste the full web address, starting with https://
+
+content:
+  # ── Home ────────────────────────────────────────────────────────────────────
+  - name: home
+    label: Home page
+    icon: Home01
+    type: file
+    path: content/home.json
+    operations: false
+    fields:
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Main heading
+            type: string
+            required: true
+          - name: heading_green
+            label: End of the main heading, in green
+            type: string
+          - name: intro
+            label: Text under the heading
+            type: text
+            required: true
+          - name: button
+            label: Green button
+            type: string
+            required: true
+          - name: link
+            label: Link next to the button
+            type: string
+            required: true
+          - name: badges
+            label: Awards under Kate's name
+            description: Up to three. Press Enter to start a new line.
+            type: text
+            list:
+              max: 3
+          - name: quote
+            label: Quote on Kate's photo
+            type: object
+            fields:
+              - name: text
+                label: Quote
+                description: No need to type quotation marks; the website adds them.
+                type: text
+              - name: name
+                label: Who said it
+                type: string
+              - name: role
+                label: Who they are
+                type: string
+      - name: challenge
+        label: The challenge
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text
+            type: text
+            required: true
+          - name: steps
+            label: The three steps
+            description: The service shown beside each step comes from the Services page.
+            type: object
+            list:
+              min: 3
+              max: 3
+            fields:
+              - name: word
+                label: Step
+                type: string
+                required: true
+              - name: detail
+                label: Words under the step
+                type: string
+      - name: framework
+        label: How we work together
+        description: The three cards (Inspire, Align, Embed) are edited on the Services page.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: button
+            label: Button under the cards
+            type: string
+            required: true
+      - name: meet
+        label: Meet Kate
+        type: object
+        fields:
+          - name: heading
+            label: Small green heading
+            type: string
+            required: true
+          - name: big_text
+            label: Large text
+            type: text
+            required: true
+          - name: text
+            label: Text
+            type: text
+          - name: link
+            label: Link to the About page
+            type: string
+            required: true
+      - name: press
+        label: As seen in
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: names
+            label: Names
+            description: The CLOCS logo is always shown after these.
+            type: string
+            list: true
+      - name: testimonials
+        label: Testimonials
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text
+            type: text
+          - name: items
+            label: Testimonials
+            description: They play in this order. Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{index}. {name}'
+            fields:
+              - name: quote
+                label: What they said
+                type: text
+                required: true
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: role
+                label: Job title and organisation
+                type: string
+              - name: type
+                label: Label on the testimonial
+                type: select
+                default: speaking
+                options:
+                  values:
+                    - { value: speaking, label: Speaking }
+                    - { value: training, label: Training }
+                    - { value: advisory, label: Advisory }
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+        fields:
+          - name: title
+            label: Page title
+            description: Shown in Google results and on the browser tab.
+            type: string
+            required: true
+          - name: description
+            label: Description
+            description: One or two sentences for Google results.
+            type: text
+            required: true
+            options:
+              maxlength: 300
+          - name: share_description
+            label: Description when the link is shared
+            description: Shown on LinkedIn and in messages when someone shares the website.
+            type: text
+            options:
+              maxlength: 300
+
+  # ── About ───────────────────────────────────────────────────────────────────
+  - name: about
+    label: About page
+    icon: UserCircle
+    type: file
+    path: content/about.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: story
+        label: Kate's story
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Story
+            description: The first paragraph is shown larger. Use B to make words bold.
+            component: formatted_text
+            required: true
+          - name: link
+            label: Link under the story
+            type: string
+            required: true
+      - name: credentials
+        label: Qualifications & roles
+        description: The letters after Kate's name under this heading are edited in Contact details & footer.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Qualifications and roles
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Qualification or role
+                type: string
+                required: true
+              - name: note
+                label: Smaller text underneath
+                type: text
+              - name: icon
+                label: Icon
+                type: select
+                default: badge
+                options:
+                  values:
+                    - { value: star, label: Star }
+                    - { value: badge, label: Badge with a tick }
+                    - { value: leaf, label: Leaf }
+                    - { value: people, label: People }
+                    - { value: graduation, label: Graduation cap }
+                    - { value: building, label: Building }
+                    - { value: layers, label: Layers }
+                    - { value: truck, label: Lorry }
+                    - { value: award, label: Award medal }
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Services ────────────────────────────────────────────────────────────────
+  - name: services
+    label: Services page
+    icon: Briefcase01
+    type: file
+    path: content/services.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: shift
+        label: The progressive shift
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text
+            type: text
+            required: true
+      - name: journey
+        label: Inspire → Align → Embed heading
+        type: object
+        fields:
+          - name: kicker
+            label: Small line above Inspire → Align → Embed
+            type: string
+            required: true
+      - name: services
+        label: Inspire, Align and Embed
+        description: These also appear on the Home page and in the contact form. The Inspire list is also the Signature topics on the Speaking page.
+        type: object
+        list:
+          min: 3
+          max: 3
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: slug
+            type: string
+            hidden: true
+          - name: title
+            label: Name
+            type: string
+            readonly: true
+          - name: step
+            label: Small label at the top of the card
+            type: string
+            required: true
+          - name: service
+            label: What it is
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: list_heading
+            label: Heading above the list
+            type: string
+            required: true
+          - name: items
+            label: List
+            type: string
+            list:
+              min: 1
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Speaking ────────────────────────────────────────────────────────────────
+  - name: speaking
+    label: Speaking page
+    icon: Mic01
+    type: file
+    path: content/speaking.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: topics
+        label: Signature topics
+        description: The topics themselves are the Inspire list on the Services page.
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+      - name: media
+        label: Podcasts & webinars
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text
+            type: text
+          - name: items
+            label: Podcasts and webinars
+            description: Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: tag
+                label: Short label on the left
+                description: One word or initials, such as APS.
+                type: string
+                required: true
+              - name: note
+                label: Smaller text under the title (optional)
+                type: string
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
+      - name: photos
+        label: Photo captions
+        type: object
+        fields:
+          - name: expo
+            label: First photo (Safety & Health Expo)
+            type: string
+          - name: congress
+            label: Second photo (Global Engineering Congress)
+            type: string
+          - name: radio
+            label: Third photo (LBC radio)
+            type: string
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Impact ──────────────────────────────────────────────────────────────────
+  - name: impact
+    label: Impact page
+    icon: ChartIncrease
+    type: file
+    path: content/impact.json
+    operations: false
+    fields:
+      - name: hero
+        component: page_top
+      - name: results
+        label: Results (the big numbers)
+        type: object
+        fields:
+          - name: heading
+            label: Small green heading
+            type: string
+            required: true
+          - name: stats
+            label: Numbers
+            description: Up to four.
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: '{number}{suffix} {label}'
+            fields:
+              - name: number
+                label: Number
+                description: It counts up when the page is shown.
+                type: number
+                required: true
+                options:
+                  min: 0
+                  step: any
+              - name: suffix
+                label: After the number
+                description: For example %, or leave empty.
+                type: string
+              - name: label
+                label: Text under the number
+                type: text
+                required: true
+              - name: source
+                label: Source
+                description: Who published the figure.
+                type: string
+              - name: url
+                label: Source web address (optional)
+                description: The number links here.
+                component: web_address
+      - name: campaign
+        label: See Me Save Me
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Story
+            description: Use B to make words bold. Words in italics are shown in green.
+            component: formatted_text
+            required: true
+          - name: achievements_heading
+            label: Heading above the ticked list
+            type: string
+            required: true
+          - name: achievements
+            label: Ticked list
+            type: text
+            list:
+              min: 1
+          - name: caption
+            label: Caption under the magazine cover
+            type: string
+      - name: awards
+        label: Awards & honours
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Awards
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Award
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+      - name: cta
+        component: bottom_box
+      - name: seo
+        component: google
+
+  # ── Contact ─────────────────────────────────────────────────────────────────
+  - name: contact
+    label: Contact page
+    icon: Mail01
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - name: kicker
+        label: Small green line above the heading
+        type: string
+        required: true
+      - name: heading
+        label: Main heading
+        type: string
+        required: true
+      - name: intro
+        label: Text under the heading
+        type: text
+        required: true
+      - name: note
+        label: Note about booking early
+        type: text
+      - name: form
+        label: Enquiry form
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text under the heading
+            type: string
+          - name: button
+            label: Send button
+            type: string
+            required: true
+          - name: reply_note
+            label: Note beside the button
+            type: string
+          - name: thank_you
+            label: Message after sending
+            type: string
+            required: true
+      - name: seo
+        component: google
+
+  # ── Privacy notice ──────────────────────────────────────────────────────────
+  - name: privacy
+    label: Privacy notice
+    icon: Shield01
+    type: file
+    path: content/privacy.json
+    operations: false
+    fields:
+      - name: kicker
+        label: Small green line above the heading
+        type: string
+        required: true
+      - name: heading
+        label: Main heading
+        type: string
+        required: true
+      - name: intro
+        label: Text under the heading
+        type: text
+        required: true
+      - name: body
+        label: The notice
+        description: Use the heading style for each section's title.
+        component: formatted_text
+        required: true
+      - name: last_updated
+        label: Last updated
+        description: For example, December 2026.
+        type: string
+      - name: seo
+        component: google
+
+  # ── Shared details ──────────────────────────────────────────────────────────
+  - name: site
+    label: Contact details & footer
+    icon: Settings01
+    type: file
+    path: content/site.json
+    operations: false
+    fields:
+      - name: email
+        label: Email address
+        description: Shown in the menu, the footer and on the Contact page. If it changes, update the privacy notice too.
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: That doesn't look like an email address.
+      - name: linkedin
+        label: LinkedIn profile
+        component: web_address
+        required: true
+      - name: qualifications
+        label: Letters after Kate's name
+        description: Shown on the Home and About pages and at the bottom of every page.
+        type: string
+        required: true
+      - name: footer_tagline
+        label: Text under the logo at the bottom of every page
+        type: text

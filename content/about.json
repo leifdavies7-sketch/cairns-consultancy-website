@@ -1,0 +1,67 @@
+{
+  "hero": {
+    "kicker": "About Kate",
+    "heading": "Bringing expertise to the hard problems.",
+    "intro": "A 20-year career at the frontline of engineering, safety and social change.",
+    "button": "Get in touch",
+    "link": "See the impact"
+  },
+  "story": {
+    "kicker": "Background",
+    "heading": "Kate's story",
+    "body": "<p>Kate Cairns grew up on the wild Northumberland coastline — a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>\n<p>She helped instigate and develop <strong>CEEQUAL</strong> (now BREEAM Infrastructure) — the world's first sustainability standard for civil engineering — and served on its board for eight years. She is a long-standing Ambassador and Trainer for <strong>CLOCS</strong>, the UK's construction logistics and community safety standard. She is a <strong>Fellow of the ICE (FICE)</strong>, <strong>Chartered Engineer (CEng)</strong>, <strong>Chartered Environmentalist (CEnv)</strong>, former elected <strong>ICE Council Member</strong> &amp; Chair of the <strong>ICE Fairness, Inclusion and Respect Panel</strong>, and former <strong>Royal Academy of Engineering Visiting Professor</strong> at Durham University. She has also served on the <strong>BRE Global Governing Body</strong>.</p>\n<p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.</p>",
+    "link": "Read about See Me Save Me"
+  },
+  "credentials": {
+    "kicker": "Credentials",
+    "heading": "Qualifications & roles",
+    "items": [
+      {
+        "title": "Fellow of the Institution of Civil Engineers (FICE)",
+        "icon": "star"
+      },
+      {
+        "title": "Chartered Engineer (CEng)",
+        "icon": "badge"
+      },
+      {
+        "title": "Chartered Environmentalist (CEnv)",
+        "icon": "leaf"
+      },
+      {
+        "title": "Former elected ICE Council Member",
+        "note": "and Chair of the ICE Fairness, Inclusion & Respect Panel",
+        "icon": "people"
+      },
+      {
+        "title": "Former Royal Academy of Engineering Visiting Professor",
+        "note": "Durham University",
+        "icon": "graduation"
+      },
+      {
+        "title": "BRE Global Governing Body",
+        "note": "Former member",
+        "icon": "building"
+      },
+      {
+        "title": "CEEQUAL (now BREEAM Infrastructure)",
+        "note": "Helped instigate and develop the world's first sustainability standard for civil engineering, and served on its board for eight years",
+        "icon": "layers"
+      },
+      {
+        "title": "CLOCS",
+        "note": "Long-standing Ambassador and Trainer for the UK's construction logistics and community safety standard",
+        "icon": "truck"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to work together?",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.",
+    "button": "Get in touch"
+  },
+  "seo": {
+    "title": "About Kate Cairns · Cairns Consultancy",
+    "description": "Kate Cairns is a Chartered Civil Engineer (CEng, FICE) and Chartered Environmentalist (CEnv) whose work shaped EU law and industry standards, including CEEQUAL and CLOCS."
+  }
+}

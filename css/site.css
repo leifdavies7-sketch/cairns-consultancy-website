@@ -521,6 +521,7 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 
 .smsm { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 7vw, 6.5rem); align-items: start; }
 .smsm .prose p { color: rgba(255, 255, 255, 0.84); }
+.smsm .prose em { font-style: normal; font-weight: 600; color: var(--green-light); }   /* italic text in the campaign story shows as green highlight */
 .results { margin-top: 2.5rem; padding: 2rem 2rem 2.1rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid var(--green-light); }
 .results-head { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-light); margin-bottom: 1.25rem; }
 .results .checklist li { font-size: 0.98rem; line-height: 1.55; }
