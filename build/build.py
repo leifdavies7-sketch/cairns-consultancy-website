@@ -630,19 +630,8 @@ def about_page():
         <div class="split-head reveal">
           <p class="kicker">{t(story['kicker'])}</p>
           <h2 id="story-title">{t(story['heading'])}</h2>
-          <!-- Triangle infographic: three pillars across three sectors -->
           <div class="story-figure">
-            <svg viewBox="0 0 300 280" role="img" aria-label="Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics">
-              <polygon points="150,10 290,265 10,265" fill="none" stroke="#03953F" stroke-width="2.5"/>
-              <polygon points="150,58 243,230 57,230" fill="rgba(3,149,63,0.07)" stroke="#03953F" stroke-width="1.8" stroke-dasharray="6,4"/>
-              <polygon points="150,106 196,196 104,196" fill="rgba(3,149,63,0.16)" stroke="#03953F" stroke-width="2"/>
-              <text x="150" y="278" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="10" font-weight="700" fill="#03953F" letter-spacing="2">SUSTAINABILITY</text>
-              <text x="150" y="245" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="9" font-weight="600" fill="#027E35">SAFETY</text>
-              <text x="150" y="168" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" font-weight="600" fill="#42515A">INCLUSIVITY</text>
-              <text x="150" y="7" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#646F76">ENGINEERING</text>
-              <text x="295" y="272" text-anchor="end" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#646F76">CONSTRUCTION</text>
-              <text x="5" y="272" text-anchor="start" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#646F76">LOGISTICS</text>
-            </svg>
+            <img src="images/web/kate-northern-power-women.webp" alt="Kate Cairns at the Northern Power Women awards" width="1600" height="1077" loading="lazy" style="--focus: 100% 45%">
           </div>
         </div>
         <div class="prose reveal d1">
