@@ -551,7 +551,7 @@ def home_page():
     <section class="section section--flush-bottom bg-white" aria-labelledby="meet-title">
       <div class="container feature">
         <div class="feature-media reveal">
-          <img src="images/web/kate-northern-power-women.webp" alt="Kate Cairns at the Northern Power Women awards" width="1600" height="1077" loading="lazy" style="--focus: 100% 45%">
+          <img src="images/web/kate-global-engineering-congress.webp" alt="Kate Cairns speaking at the Global Engineering Congress" width="1366" height="768" loading="lazy" style="--focus: 74% 50%">
         </div>
         <div class="feature-text reveal d1">
           <h2 class="kicker" id="meet-title">{t(meet['heading'])}</h2>
