@@ -72,6 +72,35 @@ def opt(tag, value, attrs=""):
     return f"<{tag}{attrs}>{t(value)}</{tag}>" if plain(value) else ""
 
 
+# Widths of Exo Bold capitals in em, measured in the browser. They size the roles line at the top of
+# the homepage so it runs the full width of the line whatever Kate writes there. Measure them again
+# if the site's font changes (e.g. to Myriad Pro).
+CAPS_EM = {
+    "0": 0.647, "1": 0.372, "2": 0.586, "3": 0.579, "4": 0.619, "5": 0.607, "6": 0.607, "7": 0.554,
+    "8": 0.628, "9": 0.607, "A": 0.685, "B": 0.627, "C": 0.586, "D": 0.68, "E": 0.597, "F": 0.583,
+    "G": 0.666, "H": 0.703, "I": 0.276, "J": 0.404, "K": 0.645, "L": 0.535, "M": 0.883, "N": 0.704,
+    "O": 0.699, "P": 0.621, "Q": 0.699, "R": 0.627, "S": 0.589, "T": 0.587, "U": 0.686, "V": 0.685,
+    "W": 0.991, "X": 0.663, "Y": 0.628, "Z": 0.574, " ": 0.258, "&": 0.698, ",": 0.234, ".": 0.234,
+    "-": 0.35, "'": 0.218, "’": 0.224, "/": 0.462, "(": 0.387, ")": 0.386, "+": 0.609, ":": 0.234,
+    "!": 0.272, "?": 0.529, "\"": 0.4, "“": 0.392, "”": 0.392, "–": 0.517, "—": 0.74, "#": 0.723,
+    "@": 0.882, "%": 0.964,
+}
+
+
+def roles(value, classes):
+    """'Keynote Speaker | Trainer | Consultant' -> <p> with one <span> per role.
+    The | becomes a bar drawn by the CSS, centred in the space between roles, and screen readers hear a
+    comma instead of 'vertical bar'. --em is the line's width in em at the letter-spacing (0.08em) and
+    smallest gap (0.9em) set for .hero-roles in site.css, which the CSS turns into a font size that
+    fills the line. Kerning makes real text slightly narrower than this, so the line never overflows."""
+    parts = [part.strip() for part in plain(value).split("|") if part.strip()]
+    em = sum(sum(CAPS_EM.get(c, 0.7) + 0.08 for c in part.upper()) - 0.08 for part in parts)
+    em += 0.9 * (len(parts) - 1)
+    pause = '<span class="visually-hidden">, </span>'
+    spans = "".join(f"<span>{t(part)}{pause if i < len(parts) - 1 else ''}</span>" for i, part in enumerate(parts))
+    return f'<p class="{classes}" style="--em: {em:.2f}">{spans}</p>'
+
+
 def web(value):
     """A web address from a form: www.x.com -> https://www.x.com; javascript: and the like -> ''."""
     url = plain(value)
@@ -469,7 +498,7 @@ def home_page():
     <section class="hero on-dark" aria-labelledby="page-title">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="kicker reveal">{t(hero['kicker'])}</p>
+          {roles(hero['kicker'], 'kicker hero-roles reveal')}
           <h1 id="page-title" class="reveal d1">{heading}</h1>
           <p class="lede reveal d2">{t(hero['intro'])}</p>
           <div class="hero-actions reveal d3">

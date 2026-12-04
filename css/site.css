@@ -129,6 +129,28 @@ strong { font-weight: 600; color: var(--charcoal); }
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark strong { color: var(--white); }
 .on-dark .kicker { color: var(--green-light); }
 
+/* Homepage: "Keynote Speaker | Trainer | Consultant" in bold, sized to run the
+   full width of the text under the heading (the whole width on a phone).
+   The build puts the line's width in em into --em (see roles() in build/build.py);
+   dividing the space by it gives the font size that fills the line, with 1% to
+   spare, up to 1.5rem so that a short line doesn't become huge.
+   Each bar is centred in a space that grows to take up the spare 1%, so the last
+   letter ends at the end of the line. The box is 0.08em wider than the line to
+   hold the letter-spacing after the last letter. */
+.hero-text { container-type: inline-size; }
+.kicker.hero-roles {
+  display: flex; overflow: hidden; white-space: nowrap;
+  width: calc(100% + 0.08em); max-width: calc(34rem + 0.08em);
+  font-size: 0.9rem;
+  font-size: min(1.5rem, calc(min(100cqi, 34rem) / (var(--em, 23.6) * 1.01)));
+  font-weight: 700; letter-spacing: 0.08em; line-height: 1.35;
+}
+.hero-roles > span { display: contents; }
+.hero-roles > span + span::before {
+  content: ""; flex: 1 0 0.9em; max-width: 2em;
+  background: linear-gradient(currentColor, currentColor) calc(50% - 0.04em) 50% / 0.12em 0.9em no-repeat;
+}
+
 .section-head { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .section-head.center { text-align: center; }
 .section-head p { margin-top: 1.25rem; }

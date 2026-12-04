@@ -91,7 +91,8 @@ content:
         type: object
         fields:
           - name: kicker
-            label: Small green line above the heading
+            label: Green line above the heading
+            description: Put | between roles. The line always fills the width, so more words make it smaller.
             type: string
             required: true
           - name: heading
