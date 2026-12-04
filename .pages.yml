@@ -460,6 +460,39 @@ content:
             label: Heading
             type: string
             required: true
+      - name: videos
+        label: Videos
+        description: YouTube or Vimeo links. The first one shows large; the rest appear underneath to choose from.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text
+            type: text
+          - name: items
+            label: Videos
+            description: Use Add to put in a new one, and drag to reorder. Delete them all to hide the section.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: url
+                label: YouTube or Vimeo link
+                component: web_address
+                required: true
       - name: media
         label: Podcasts & webinars
         type: object

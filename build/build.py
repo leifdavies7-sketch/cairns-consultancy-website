@@ -111,6 +111,18 @@ def web(value):
     return url
 
 
+def video(value):
+    """A YouTube or Vimeo link from a form -> ("youtube" | "vimeo", id), or None."""
+    url = plain(value)
+    m = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})", url)
+    if m:
+        return "youtube", m.group(1)
+    m = re.search(r"vimeo\.com/(?:video/)?(\d+)", url)
+    if m:
+        return "vimeo", m.group(1)
+    return None
+
+
 def num(value):
     """A number field, without a pointless .0 (50.0 -> 50)."""
     try:
@@ -631,7 +643,7 @@ def about_page():
           <p class="kicker">{t(story['kicker'])}</p>
           <h2 id="story-title">{t(story['heading'])}</h2>
           <div class="story-figure">
-            <img src="images/web/kate-northern-power-women.webp" alt="Kate Cairns at the Northern Power Women awards" width="1600" height="1077" loading="lazy" style="--focus: 100% 45%">
+            <img src="images/web/kate-keynote-expo.webp" alt="Kate Cairns giving a keynote at the Safety &amp; Health Expo" width="1600" height="900" loading="lazy" style="--focus: 51% 40%">
           </div>
         </div>
         <div class="prose reveal d1">
@@ -731,7 +743,7 @@ def services_page():
 def speaking_page():
     b, home = "", "./"
     p = load("speaking")
-    seo, hero, media, photos = p["seo"], p["hero"], p["media"], p["photos"]
+    seo, hero, media, photos, videos = p["seo"], p["hero"], p["media"], p["photos"], p["videos"]
     inspire = SERVICES[0] if SERVICES else C()
     out = head(b, seo["title"], seo["description"])
     out += header(b, "speaking", home)
@@ -743,6 +755,47 @@ def speaking_page():
         note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
         items.append(f"""            <li><a class="media-item" href="{attr(web(m['url']))}" target="_blank" rel="noopener"><span class="media-tag">{t(m['tag'])}</span><span class="media-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}</span></a></li>""")
     items = "\n".join(items)
+    clips = [(c, video(c["url"])) for c in videos["items"]]
+    clips = [(c, v) for c, v in clips if v]
+    def clip_src(v):
+        kind, vid = v
+        if kind == "youtube":
+            return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1"
+        return f"https://player.vimeo.com/video/{vid}?autoplay=1&amp;dnt=1"
+    def clip_thumb(v):
+        kind, vid = v
+        return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if kind == "youtube" else ""
+    def clip_img(v, title, lazy=True):
+        src = clip_thumb(v)
+        return f'<img src="{src}" alt="" width="480" height="360"{" loading=\"lazy\"" if lazy else ""}>' if src else ""
+    video_html = ""
+    if clips:
+        first, fv = clips[0]
+        thumbs = "\n".join(
+            f"""            <li><button class="video-thumb{' is-active' if i == 0 else ''}" type="button" data-src="{clip_src(v)}" data-thumb="{clip_thumb(v)}" data-title="{attr(c['title'])}" aria-pressed="{'true' if i == 0 else 'false'}">{clip_img(v, c['title'])}<span class="video-thumb-title">{t(c['title'])}</span></button></li>"""
+            for i, (c, v) in enumerate(clips))
+        thumb_list = f"""
+        <ul class="video-thumbs reveal d1" aria-label="Choose a video">
+{thumbs}
+        </ul>""" if len(clips) > 1 else ""
+        video_html = f"""
+    <!-- ═════════════ VIDEOS ═════════════ -->
+    <section class="section bg-paper" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">{t(videos['kicker'])}</p>
+          <h2 id="videos-title">{t(videos['heading'])}</h2>
+          {opt('p', videos['intro'])}
+        </div>
+        <div class="video-stage reveal" data-video-stage>
+          <button class="video-poster" type="button" data-src="{clip_src(fv)}" data-title="{attr(first['title'])}" aria-label="Play video: {attr(first['title'])}">
+            {clip_img(fv, first['title'], lazy=True)}
+            <span class="video-play">{PLAY}</span>
+          </button>
+        </div>{thumb_list}
+      </div>
+    </section>
+"""
     out += f"""
     <!-- ═════════════ SIGNATURE TOPICS ═════════════ -->
     <section class="section bg-white" id="topics" aria-labelledby="topics-title">
@@ -758,10 +811,9 @@ def speaking_page():
       </div>
     </section>
 
-    <!-- SHOWREEL: once Kate's 60–90 second speaker showreel is edited, embed it here (one video only). -->
-
+{video_html}
     <!-- ═════════════ PODCASTS & WEBINARS ═════════════ -->
-    <section class="section bg-paper" aria-labelledby="media-title">
+    <section class="section bg-white" aria-labelledby="media-title">
       <div class="container split">
         <div class="split-head reveal">
           <p class="kicker">{t(media['kicker'])}</p>

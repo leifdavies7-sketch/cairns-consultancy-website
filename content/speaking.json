@@ -9,6 +9,29 @@
   "topics": {
     "heading": "Signature topics"
   },
+  "videos": {
+    "kicker": "Watch",
+    "heading": "Kate on stage",
+    "intro": "Clips from Kate’s keynotes and talks.",
+    "items": [
+      {
+        "title": "Kate speaking — clip 1",
+        "url": "https://www.youtube.com/watch?v=DFrzMlqPDSw"
+      },
+      {
+        "title": "Kate speaking — clip 2",
+        "url": "https://www.youtube.com/watch?v=e08xNpsMS2U"
+      },
+      {
+        "title": "Kate speaking — clip 3",
+        "url": "https://www.youtube.com/watch?v=b3DnmwWuIEc"
+      },
+      {
+        "title": "Kate speaking — clip 4",
+        "url": "https://www.youtube.com/watch?v=iBGnn6vi8w0"
+      }
+    ]
+  },
   "media": {
     "kicker": "Listen & watch",
     "heading": "Podcasts & webinars",

@@ -30,6 +30,33 @@
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
+  /* ── Videos (Speaking page): nothing loads from YouTube until a video is played ── */
+  var stage = document.querySelector('[data-video-stage]');
+  if (stage) {
+    var play = function (src, title) {
+      var frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = title || 'Video';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      frame.allowFullscreen = true;
+      stage.innerHTML = '';
+      stage.appendChild(frame);
+    };
+    var poster = stage.querySelector('.video-poster');
+    if (poster) poster.addEventListener('click', function () { play(poster.dataset.src, poster.dataset.title); });
+    var thumbs = document.querySelectorAll('.video-thumb');
+    Array.prototype.forEach.call(thumbs, function (thumb) {
+      thumb.addEventListener('click', function () {
+        Array.prototype.forEach.call(thumbs, function (t) {
+          t.classList.toggle('is-active', t === thumb);
+          t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false');
+        });
+        play(thumb.dataset.src, thumb.dataset.title);
+        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  }
+
   /* Hide the floating button while the footer is on screen, so it never covers the footer text */
   if (floatCta && footer && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
