@@ -642,14 +642,16 @@ def about_page():
         <div class="split-head reveal">
           <p class="kicker">{t(story['kicker'])}</p>
           <h2 id="story-title">{t(story['heading'])}</h2>
-          <div class="story-figure">
-            <img src="images/web/kate-keynote-expo.webp" alt="Kate Cairns giving a keynote at the Safety &amp; Health Expo" width="1600" height="900" loading="lazy" style="--focus: 51% 40%">
-          </div>
         </div>
         <div class="prose reveal d1">
           {body}
           <a class="link-arrow" href="impact#see-me-save-me">{t(story['link'])} {ARROW}</a>
         </div>
+      </div>
+      <div class="container">
+        <figure class="story-wide reveal">
+          <img src="images/web/kate-keynote-expo-wide.webp" alt="Kate Cairns giving a keynote at the Safety &amp; Health Expo" width="1408" height="800" loading="lazy">
+        </figure>
       </div>
     </section>
 
@@ -767,7 +769,10 @@ def speaking_page():
         return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if kind == "youtube" else ""
     def clip_img(v, title, lazy=True):
         src = clip_thumb(v)
-        return f'<img src="{src}" alt="" width="480" height="360"{" loading=\"lazy\"" if lazy else ""}>' if src else ""
+        if src:
+            loading = ' loading="lazy"' if lazy else ""
+            return f'<img src="{src}" alt="" width="480" height="360"{loading}>'
+        return f'<span class="video-tile" aria-hidden="true">{PLAY}</span>'
     video_html = ""
     if clips:
         first, fv = clips[0]

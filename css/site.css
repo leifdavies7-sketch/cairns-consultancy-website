@@ -468,8 +468,8 @@ html.menu-open { overflow: hidden; }
 .split-head p { max-width: 26rem; }
 
 /* ---------- About page ---------- */
-.story-figure { max-width: 30rem; margin-top: 2.5rem; }
-.story-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--focus, 50% 30%); }
+.story-wide { margin-top: clamp(3rem, 6vw, 5rem); }
+.story-wide img { width: 100%; aspect-ratio: 1408 / 800; object-fit: cover; object-position: 30% 50%; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, 0.35); }
 .creds-list li { padding: 1.25rem 0; border-top: 1px solid var(--line-accent); display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1rem; align-items: start; color: var(--charcoal); font-size: 1.08rem; }
 .creds-list li:last-child { border-bottom: 1px solid var(--line-accent); }
 .creds-list svg { width: 22px; height: 22px; margin-top: 0.2rem; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -542,6 +542,11 @@ a.media-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 .video-thumb:hover img, .video-thumb.is-active img { filter: brightness(1); }
 .video-thumb.is-active img { border-bottom-color: var(--green); }
 .video-thumb-title { display: block; margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--text); transition: color 0.2s; }
+/* Clips without a preview picture (Vimeo): a branded tile */
+.video-tile { display: grid; place-items: center; width: 100%; height: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--charcoal), var(--night)); color: var(--green-light); border-bottom: 3px solid transparent; transition: border-color 0.25s; }
+.video-tile svg { width: 1.9rem; height: 1.9rem; fill: currentColor; stroke: none; }
+.video-poster .video-tile { aspect-ratio: auto; }
+.video-thumb.is-active .video-tile { border-bottom-color: var(--green); }
 .video-thumb:hover .video-thumb-title, .video-thumb.is-active .video-thumb-title { color: var(--green-ink); }
 
 .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--night); }
