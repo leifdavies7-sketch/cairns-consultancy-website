@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/cairns-consultancy", "destination": "/", "permanent": true },
+    { "source": "/cairns-consultancy.html", "destination": "/", "permanent": true }
+  ]
 }

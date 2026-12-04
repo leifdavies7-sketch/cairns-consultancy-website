@@ -9,6 +9,8 @@
   var progress = document.getElementById('progress');
   var header = document.querySelector('.site-header');
   var floatCta = document.querySelector('.float-cta');
+  var footer = document.querySelector('.site-footer');
+  var footerInView = false;
   var parallax = reduceMotion ? null : document.querySelector('[data-parallax]');
   var wide = window.matchMedia('(min-width: 961px)');
   var ticking = false;
@@ -18,7 +20,7 @@
     var max = doc.scrollHeight - doc.clientHeight;
     if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
     if (header) header.classList.toggle('is-scrolled', y > 8);
-    if (floatCta) floatCta.classList.toggle('is-visible', y > 600);
+    if (floatCta) floatCta.classList.toggle('is-visible', y > 600 && !footerInView);
     if (parallax) parallax.style.transform = wide.matches ? 'translate3d(0,' + (Math.min(y, 900) * 0.06).toFixed(1) + 'px,0)' : '';
     ticking = false;
   }
@@ -27,6 +29,14 @@
   }, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
+
+  /* Hide the floating button while the footer is on screen, so it never covers the footer text */
+  if (floatCta && footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      footerInView = entries[0].isIntersecting;
+      onScroll();
+    }).observe(footer);
+  }
 
   /* ── Mobile menu ── */
   var burger = document.querySelector('.burger');

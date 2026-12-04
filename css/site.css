@@ -6,6 +6,26 @@
    Light green is used for accents on charcoal; green for accents on white.
    ========================================================================== */
 
+/* ---------- Font ----------
+   Exo, the typeface on Kate's banner and slides, served from /fonts
+   (SIL Open Font License, see fonts/OFL.txt). "myriad-pro" is listed first in
+   --font so that once the Adobe Fonts line is added to each page, Myriad Pro
+   takes over automatically. */
+@font-face {
+  font-family: "Exo";
+  src: url("../fonts/exo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Exo";
+  src: url("../fonts/exo-italic-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   --green:        #03953F;
@@ -27,7 +47,7 @@
   --line-accent:  rgba(3, 149, 63, 0.42);
   --line-dark:    rgba(255, 255, 255, 0.14);
 
-  --font: "myriad-pro", "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font: "myriad-pro", "Exo", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: 76px;
   --container: 1200px;
@@ -168,7 +188,7 @@ strong { font-weight: 600; color: var(--charcoal); }
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background-color 0.2s;
 }
 .float-cta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.float-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.float-cta.is-visible, .float-cta:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
 .float-cta:hover { background: var(--green-deep); }
 html.menu-open .float-cta { opacity: 0; pointer-events: none; }
 
