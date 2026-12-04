@@ -1,1442 +1,339 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kate Cairns — Keynote Speaker · Trainer · Consultant</title>
-  <meta name="description" content="Kate Cairns — Keynote Speaker, Trainer and Consultant. Saving time, money, reputation and lives by driving best practice in Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics. FICE, CEng, CEnv." />
-  <meta property="og:title" content="Kate Cairns — Keynote Speaker · Trainer · Consultant" />
-  <meta property="og:description" content="Saving time, money, reputation and lives by driving best practice in Sustainability, Safety &amp; Inclusivity across Engineering, Construction &amp; Logistics." />
-  <meta property="og:type" content="website" />
+  <meta name="description" content="Kate Cairns — Keynote Speaker, Trainer and Consultant. Saving time, money, reputation and lives by driving best practice in Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics. FICE, CEng, CEnv.">
+  <meta property="og:title" content="Kate Cairns — Keynote Speaker · Trainer · Consultant">
+  <meta property="og:description" content="Saving time, money, reputation and lives by driving best practice in Sustainability, Safety &amp; Inclusivity across Engineering, Construction &amp; Logistics.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://cairns-consultancy-website.vercel.app/images/web/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3A464E">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/web/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/web/favicon-48.png">
+  <link rel="apple-touch-icon" href="images/web/apple-touch-icon.png">
   <!-- BRAND FONT: Myriad Pro via Adobe Fonts.
-       Create a Web Project at fonts.adobe.com containing Myriad Pro (Regular, Italic, Semibold, Bold, Bold Italic),
-       then replace XXXXXXX below with the project ID and uncomment the line. -->
+       Create a Web Project at fonts.adobe.com containing Myriad Pro (Regular, Italic, Semibold, Bold),
+       then replace XXXXXXX below with the project ID and uncomment the line (on every page). -->
   <!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
-  <style>
-
-    /* ─────────────────────────────────────────
-       TOKENS & RESET
-    ───────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      /* Brand colours — sampled from the Cairns Consultancy logo (and banner).
-         Print equivalents: green C80 Y100 K20 · light green C50 Y100 · charcoal C20 K80 */
-      --green:       #26983F;   /* brand green (dark end of logo gradient) */
-      --green-light: #8DC63F;   /* brand light green (light end of logo gradient) — use on charcoal */
-      --green-dark:  #1F7F34;   /* hover state */
-      --green-pale:  #F1F8E8;
-      --ink:         #43515A;   /* brand charcoal (logo lettering) — headings & text */
-      --charcoal:    #43515A;   /* brand charcoal — dark section backgrounds */
-      --slate:       #3A464E;
-      --mid:         #5D6870;
-      --warm:        #F3F4F4;
-      --white:       #ffffff;
-      --font:        "myriad-pro", "Myriad Pro", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      --ease:        cubic-bezier(0.16, 1, 0.3, 1);
-      --nav-h:       68px;
-    }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.6; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    button { font-family: inherit; }
-
-    /* ─────────────────────────────────────────
-       SCROLLBAR
-    ───────────────────────────────────────── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #f0f0f0; }
-    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
-
-    /* ─────────────────────────────────────────
-       PROGRESS BAR
-    ───────────────────────────────────────── */
-    #progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
-      background: linear-gradient(90deg, var(--green), #8DC63F);
-      z-index: 9999;
-      box-shadow: 0 0 10px rgba(38,152,63,0.6);
-      transition: width 0.08s linear;
-    }
-
-    /* ─────────────────────────────────────────
-       FLOATING CTA
-    ───────────────────────────────────────── */
-    #float-cta {
-      position: fixed; bottom: 2rem; right: 2rem; z-index: 80;
-      background: var(--green); color: var(--white);
-      padding: 0.85rem 1.75rem; border-radius: 100px;
-      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.01em;
-      box-shadow: 0 8px 32px rgba(38,152,63,0.4), 0 2px 8px rgba(0,0,0,0.1);
-      opacity: 0; transform: translateY(12px) scale(0.96);
-      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.2s;
-      pointer-events: none;
-    }
-    #float-cta.show { opacity: 1; transform: none; pointer-events: auto; }
-    #float-cta:hover { box-shadow: 0 16px 48px rgba(38,152,63,0.5); transform: translateY(-2px); }
-
-    /* ─────────────────────────────────────────
-       UTILITY
-    ───────────────────────────────────────── */
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 2.5rem; }
-    .section { padding: 100px 0; }
-    .label {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--green); margin-bottom: 1rem;
-    }
-    .label::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--green); }
-    h2.title {
-      font-family: var(--font);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800; line-height: 1.1; color: var(--ink);
-      margin-bottom: 1rem;
-    }
-    h2.title--white { color: var(--white); }
-    .sub {
-      font-size: 1.05rem; color: var(--mid);
-      max-width: 520px; line-height: 1.7; margin-bottom: 3.5rem;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.85rem 1.9rem; border-radius: 4px;
-      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.01em;
-      cursor: pointer; border: none; transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn--green { background: var(--green); color: var(--white); box-shadow: 0 4px 16px rgba(38,152,63,0.3); }
-    .btn--green:hover { background: var(--green-dark); box-shadow: 0 8px 28px rgba(38,152,63,0.4); }
-    .btn--ghost-white { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); }
-    .btn--ghost-white:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
-    .btn--white { background: var(--white); color: var(--green-dark); }
-    .btn--white:hover { background: #f0efe9; }
-
-    /* ─────────────────────────────────────────
-       SCROLL REVEAL
-    ───────────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(36px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .reveal.up   { transform: translateY(36px); }
-    .reveal.left { transform: translateX(-36px); }
-    .reveal.right{ transform: translateX(36px); }
-    .reveal.in   { opacity: 1; transform: none; }
-    .d1 { transition-delay: 0.08s; }
-    .d2 { transition-delay: 0.16s; }
-    .d3 { transition-delay: 0.24s; }
-    .d4 { transition-delay: 0.32s; }
-    .d5 { transition-delay: 0.40s; }
-
-    /* ─────────────────────────────────────────
-       WAVE DIVIDERS
-    ───────────────────────────────────────── */
-    .wave { line-height: 0; display: block; overflow: hidden; }
-    .wave svg { display: block; width: 100%; }
-
-    /* ─────────────────────────────────────────
-       NAV
-    ───────────────────────────────────────── */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: var(--nav-h);
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-      transition: box-shadow 0.2s;
-    }
-    #nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
-    .nav-inner {
-      height: 100%; display: flex; align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo { display: flex; flex-direction: column; gap: 0.05rem; }
-    .nav-logo-name { font-size: 1rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
-    .nav-logo-tag  { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
-    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
-    .nav-links a {
-      padding: 0.4rem 0.9rem; font-size: 0.85rem; font-weight: 600;
-      color: var(--mid); border-radius: 3px;
-      transition: color 0.18s, background 0.18s;
-    }
-    .nav-links a:hover { color: var(--ink); background: rgba(0,0,0,0.04); }
-    .nav-links a.active { color: var(--green); }
-    .nav-links .nav-cta {
-      background: var(--green); color: var(--white) !important;
-      padding: 0.45rem 1.1rem; border-radius: 4px; margin-left: 0.5rem;
-    }
-    .nav-links .nav-cta:hover { background: var(--green-dark); }
-    .nav-burger {
-      display: none; flex-direction: column; gap: 5px;
-      background: none; border: none; cursor: pointer; padding: 4px;
-    }
-    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.22s, opacity 0.22s; }
-    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-burger.open span:nth-child(2) { opacity: 0; }
-    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .nav-drawer {
-      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
-      background: var(--white); border-bottom: 2px solid var(--green);
-      padding: 1.25rem 2.5rem 1.75rem; z-index: 99;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-    }
-    .nav-drawer.open { display: block; }
-    .nav-drawer a {
-      display: block; padding: 0.8rem 0; font-size: 1rem;
-      font-weight: 600; border-bottom: 1px solid #f0f0f0; color: var(--ink);
-      transition: color 0.18s;
-    }
-    .nav-drawer a:last-child { border: none; color: var(--green); }
-
-    /* ─────────────────────────────────────────
-       HERO
-    ───────────────────────────────────────── */
-    .hero {
-      min-height: 100vh; padding-top: var(--nav-h);
-      display: grid; grid-template-columns: 55% 45%;
-      background: var(--charcoal);
-      position: relative; overflow: hidden;
-    }
-    @keyframes bg-breathe {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.7; }
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0; z-index: 1;
-      background:
-        radial-gradient(ellipse at 20% 60%, rgba(38,152,63,0.14) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(38,152,63,0.1) 0%, transparent 50%);
-      animation: bg-breathe 10s ease-in-out infinite;
-    }
-    .hero-text {
-      position: relative; z-index: 2;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 5rem 3rem 5rem 0;
-      padding-left: max(2.5rem, calc((100vw - 1120px) / 2 + 2.5rem));
-    }
-    .hero-eyebrow {
-      font-size: clamp(0.72rem, 1vw, 0.95rem); font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--green-light); margin-bottom: 1.75rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--green-light); }
-    .hero-eyebrow-sep { color: var(--green-light); font-weight: 300; padding: 0 0.45rem; }
-    .hero h1 {
-      font-family: var(--font);
-      font-size: clamp(2.5rem, 4.4vw, 4rem);
-      font-weight: 700; color: var(--white); line-height: 1.05;
-      margin-bottom: 1.75rem; letter-spacing: -0.015em;
-      text-wrap: balance;
-    }
-    .hero h1 em { font-style: normal; color: var(--green-light); white-space: nowrap; }
-    .hero-desc {
-      font-size: 1.1rem; color: rgba(255,255,255,0.85);
-      line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem;
-    }
-    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
-    .hero-rule { width: 40px; height: 1px; background: rgba(255,255,255,0.15); margin-bottom: 2rem; }
-    .hero-creds-name {
-      font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem;
-    }
-    .hero-creds-letters { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-bottom: 1.25rem; }
-    .hero-badges { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .hero-badge {
-      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--green-light); line-height: 1.5;
-      border-left: 2px solid rgba(141,198,63,0.55); padding-left: 0.75rem;
-    }
-    /* Decorative floating triangles */
-    .hero-shape {
-      position: absolute; pointer-events: none; z-index: 0;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50%       { transform: translateY(-22px) rotate(6deg); }
-    }
-    /* Hero photo */
-    .hero-photo {
-      position: relative; overflow: hidden;
-    }
-    .hero-photo::before {
-      content: ''; position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(to right, var(--charcoal) 0%, transparent 35%);
-    }
-    .hero-photo img {
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center top;
-      filter: brightness(0.75) contrast(1.08) saturate(0.9);
-      transition: transform 8s linear;
-    }
-    .hero-photo-quote {
-      position: absolute; bottom: 2.5rem; left: 2rem; right: 2rem; z-index: 3;
-      border-left: 3px solid var(--green-light); padding-left: 1.25rem;
-      font-family: var(--font);
-      font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.85);
-      line-height: 1.55;
-    }
-    /* Scroll arrow */
-    .hero-scroll {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      color: rgba(255,255,255,0.6); font-size: 0.65rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase; cursor: default;
-      animation: scroll-bounce 2s ease-in-out infinite;
-    }
-    @keyframes scroll-bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50%       { transform: translateX(-50%) translateY(6px); }
-    }
-    .hero-scroll svg { width: 20px; height: 20px; stroke: rgba(255,255,255,0.3); fill: none; stroke-width: 1.5; }
-
-    /* ─────────────────────────────────────────
-       SEEN-IN STRIP
-    ───────────────────────────────────────── */
-    .seen-in {
-      background: var(--white); padding: 18px 0;
-      border-bottom: 1px solid #ebebeb;
-    }
-    .seen-in-row {
-      display: flex; align-items: center; gap: 0; flex-wrap: wrap;
-    }
-    .seen-in-label {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
-      text-transform: uppercase; color: #bbb;
-      padding-right: 2rem; border-right: 1px solid #e0e0e0; margin-right: 2rem;
-      flex-shrink: 0; white-space: nowrap;
-    }
-    .seen-in-logos { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
-    .seen-logo-img { height: 36px; width: auto; border-radius: 4px; opacity: 0.75; transition: opacity 0.2s; }
-    .seen-logo-img:hover { opacity: 1; }
-    .seen-logo {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-      text-transform: uppercase; color: #c0c0c0;
-      transition: color 0.2s, transform 0.2s;
-      white-space: nowrap;
-    }
-    .seen-logo:hover { color: var(--ink); transform: translateY(-1px); }
-
-    /* ─────────────────────────────────────────
-       ABOUT
-    ───────────────────────────────────────── */
-    .about-grid {
-      display: grid; grid-template-columns: 380px 1fr; gap: 6rem; align-items: start;
-    }
-    .about-visual { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
-    .about-photo {
-      width: 220px; height: 220px; border-radius: 50%;
-      object-fit: cover; object-position: right top;
-      border: 4px solid var(--green);
-      box-shadow: 0 12px 48px rgba(38,152,63,0.2), 0 0 0 8px rgba(38,152,63,0.07);
-      transition: transform 0.4s var(--ease), box-shadow 0.4s;
-    }
-    .about-photo:hover { transform: scale(1.03); box-shadow: 0 20px 64px rgba(38,152,63,0.25), 0 0 0 8px rgba(38,152,63,0.1); }
-    .about-text { padding-top: 0.5rem; }
-    .about-text p { font-size: 0.97rem; color: var(--mid); line-height: 1.8; margin-bottom: 1.1rem; }
-    .about-text p strong { color: var(--ink); }
-    .pillars { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
-    .pillar { display: flex; gap: 1rem; align-items: flex-start; }
-    .pillar-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--green);
-      flex-shrink: 0; margin-top: 6px;
-    }
-    .pillar h3 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; }
-    .pillar p  { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
-
-    /* Credentials bar */
-    .cred-bar {
-      background: var(--green-pale);
-      border-top: 1px solid rgba(38,152,63,0.15);
-      border-bottom: 1px solid rgba(38,152,63,0.15);
-      padding: 16px 0; margin-top: 80px;
-    }
-    .cred-bar-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.9rem 2.5rem; flex-wrap: wrap;
-    }
-    .cred-pill {
-      display: flex; align-items: center; gap: 0.5rem;
-      font-size: 0.78rem; font-weight: 600; color: var(--green-dark);
-    }
-    .cred-pill svg { width: 15px; height: 15px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-    /* ─────────────────────────────────────────
-       SERVICES — INSPIRE → ALIGN → EMBED
-    ───────────────────────────────────────── */
-    .services-section { background: var(--charcoal); padding: 100px 0; position: relative; }
-    .label--light { color: var(--green-light); }
-    .label--light::before { background: var(--green-light); }
-    .sub--light { color: rgba(255,255,255,0.8); max-width: 680px; margin-bottom: 0; }
-    /* Pillars */
-    .pillars-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 2.25rem; }
-    .pillars-row-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: rgba(255,255,255,0.7); margin-right: 0.5rem;
-    }
-    .pillar-chip {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      padding: 0.5rem 1.1rem 0.5rem 0.85rem; border-radius: 100px;
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05);
-      font-size: 0.9rem; font-weight: 600; color: var(--white);
-    }
-    .pillar-chip svg { width: 20px; height: 20px; stroke: var(--green-light); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    /* Journey cards */
-    .journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2.75rem; }
-    .journey-card {
-      position: relative;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12); border-top: 4px solid var(--green-light);
-      border-radius: 8px; padding: 2rem 1.75rem 2.25rem;
-    }
-    .journey-card:not(:last-child)::after {
-      content: '→'; position: absolute; z-index: 2;
-      top: 2.35rem; right: calc(-0.875rem - 17px);
-      width: 34px; height: 34px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--green-light); color: var(--charcoal);
-      font-size: 1.05rem; font-weight: 700; line-height: 1;
-      box-shadow: 0 0 0 5px var(--charcoal);
-    }
-    .journey-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-    .journey-icon {
-      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(141,198,63,0.14); border: 1px solid rgba(141,198,63,0.35);
-    }
-    .journey-icon svg { width: 26px; height: 26px; stroke: var(--green-light); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .journey-step {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: rgba(255,255,255,0.7); text-align: right;
-    }
-    .journey-title {
-      font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--green-light); margin-bottom: 0.4rem;
-    }
-    .journey-service { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; line-height: 1.35; }
-    .journey-desc { font-size: 0.92rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 1.5rem; }
-    .journey-list-head {
-      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--green-light); padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.12); margin-bottom: 0.8rem;
-    }
-    .journey-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-    .journey-list li {
-      font-size: 0.88rem; color: rgba(255,255,255,0.9); line-height: 1.45;
-      display: flex; gap: 0.6rem; align-items: flex-start;
-    }
-    .journey-list li::before { content: '—'; color: var(--green-light); flex-shrink: 0; font-weight: 700; }
-    @media (max-width: 900px) {
-      .journey { grid-template-columns: 1fr; gap: 2.25rem; max-width: 560px; }
-      .journey-card:not(:last-child)::after {
-        content: '↓'; top: auto; right: auto; left: 50%; bottom: calc(-1.125rem - 17px); transform: translateX(-50%);
-      }
-    }
-
-    /* ─────────────────────────────────────────
-       SPEAKING
-    ───────────────────────────────────────── */
-    .speaking-meta {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-      margin-top: 3rem; padding-top: 3rem; border-top: 1px solid #ebebeb;
-    }
-    .speaking-meta-head {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--green); margin-bottom: 1.25rem;
-    }
-    .appearances-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0; }
-    .appearance {
-      display: flex; align-items: flex-start; gap: 0.85rem;
-      padding: 0.85rem 0; border-bottom: 1px solid #ebebeb;
-    }
-    .appearance:last-child { border-bottom: none; }
-    .app-type {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--green); background: var(--green-pale);
-      padding: 0.2rem 0.6rem; border-radius: 2px; flex-shrink: 0; margin-top: 2px;
-    }
-    .app-title { font-size: 0.88rem; color: var(--ink); line-height: 1.45; font-weight: 500; }
-
-    /* Topics numbered list */
-    .topics-list { margin-top: 0; }
-    .topic-row {
-      display: grid; grid-template-columns: 32px 1fr;
-      align-items: center; gap: 0.85rem;
-      padding: 0.8rem 0; border-bottom: 1px solid #ebebeb;
-    }
-    .topic-row:first-child { border-top: 1px solid #ebebeb; }
-    .topic-num { font-size: 0.65rem; font-weight: 800; color: var(--green); letter-spacing: 0.06em; }
-    .topic-content h4 { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-
-    /* ─────────────────────────────────────────
-       IMPACT — STATS
-    ───────────────────────────────────────── */
-    .impact-stats { padding: 80px 0; background: var(--warm); }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
-    .stat-card {
-      background: var(--white); border-radius: 8px;
-      border: 1px solid rgba(0,0,0,0.06);
-      padding: 2.25rem 1.5rem; text-align: center;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s;
-    }
-    .stat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(38,152,63,0.12); }
-    .stat-num {
-      font-family: var(--font);
-      font-size: 3rem; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 0.6rem;
-    }
-    .stat-label { font-size: 0.86rem; color: var(--mid); line-height: 1.5; }
-
-    /* ─────────────────────────────────────────
-       IMPACT — SMSM
-    ───────────────────────────────────────── */
-    .smsm-section { background: var(--charcoal); padding: 100px 0; position: relative; }
-    .smsm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-bottom: 3.5rem; }
-    .smsm-text { }
-    .smsm-text p { font-size: 0.97rem; color: rgba(255,255,255,0.85); line-height: 1.8; margin-bottom: 1.1rem; }
-    .smsm-text p strong { color: var(--white); }
-    .smsm-results {
-      margin-top: 2rem; padding: 2rem;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-      border-left: 3px solid var(--green-light); border-radius: 4px;
-    }
-    .smsm-results-label {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--green-light); margin-bottom: 1.25rem;
-    }
-    .smsm-result {
-      display: flex; gap: 0.9rem; align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-    .smsm-result:last-child { margin-bottom: 0; }
-    .smsm-result-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); flex-shrink: 0; margin-top: 6px; }
-    .smsm-result p { font-size: 0.88rem; color: rgba(255,255,255,0.88); line-height: 1.55; }
-    .smsm-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-    .smsm-photos { align-items: stretch; }
-    .smsm-photos img {
-      width: 100%; height: 480px; object-fit: cover;
-      border-radius: 5px;
-      transition: transform 0.35s var(--ease), box-shadow 0.35s;
-    }
-    .smsm-photos img:last-child {
-      object-fit: contain; background: rgba(0,0,0,0.18);
-    }
-    .smsm-photos img:hover { transform: scale(1.04); box-shadow: 0 16px 48px rgba(0,0,0,0.4); z-index: 2; position: relative; }
-
-    /* ─────────────────────────────────────────
-       AWARDS
-    ───────────────────────────────────────── */
-    .awards-section { padding: 100px 0; background: var(--white); }
-    .awards-hero-img {
-      width: 100%; height: 320px;
-      object-fit: cover; object-position: center 25%;
-      border-radius: 8px; margin-bottom: 2.5rem;
-      box-shadow: 0 12px 48px rgba(0,0,0,0.1);
-    }
-    .awards-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
-    .award-card {
-      display: flex; gap: 1rem; padding: 1.75rem;
-      background: var(--warm); border-radius: 6px; border: 1px solid #e8e8e8;
-      transition: transform 0.22s var(--ease), box-shadow 0.22s;
-    }
-    .award-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
-    .award-star { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
-    .award-title { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
-    .award-body  { font-size: 0.82rem; color: var(--mid); line-height: 1.55; }
-
-    /* ─────────────────────────────────────────
-       TESTIMONIALS — CAROUSEL
-    ───────────────────────────────────────── */
-    .testimonials-section { background: var(--charcoal); padding: 100px 0; }
-    .tc-outer { position: relative; margin-top: 2.5rem; }
-    .tc-carousel {
-      position: relative; min-height: 250px; overflow: hidden;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-left: 4px solid var(--green-light);
-      border-radius: 6px;
-    }
-    .tc-slide {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 2.5rem 5.5rem;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.65s ease;
-    }
-    .tc-slide.active { opacity: 1; pointer-events: auto; }
-    .tc-quote {
-      font-family: var(--font);
-      font-size: clamp(0.97rem, 1.75vw, 1.12rem);
-      font-style: normal; font-weight: 400; color: rgba(255,255,255,0.88);
-      line-height: 1.78; margin-bottom: 1.25rem;
-    }
-    .tc-quote::before { content: '\201C'; color: var(--green-light); font-size: 1.8rem; line-height: 0; vertical-align: -0.3em; margin-right: 0.1rem; }
-    .tc-quote::after  { content: '\201D'; color: var(--green-light); font-size: 1.8rem; line-height: 0; vertical-align: -0.3em; margin-left: 0.1rem; }
-    .tc-attr-name { font-size: 0.88rem; font-weight: 700; color: var(--green-light); margin-bottom: 0.2rem; }
-    .tc-attr-role { font-size: 0.76rem; color: rgba(255,255,255,0.7); }
-    .tc-cat { align-self: flex-start; display: inline-block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.22rem 0.7rem; border-radius: 2rem; margin-bottom: 1.1rem; }
-    .tc-cat--speaking  { background: rgba(141,198,63,0.16); color: #8DC63F; }
-    .tc-cat--training  { background: rgba(141,198,63,0.16); color: #8DC63F; }
-    .tc-cat--advocacy  { background: rgba(141,198,63,0.16); color: #8DC63F; }
-    .tc-cat--advisory  { background: rgba(141,198,63,0.16); color: #8DC63F; }
-    .tc-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 50%; width: 40px; height: 40px; z-index: 4;
-      display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.75); cursor: pointer; font-size: 1.3rem;
-      transition: background 0.2s, color 0.2s;
-    }
-    .tc-arrow:hover { background: rgba(38,152,63,0.2); color: var(--white); }
-    .tc-prev { left: 0.75rem; }
-    .tc-next { right: 0.75rem; }
-    .tc-controls-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 1.25rem; margin-top: 1.25rem; flex-wrap: wrap;
-    }
-    .tc-pause-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 4px; padding: 0.45rem 1.1rem;
-      color: var(--green-light); cursor: pointer; font-family: inherit;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
-      transition: background 0.2s;
-    }
-    .tc-pause-btn:hover { background: rgba(38,152,63,0.15); }
-    .tc-prog-wrap { flex: 1; max-width: 260px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
-    .tc-prog-bar  { height: 100%; background: var(--green-light); border-radius: 2px; width: 0%; transition: width 0.08s linear; }
-    .tc-count     { font-size: 0.72rem; color: rgba(255,255,255,0.65); font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
-    @media (max-width: 640px) {
-      .tc-carousel { min-height: 380px; }
-      .tc-slide    { padding: 2rem 3rem; }
-    }
-
-    /* ─────────────────────────────────────────
-       PULL QUOTE
-    ───────────────────────────────────────── */
-    .pull-quote-section {
-      background: var(--slate); padding: 72px 0; text-align: center;
-    }
-    .pull-quote {
-      font-family: var(--font);
-      font-size: clamp(1.3rem, 2.8vw, 1.8rem);
-      font-style: italic; font-weight: 700;
-      color: var(--white); line-height: 1.5;
-      max-width: 760px; margin: 0 auto 1.5rem;
-    }
-    .pull-quote-attr { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
-
-    /* ─────────────────────────────────────────
-       CONTACT
-    ───────────────────────────────────────── */
-    .contact-section { background: var(--charcoal); padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-    .contact-inner { max-width: 740px; margin: 0 auto; }
-    .contact-inner .label::before { background: var(--green-light); }
-    .contact-inner .label { color: var(--green-light); }
-    .contact-inner h2 { font-family: var(--font); font-size: clamp(2rem,4vw,2.8rem); font-weight: 800; color: var(--white); margin-bottom: 0.75rem; }
-    .contact-inner > p { font-size: 1.05rem; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 2.5rem; }
-    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .fg { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-    .fg--full { grid-column: 1 / -1; }
-    .fg label { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.85); }
-    .fg input, .fg select, .fg textarea {
-      background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2);
-      border-radius: 4px; padding: 0.8rem 1rem; font-size: 0.95rem;
-      color: var(--white); font-family: inherit; outline: none;
-      width: 100%; min-width: 0;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.5); }
-    .fg input:focus, .fg select:focus, .fg textarea:focus {
-      border-color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.15);
-    }
-    .fg select option { background: var(--charcoal); color: var(--white); }
-    .fg textarea { resize: vertical; min-height: 120px; }
-    #form-success {
-      display: none; text-align: center; padding: 1rem;
-      font-weight: 600; color: var(--white); font-size: 1rem;
-    }
-
-    /* ─────────────────────────────────────────
-       FOOTER
-    ───────────────────────────────────────── */
-    footer { background: var(--charcoal); padding: 56px 0 32px; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-    .footer-brand-name {
-      font-size: 1.05rem; font-weight: 800; color: var(--white); margin-bottom: 0.5rem; letter-spacing: -0.01em;
-    }
-    .footer-brand-name span { color: var(--green-light); }
-    .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.7; max-width: 320px; }
-    .footer-col h4 {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--green-light); margin-bottom: 1.1rem;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-    .footer-col ul a { font-size: 0.85rem; color: rgba(255,255,255,0.78); transition: color 0.18s; }
-    .footer-col ul a:hover { color: var(--white); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
-    }
-    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.62); }
-    .footer-link { color: rgba(255,255,255,0.78); transition: color 0.18s; }
-    .footer-link:hover { color: var(--white); }
-
-    /* ─────────────────────────────────────────
-       RESPONSIVE
-    ───────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .hero            { grid-template-columns: 1fr; min-height: auto; }
-      .hero-text       { padding: 4rem 2.5rem 3rem; }
-      .hero-photo      { height: 55vw; min-height: 320px; }
-      .hero-photo::before { background: linear-gradient(to bottom, var(--charcoal) 0%, transparent 30%); }
-      .about-grid      { grid-template-columns: 1fr; gap: 3rem; }
-      .about-visual    { flex-direction: row; align-items: flex-start; gap: 2rem; }
-      .speaking-meta    { grid-template-columns: 1fr 1fr; gap: 2rem; }
-      .stats-grid      { grid-template-columns: repeat(2,1fr); }
-      .smsm-grid       { grid-template-columns: 1fr; gap: 2.5rem; }
-      .smsm-photos     { grid-template-columns: 1fr; }
-      .awards-grid     { grid-template-columns: 1fr 1fr; }
-      .testimonials-grid{ grid-template-columns: 1fr; }
-      .footer-grid     { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      .wrap            { padding: 0 1.25rem; }
-      .section         { padding: 60px 0; }
-      .nav-links       { display: none; }
-      .nav-burger      { display: flex; }
-      .nav-logo img    { height: 28px; }
-      .stats-grid      { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .stat-card       { padding: 1.75rem 0.9rem; min-width: 0; }
-      .stat-num        { font-size: 2.4rem; }
-      .awards-grid     { grid-template-columns: 1fr; }
-      .contact-form    { grid-template-columns: 1fr; }
-      .footer-grid     { grid-template-columns: 1fr; gap: 2rem; }
-      .about-visual    { flex-direction: column; align-items: center; }
-      .cred-bar-row    { flex-wrap: wrap; gap: 1rem; }
-      .cred-pill       { font-size: 0.72rem; }
-      h2.title         { font-size: 1.75rem; }
-      .hero-eyebrow    { font-size: 0.6rem; letter-spacing: 0.1em; flex-wrap: wrap; gap: 0.4rem; }
-      .hero-eyebrow::before { display: none; }
-      .hero-photo      { height: 75vw; min-height: 280px; max-height: 420px; }
-      .hero-photo img  { object-position: center 30%; transform: none !important; transition: none !important; }
-      .hero-photo::before { background: linear-gradient(to bottom, var(--charcoal) 0%, transparent 25%); }
-      .hero-photo-quote { display: none; }
-      .hero-badges     { gap: 0.75rem; }
-      .hero-badge      { font-size: 0.6rem; padding: 0.5rem 0.8rem; }
-      .seen-in-logos   { gap: 1rem; }
-      .seen-logo       { font-size: 0.6rem; }
-      .seen-logo-img   { height: 28px; }
-      .tc-slide        { padding: 2rem 2.5rem; }
-      .tc-arrow        { display: none; }
-      .speaking-meta   { grid-template-columns: 1fr; }
-      .smsm-photos     { grid-template-columns: 1fr; }
-      .smsm-photos img { height: 260px; }
-      .smsm-photos img:last-child { height: auto; }
-      /* slide-ins come up from below on phones, so nothing pokes past the screen edge */
-      .reveal.left, .reveal.right { transform: translateY(36px); }
-      .reveal.left.in, .reveal.right.in { transform: none; }
-      /* photo strip — stack on mobile */
-      .photo-strip-grid { grid-template-columns: 1fr !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/site.js" defer></script>
+  <script>
+    /* Links to the old one-page site (e.g. /#services) open the matching new page */
+    (function () {
+      var moved = { '#about': 'about', '#services': 'services', '#speaking': 'speaking', '#impact': 'impact', '#awards': 'impact#awards', '#contact': 'contact' };
+      if (moved[location.hash]) location.replace(moved[location.hash]);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kate Cairns", "honorificSuffix": "BEng (Hons) MSc DIC CEnv CEng FICE", "jobTitle": "Keynote Speaker, Trainer and Consultant", "description": "Saving time, money, reputation and lives by driving best practice in Sustainability, Safety & Inclusivity across Engineering, Construction & Logistics.", "worksFor": {"@type": "Organization", "name": "Cairns Consultancy", "url": "https://www.cairnsconsultancy.com", "email": "info@cairnsconsultancy.com"}, "sameAs": ["https://www.linkedin.com/in/kate-cairns/"]}</script>
 </head>
-<body>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
 
-<div id="progress"></div>
-<a href="#contact" id="float-cta">Book Kate ↗</a>
+  <!-- ═════════════ HEADER & MENU ═════════════ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="images/web/logo-cc.webp" alt="Cairns Consultancy home" width="186" height="40">
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="about">About</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="speaking">Speaking</a></li>
+          <li><a href="impact">Impact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="social-link" href="https://www.linkedin.com/in/kate-cairns/" target="_blank" rel="noopener" aria-label="Kate Cairns on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a class="btn btn--primary btn--sm" href="contact">Book Kate</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
 
-<!-- ══════════ NAV ══════════ -->
-<nav id="nav">
-  <div class="wrap nav-inner">
-    <a href="#" class="nav-logo">
-      <img src="images/logo-cc.jpg" alt="Cairns Consultancy" style="height:36px;width:auto;display:block;" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about"    data-section="about">About</a></li>
-      <li><a href="#services" data-section="services">Services</a></li>
-      <li><a href="#speaking" data-section="speaking">Speaking</a></li>
-      <li><a href="#impact"   data-section="impact">Impact</a></li>
-      <li><a href="#contact"  class="nav-cta">Get in Touch</a></li>
-      <li><a href="https://www.linkedin.com/in/kate-cairns/" target="_blank" rel="noopener" style="color:var(--mid);padding:0.4rem 0.7rem;" title="Kate Cairns on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:block;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <ul>
+      <li><a href="./" aria-current="page">Home <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="about">About <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="services">Services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="speaking">Speaking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="impact">Impact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+      <li><a href="contact">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
     </ul>
-    <button class="nav-burger" id="burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="nav-drawer" id="drawer">
-  <a href="#about"    onclick="closeDrawer()">About</a>
-  <a href="#services" onclick="closeDrawer()">Services</a>
-  <a href="#speaking" onclick="closeDrawer()">Speaking</a>
-  <a href="#impact"   onclick="closeDrawer()">Impact</a>
-  <a href="#contact"  onclick="closeDrawer()">Get in Touch →</a>
-</div>
-
-<!-- ══════════ HERO ══════════ -->
-<section class="hero" id="top">
-  <!-- Floating decorative triangles -->
-  <svg class="hero-shape" style="top:12%;left:3%;width:90px;height:90px;opacity:0.06;animation:float 9s ease-in-out infinite;" viewBox="0 0 90 90"><polygon points="45,4 86,82 4,82" fill="none" stroke="#26983F" stroke-width="1.5"/></svg>
-  <svg class="hero-shape" style="bottom:22%;left:8%;width:55px;height:55px;opacity:0.07;animation:float 13s ease-in-out infinite;animation-delay:-5s;" viewBox="0 0 55 55"><circle cx="27" cy="27" r="25" fill="none" stroke="#26983F" stroke-width="1"/></svg>
-  <svg class="hero-shape" style="top:30%;left:48%;width:70px;height:70px;opacity:0.04;animation:float 11s ease-in-out infinite;animation-delay:-2s;" viewBox="0 0 70 70"><polygon points="35,4 66,62 4,62" fill="rgba(38,152,63,0.8)" stroke="none"/></svg>
-
-  <div class="hero-text">
-    <p class="hero-eyebrow"><span>Keynote Speaker <span class="hero-eyebrow-sep">|</span> Trainer <span class="hero-eyebrow-sep">|</span> Consultant</span></p>
-    <h1>Saving time, money, reputation <em>and lives.</em></h1>
-    <p class="hero-desc">Driving best practice in Sustainability, Safety &amp; Inclusivity across Engineering, Construction &amp; Logistics.</p>
-    <div class="hero-actions">
-      <a href="#services" class="btn btn--green">Explore Services</a>
-      <a href="#speaking" class="btn btn--ghost-white">Book Kate to Speak</a>
+    <a class="btn btn--primary" href="contact">Book Kate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="drawer-meta">
+      <a href="mailto:info@cairnsconsultancy.com">info@cairnsconsultancy.com</a>
+      <a href="https://www.linkedin.com/in/kate-cairns/" target="_blank" rel="noopener">Kate on LinkedIn</a>
     </div>
-    <div class="hero-rule"></div>
-    <div class="hero-creds-name">Kate Cairns</div>
-    <div class="hero-creds-letters">BEng (Hons) MSc DIC &nbsp;·&nbsp; CEnv CEng FICE</div>
-    <div class="hero-badges">
-      <div class="hero-badge">Telegraph / WES Top 50<br>Women in Engineering</div>
-      <div class="hero-badge">NCE Above<br>&amp; Beyond Award</div>
-      <div class="hero-badge">Northern Power Woman<br>Person with a Purpose</div>
-    </div>
-  </div>
+  </nav>
 
-  <div class="hero-photo">
-    <img src="images/kate-speaking-podium.png" alt="Kate Cairns speaking at conference" id="hero-img" />
-    <div class="hero-photo-quote">"Construction has traditionally wreaked havoc on our planet.<br>I wanted to help change that."</div>
-  </div>
+  <main id="main">
 
-  <div class="hero-scroll">
-    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    scroll
-  </div>
-</section>
-
-<!-- ══════════ AS SEEN IN ══════════ -->
-<div class="seen-in">
-  <div class="wrap">
-    <div class="seen-in-row">
-      <span class="seen-in-label">As seen in</span>
-      <div class="seen-in-logos">
-        <span class="seen-logo">The Telegraph</span>
-        <span class="seen-logo">New Civil Engineer</span>
-        <span class="seen-logo">Institution of Civil Engineers</span>
-        <span class="seen-logo">House of Commons</span>
-        <span class="seen-logo">London Assembly</span>
-        <span class="seen-logo">ITV News</span>
-        <span class="seen-logo">LBC 97.3FM</span>
-        <img src="images/logo-clocs.jpg" alt="CLOCS" class="seen-logo-img" title="CLOCS — Construction Logistics and Community Safety" />
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════ ABOUT ══════════ -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-visual reveal left">
-        <img
-          class="about-photo"
-          src="images/kate-northern-power-women.png"
-          alt="Kate Cairns at Northern Power Women awards"
-        />
-        <!-- Triangle infographic -->
-        <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" style="width:260px;height:auto;opacity:0.9;">
-          <polygon points="150,10 290,265 10,265" fill="none" stroke="#26983F" stroke-width="2.5"/>
-          <polygon points="150,58 243,230 57,230" fill="rgba(38,152,63,0.07)" stroke="#26983F" stroke-width="1.8" stroke-dasharray="6,4"/>
-          <polygon points="150,106 196,196 104,196" fill="rgba(38,152,63,0.16)" stroke="#26983F" stroke-width="2"/>
-          <text x="150" y="278" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="10" font-weight="700" fill="#26983F" letter-spacing="2">SUSTAINABILITY</text>
-          <text x="150" y="245" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="9"  font-weight="600" fill="#1F7F34">SAFETY</text>
-          <text x="150" y="168" text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8"  font-weight="600" fill="#43515A">INCLUSIVITY</text>
-          <text x="150" y="7"   text-anchor="middle" font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#999">ENGINEERING</text>
-          <text x="295" y="272" text-anchor="end"    font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#999">CONSTRUCTION</text>
-          <text x="5"   y="272" text-anchor="start"  font-family="myriad-pro, Myriad Pro, Arial, sans-serif" font-size="8" fill="#999">LOGISTICS</text>
-        </svg>
-      </div>
-
-      <div class="about-text reveal right">
-        <span class="label">About Kate</span>
-        <h2 class="title">Bringing Expertise<br>to the Hard Problems</h2>
-        <p>Kate Cairns grew up on the wild Northumberland coastline — a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>
-        <p>She helped instigate and develop <strong>CEEQUAL</strong> (now BREEAM Infrastructure) — the world's first sustainability standard for civil engineering — and served on its board for eight years. She is a long-standing Ambassador and Trainer for <strong>CLOCS</strong>, the UK's construction logistics and community safety standard. She is a <strong>Fellow of the ICE (FICE)</strong>, <strong>Chartered Engineer (CEng)</strong>, <strong>Chartered Environmentalist (CEnv)</strong>, former elected <strong>ICE Council Member</strong> &amp; Chair of the <strong>ICE Fairness, Inclusion and Respect Panel</strong>, and former <strong>Royal Academy of Engineering Visiting Professor</strong> at Durham University. She has also served on the <strong>BRE Global Governing Body</strong>.</p>
-        <p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.</p>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Credentials bar -->
-<div class="cred-bar">
-  <div class="wrap">
-    <div class="cred-bar-row">
-      <div class="cred-pill">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        Fellow of the ICE (FICE)
-      </div>
-      <div class="cred-pill">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Chartered Engineer (CEng)
-      </div>
-      <div class="cred-pill">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Chartered Environmentalist (CEnv)
-      </div>
-      <div class="cred-pill">
-        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        Former RAEng Visiting Professor · Durham University
-      </div>
-      <div class="cred-pill">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Former Chair · ICE Fairness, Inclusion &amp; Respect
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════ SERVICES — INSPIRE → ALIGN → EMBED ══════════ -->
-<section class="services-section" id="services">
-  <div class="wrap">
-    <span class="label label--light">What Kate Offers</span>
-    <h2 class="title title--white">A Three-Tier Progressive Framework for Change</h2>
-    <p class="sub sub--light">Most organisations have immaculate safety and ESG policies on paper, yet real-world risk continues out of sight and beyond site gates. Kate helps boards, project directors and supply chains bridge the gap between policy and practice through a three-stage progressive shift: Awareness (exposing our blind spots) → Acceptance (of our part) → Action (to make change).</p>
-
-    <!-- The three pillars -->
-    <div class="pillars-row reveal">
-      <span class="pillars-row-label">Across three pillars</span>
-      <span class="pillar-chip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-        Sustainability
-      </span>
-      <span class="pillar-chip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>
-        Safety
-      </span>
-      <span class="pillar-chip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
-        Inclusivity
-      </span>
-    </div>
-
-    <!-- The journey: three cards -->
-    <div class="journey">
-
-      <article class="journey-card reveal d1">
-        <div class="journey-top">
-          <span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
-          <span class="journey-step">01 · Awareness</span>
+    <!-- ═════════════ HERO ═════════════ -->
+    <section class="hero on-dark" aria-labelledby="page-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="kicker reveal">Keynote Speaker | Trainer | Consultant</p>
+          <h1 id="page-title" class="reveal d1">Saving time, money, reputation <em>and lives.</em></h1>
+          <p class="lede reveal d2">Driving best practice in Sustainability, Safety &amp; Inclusivity across Engineering, Construction &amp; Logistics.</p>
+          <div class="hero-actions reveal d3">
+            <a class="btn btn--accent" href="contact?service=speaking">Book Kate to Speak <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="link-arrow" href="services">Explore services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="hero-meta reveal d4">
+            <p class="hero-creds"><strong>Kate Cairns</strong> BEng (Hons) MSc DIC · CEnv CEng FICE</p>
+            <ul class="hero-badges">
+              <li>Telegraph / WES Top 50<br>Women in Engineering</li>
+              <li>NCE Above<br>&amp; Beyond Award</li>
+              <li>Northern Power Woman<br>Person with a Purpose</li>
+            </ul>
+          </div>
         </div>
-        <h3 class="journey-title">Inspire</h3>
-        <p class="journey-service">Keynote Speaking</p>
-        <p class="journey-desc">High-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.</p>
-        <p class="journey-list-head">Signature Topics</p>
-        <ul class="journey-list">
-          <li>The Cost of Complacency (Leadership Blind Spots)</li>
-          <li>Death is the Antithesis of Social Value</li>
-          <li>Creating C.H.A.N.G.E.</li>
-          <li>Where Sustainability &amp; Inclusivity Cross Over</li>
-          <li>How to Be Heard (Real Media Influence)</li>
-        </ul>
-      </article>
-
-      <article class="journey-card reveal d2">
-        <div class="journey-top">
-          <span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-          <span class="journey-step">02 · Acceptance</span>
-        </div>
-        <h3 class="journey-title">Align</h3>
-        <p class="journey-service">Workshops &amp; Training</p>
-        <p class="journey-desc">Executive and supply chain workshops moving clients, designers and contractors from signed paperwork to systemic risk ownership, aligning responsibility with reality.</p>
-        <p class="journey-list-head">Core Programmes</p>
-        <ul class="journey-list">
-          <li>Executive Boardroom Briefings</li>
-          <li>The 5 Whys × Influence on Behaviour Workshop</li>
-          <li>Coal-Face-to-Boardroom Listening Rooms</li>
-          <li>CLOCS, CDM &amp; Local Authority Procurement</li>
-        </ul>
-      </article>
-
-      <article class="journey-card reveal d3">
-        <div class="journey-top">
-          <span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-          <span class="journey-step">03 · Action</span>
-        </div>
-        <h3 class="journey-title">Embed</h3>
-        <p class="journey-service">Advisory, Tender, Bid &amp; Peer Review</p>
-        <p class="journey-desc">Strategic bid support, procurement clauses, gap analysis &amp; inclusive masterplanning for major infrastructure.</p>
-        <p class="journey-list-head">Advisory Scope</p>
-        <ul class="journey-list">
-          <li>Major Tender &amp; Bid Support</li>
-          <li>Procurement &amp; Contract Clauses</li>
-          <li>Independent Peer Review &amp; Gap Analysis</li>
-          <li>Inclusive Masterplanning &amp; Cultural Governance</li>
-        </ul>
-      </article>
-
-    </div>
-
-    <div style="text-align:center; margin-top:3rem;">
-      <a href="#contact" class="btn btn--green">Discuss What You Need →</a>
-    </div>
-  </div>
-</section>
-
-<div class="wave" style="background:var(--charcoal);">
-  <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,70 C360,0 1080,70 1440,0 L1440,70 Z" fill="#ffffff"/></svg>
-</div>
-
-<!-- ══════════ SPEAKING ══════════ -->
-<section class="section" id="speaking">
-  <div class="wrap">
-
-    <span class="label">Keynote Speaker</span>
-    <h2 class="title">Kate in Action</h2>
-    <p class="sub" style="margin-bottom:2.5rem;">From global engineering congresses to national conferences — authority, passion and precision on every stage.</p>
-
-    <!-- SHOWREEL: once Kate's 60–90 second speaker showreel is edited, embed it here (one video only). -->
-
-    <!-- Appearances -->
-    <div style="margin-top:3rem; padding-top:3rem; border-top:1px solid #ebebeb;">
-      <p class="speaking-meta-head">Podcasts &amp; Webinars</p>
-      <div class="appearances-list" style="margin-top:0;">
-        <a class="appearance" href="https://majorprojects.org/resources/still-our-responsibility-embedding-clocs-and-safer-logistics-into-major-projects/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">MPA</span><span class="app-title">Still Our Responsibility — Embedding CLOCS (2026) ↗</span></a>
-        <a class="appearance" href="https://podcasts.apple.com/gb/podcast/episode-3-an-interview-with-kate-cairns-road/id1422738957?i=1000422420465" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">ITT</span><span class="app-title">Interview with Kate Cairns — road safety campaigner ↗</span></a>
-        <a class="appearance" href="https://www.agabajer.com/culture-lab-podcast/we-need-actions-not-just-words-with-kate-cairns/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Culture</span><span class="app-title">"We Need Actions, Not Just Words" ↗</span></a>
-        <a class="appearance" href="https://activetrainingteam.co.uk/insights/episode-5-women-in-construction/" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">ATT</span><span class="app-title">Women in Construction — who benefits? ↗</span></a>
-        <a class="appearance" href="https://podcasts.musixmatch.com/podcast/fleet-fyis-a-podcast-by-utilimarc-01hbrnta78y7kvfsfvegpnef7s/episode/the-uk-is-one-of-the-worlds-sustainability-leaders%E2%80%A6will-01hbrnta78y7kvfsfvegpnef9q" target="_blank" rel="noopener" style="text-decoration:none;"><span class="app-type">Fleet</span><span class="app-title">The UK as a Sustainability Leader — Fleet FYI ↗</span></a>
-        <!-- TODO: add the APS webinar link — turn this <div> into <a href="…" target="_blank" rel="noopener"> and add " ↗" to the title -->
-        <div class="appearance"><span class="app-type">APS</span><span class="app-title">APS On-Demand Webinar: Logistics Planning with Kate Cairns (50+ member requests)</span></div>
+        <figure class="hero-figure reveal d2">
+          <div class="hero-photo" data-parallax>
+            <img src="images/web/kate-speaking-podium-portrait.webp" alt="Kate Cairns speaking at a conference" width="1000" height="1250" style="--focus: 50% 20%" fetchpriority="high">
+          </div>
+          <figcaption class="hero-quote">“Construction has traditionally wreaked havoc on our planet. I wanted to help change that.”</figcaption>
+        </figure>
       </div>
-    </div>
+    </section>
 
-    <div style="text-align:center; margin-top:3rem;">
-      <a href="#contact" class="btn btn--green">Book Kate to Speak →</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══════════ PULL QUOTE ══════════ -->
-
-<!-- ══════════ IMPACT — STATS ══════════ -->
-<div class="impact-stats" id="impact">
-  <div class="wrap">
-    <span class="label">Proof of Impact</span>
-    <h2 class="title">Change at Scale</h2>
-    <p class="sub" style="margin-bottom:0;">Real outcomes — from legislation to lives saved.</p>
-    <div class="stats-grid" style="margin-top:3rem;">
-      <a href="https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/" target="_blank" rel="noopener" class="stat-card reveal d1" style="text-decoration:none;cursor:pointer;" title="Source: Road Safety GB">
-        <div class="stat-num" data-target="50" data-suffix="%">50%</div>
-        <div class="stat-label">Reduction in HGV deaths and serious injuries in London under the Mayor's lorry safety scheme <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Road Safety GB</span></div>
-      </a>
-      <a href="https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/" target="_blank" rel="noopener" class="stat-card reveal d2" style="text-decoration:none;cursor:pointer;" title="Source: Loughborough University">
-        <div class="stat-num">29</div>
-        <div class="stat-label">countries have adopted the EU blind-spot law Kate helped change <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Loughborough University</span></div>
-      </a>
-      <a href="https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1" target="_blank" rel="noopener" class="stat-card reveal d3" style="text-decoration:none;cursor:pointer;" title="Source: Motor Transport">
-        <div class="stat-num">90%</div>
-        <div class="stat-label">of fleet managers say drivers feel safer than they did five years ago <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Motor Transport</span></div>
-      </a>
-      <a href="https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1" target="_blank" rel="noopener" class="stat-card reveal d4" style="text-decoration:none;cursor:pointer;" title="Source: Motor Transport">
-        <div class="stat-num">83%</div>
-        <div class="stat-label">said in-cab camera systems helped prevent a serious crash involving one of their drivers <span style="font-size:0.65rem;opacity:0.5;display:block;margin-top:0.5rem;">↗ Motor Transport</span></div>
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════ IMPACT — SEE ME SAVE ME ══════════ -->
-<div class="wave" style="background:#F3F4F4; margin-bottom:-1px;">
-  <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,70 C480,0 960,70 1440,0 L1440,70 Z" fill="#43515A"/></svg>
-</div>
-<section class="smsm-section">
-  <div class="wrap">
-    <span class="label label--light">Campaign Legacy</span>
-    <h2 class="title title--white" style="margin-bottom:2.5rem;">See Me Save Me</h2>
-    <div class="smsm-grid">
-      <div class="smsm-text reveal left">
-        <p>In 2009, Kate's sister <strong>Eilidh</strong> was killed by an HGV with a blind spot the driver couldn't see past. Kate — a civil engineer with the technical knowledge to understand exactly what had happened and why — refused to accept it was inevitable.</p>
-        <p>She founded the <strong>See Me Save Me</strong> campaign to change the law. It worked. EU regulations on HGV blind-spot technology were overhauled, and London introduced the <strong>Direct Vision Standard</strong> — contributing to a <strong style="color:var(--green-light);">50% reduction</strong> in HGV-related deaths and serious injuries in the capital.</p>
-        <p>This campaign is the origin of Kate's expertise — and why she speaks about safety not from a textbook, but from experience.</p>
-      </div>
-      <div class="smsm-text reveal right">
-        <div class="smsm-results">
-          <div class="smsm-results-label">What the campaign achieved</div>
-          <div class="smsm-result"><div class="smsm-result-dot"></div><p>EU law changed — mandatory blind-spot safety technology on HGVs across Europe</p></div>
-          <div class="smsm-result"><div class="smsm-result-dot"></div><p>London's Direct Vision Standard introduced — the world's first scheme of its kind</p></div>
-          <div class="smsm-result"><div class="smsm-result-dot"></div><p>50% reduction in HGV deaths and serious injuries in London since launch</p></div>
-          <div class="smsm-result"><div class="smsm-result-dot"></div><p>Raised at the London Assembly and cited in Parliamentary reports</p></div>
+    <!-- ═════════════ THE CHALLENGE ═════════════ -->
+    <section class="section bg-paper" aria-labelledby="gap-title">
+      <div class="container">
+        <div class="measure">
+          <p class="kicker reveal">The challenge</p>
+          <h2 id="gap-title" class="reveal">Policy on paper. Risk beyond the gates.</h2>
+          <p class="lede intro reveal">Most organisations have immaculate safety and ESG policies on paper, yet real-world risk continues out of sight and beyond site gates. Kate helps boards, project directors and supply chains bridge the gap between policy and practice through a three-stage progressive shift:</p>
+          <ol class="rows rows--map">
+            <li class="reveal d1">
+              <span class="num">01</span>
+              <h3>Awareness<span class="sub">exposing our blind spots</span></h3>
+              <p>Inspire · Keynote Speaking</p>
+            </li>
+            <li class="reveal d2">
+              <span class="num">02</span>
+              <h3>Acceptance<span class="sub">of our part</span></h3>
+              <p>Align · Workshops &amp; Training</p>
+            </li>
+            <li class="reveal d3">
+              <span class="num">03</span>
+              <h3>Action<span class="sub">to make change</span></h3>
+              <p>Embed · Advisory, Tender, Bid &amp; Peer Review</p>
+            </li>
+          </ol>
         </div>
       </div>
-    </div>
-    <div class="smsm-photos reveal">
-      <img src="images/kate-hgv.png"      alt="Kate demonstrating HGV blind spot" />
-      <img src="images/kate-nce-cover.png" alt="Kate on the cover of New Civil Engineer magazine" />
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════ AWARDS ══════════ -->
-<section class="awards-section" id="awards">
-  <div class="wrap">
-    <span class="label">Recognition</span>
-    <h2 class="title">Awards &amp; Honours</h2>
-    <img
-      class="awards-hero-img reveal"
-      src="images/kate-princess-anne.png"
-      alt="Kate Cairns in conversation with HRH Princess Anne"
-    />
-    <div class="awards-grid">
-      <div class="award-card reveal d1">
-        <div class="award-star">★</div>
-        <div>
-          <div class="award-title">Telegraph / WES — Top 50 Women in Engineering</div>
-          <div class="award-body">National recognition for exceptional contribution to the engineering profession — Returners &amp; Transferrers category, 2018.</div>
+    <!-- ═════════════ HOW WE WORK TOGETHER ═════════════ -->
+    <section class="section bg-dark on-dark" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">A three-tier progressive framework for change</p>
+          <h2 id="work-title">How we work together</h2>
+          <div class="pillars center">
+            <span class="pillars-label">Across three pillars</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Sustainability</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg> Safety</span>
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> Inclusivity</span>
+          </div>
+        </div>
+        <div class="offerings">
+          <article class="offer reveal d1">
+            <div class="offer-top"><span class="tag">01 · Awareness</span><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span></div>
+            <h3>Inspire</h3>
+            <p class="meta">Keynote Speaking</p>
+            <p class="desc">High-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.</p>
+            <div class="offer-foot"><a class="link-arrow" href="services#inspire">Explore Inspire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+          <article class="offer reveal d2">
+            <div class="offer-top"><span class="tag">02 · Acceptance</span><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span></div>
+            <h3>Align</h3>
+            <p class="meta">Workshops &amp; Training</p>
+            <p class="desc">Executive and supply chain workshops moving clients, designers and contractors from signed paperwork to systemic risk ownership, aligning responsibility with reality.</p>
+            <div class="offer-foot"><a class="link-arrow" href="services#align">Explore Align <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+          <article class="offer reveal d3">
+            <div class="offer-top"><span class="tag">03 · Action</span><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span></div>
+            <h3>Embed</h3>
+            <p class="meta">Advisory, Tender, Bid &amp; Peer Review</p>
+            <p class="desc">Strategic bid support, procurement clauses, gap analysis &amp; inclusive masterplanning for major infrastructure.</p>
+            <div class="offer-foot"><a class="link-arrow" href="services#embed">Explore Embed <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+        </div>
+        <div class="offerings-cta reveal">
+          <a class="btn btn--accent" href="services">See the full framework <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
-      <div class="award-card reveal d2">
-        <div class="award-star">★</div>
-        <div>
-          <div class="award-title">Northern Power Woman — Person with a Purpose</div>
-          <div class="award-body">Awarded for outstanding impact combining engineering expertise with mission-driven campaigning.</div>
+    </section>
+
+    <!-- ═════════════ MEET KATE ═════════════ -->
+    <section class="section section--flush-bottom bg-white" aria-labelledby="meet-title">
+      <div class="container feature">
+        <div class="feature-media reveal">
+          <img src="images/web/kate-northern-power-women.webp" alt="Kate Cairns at the Northern Power Women awards" width="1600" height="1077" loading="lazy" style="--focus: 100% 45%">
+        </div>
+        <div class="feature-text reveal d1">
+          <h2 class="kicker" id="meet-title">Meet Kate Cairns</h2>
+          <p class="big-copy">A Chartered Civil Engineer (CEng, FICE) and Chartered Environmentalist (CEnv) whose credibility shaped EU law and industry standards (CEEQUAL, CLOCS).</p>
+          <p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.</p>
+          <a class="link-arrow" href="about">More about Kate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
-      <div class="award-card reveal d3">
-        <div class="award-star">★</div>
-        <div>
-          <div class="award-title">New Civil Engineer — Above &amp; Beyond Award</div>
-          <div class="award-body">Industry recognition for contributions that exceed the expectations of the engineering profession — and a cover story.</div>
+    </section>
+
+    <!-- ═════════════ AS SEEN IN ═════════════ -->
+    <section class="press bg-white" aria-labelledby="press-title">
+      <div class="container">
+        <div class="press-inner reveal">
+          <h2 class="kicker" id="press-title">As seen in</h2>
+          <ul class="press-grid">
+            <li>The Telegraph</li>
+            <li>New Civil Engineer</li>
+            <li>Institution of Civil Engineers</li>
+            <li>House of Commons</li>
+            <li>London Assembly</li>
+            <li>ITV News</li>
+            <li>LBC 97.3FM</li>
+            <li><img src="images/web/logo-clocs.webp" alt="CLOCS — Construction Logistics and Community Safety" title="CLOCS — Construction Logistics and Community Safety" width="240" height="240" loading="lazy"></li>
+          </ul>
         </div>
       </div>
-      <div class="award-card reveal d4">
-        <div class="award-star">★</div>
-        <div>
-          <div class="award-title">ICE 200 — Invisible Superhero</div>
-          <div class="award-body">Recognised during the Institution of Civil Engineers' 200th anniversary.</div>
+    </section>
+
+    <!-- ═════════════ TESTIMONIALS ═════════════ -->
+    <section class="section bg-paper" id="testimonials" aria-labelledby="tc-title">
+      <div class="container testimonials">
+        <div class="section-head reveal">
+          <p class="kicker">What people say</p>
+          <h2 id="tc-title">In their own words</h2>
+          <p>From training rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.</p>
+        </div>
+        <div class="tc reveal d1" data-carousel role="region" aria-roledescription="carousel" aria-label="Testimonials">
+          <div class="tc-track" aria-live="off">
+
+            <figure class="tc-slide is-active" data-category="training" aria-roledescription="slide" aria-label="1 of 5">
+              <span class="tc-cat">Training</span>
+              <blockquote class="tc-quote">Kate's work is truly amazing, she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.</blockquote>
+              <figcaption class="tc-person">
+                <span class="tc-initials" aria-hidden="true">MR</span>
+                <span><span class="tc-name">Mark Reynolds</span><span class="tc-role">CEO, Mace</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="tc-slide" data-category="advisory" aria-roledescription="slide" aria-label="2 of 5">
+              <span class="tc-cat">Advisory</span>
+              <blockquote class="tc-quote">Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.</blockquote>
+              <figcaption class="tc-person">
+                <span class="tc-initials" aria-hidden="true">GM</span>
+                <span><span class="tc-name">Grant Mobbs</span><span class="tc-role">Strategy &amp; BD Director, Ferrovial</span></span>
+              </figcaption>
+            </figure>
+
+            <!-- TODO: Prof. Anusha Shah (Past President, ICE) — quote not on the site yet.
+                 Copy a slide (from <figure> to </figure>), paste the quote in, set the name, role and initials,
+                 then change "of 5" to "of 6" in every slide's aria-label.
+            -->
+
+            <figure class="tc-slide" data-category="training" aria-roledescription="slide" aria-label="3 of 5">
+              <span class="tc-cat">Training</span>
+              <blockquote class="tc-quote">Kate has worked with my team to deliver training and awareness sessions on several occasions, including a session to 80 people from our key supplier framework. A valuable, high-quality speaker, trainer and advocate.</blockquote>
+              <figcaption class="tc-person">
+                <span class="tc-initials" aria-hidden="true">EK</span>
+                <span><span class="tc-name">Emma Kent</span><span class="tc-role">Managing Director, MPS</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="tc-slide" data-category="advisory" aria-roledescription="slide" aria-label="4 of 5">
+              <span class="tc-cat">Advisory</span>
+              <blockquote class="tc-quote">Kate is a leader in road safety and engineering — if I were to call on expert advice again, Kate's name would be at the top of the list.</blockquote>
+              <figcaption class="tc-person">
+                <span class="tc-initials" aria-hidden="true">BD</span>
+                <span><span class="tc-name">Brian Deegan</span><span class="tc-role">Director of Inspections, Active Travel England</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="tc-slide" data-category="speaking" aria-roledescription="slide" aria-label="5 of 5">
+              <span class="tc-cat">Speaking</span>
+              <blockquote class="tc-quote">Her words were both inspiring and challenging. She encouraged us to think about how the construction sector can do more on sustainability, safety and diversity. Delegate feedback shows she really hit the mark.</blockquote>
+              <figcaption class="tc-person">
+                <span class="tc-initials" aria-hidden="true">MR</span>
+                <span><span class="tc-name">Martin Riley</span><span class="tc-role">SVP Climate Performance, Tarmac</span></span>
+              </figcaption>
+            </figure>
+
+          </div>
+          <div class="tc-controls">
+            <button class="tc-btn" type="button" data-tc="prev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+            <button class="tc-btn" type="button" data-tc="next" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="tc-progress" aria-hidden="true"><span></span></div>
+            <button class="tc-btn" type="button" data-tc="pause" aria-pressed="false" aria-label="Pause testimonials"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+            <span class="tc-count">1 / 5</span>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════ TESTIMONIALS ══════════ -->
-<section class="testimonials-section" id="testimonials">
-  <div class="wrap">
-    <span class="label label--light">What People Say</span>
-    <h2 class="title title--white">In Their Own Words</h2>
-    <p class="sub sub--light">From training rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.</p>
-
-    <div class="tc-outer">
-      <div class="tc-carousel" id="tcCarousel">
-        <div class="tc-slide active" data-category="training">
-          <span class="tc-cat tc-cat--training">Training</span>
-          <p class="tc-quote">Kate's work is truly amazing, she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.</p>
-          <div class="tc-attr-name">Mark Reynolds</div>
-          <div class="tc-attr-role">CEO, Mace</div>
-        </div>
-
-        <div class="tc-slide" data-category="advisory">
-          <span class="tc-cat tc-cat--advisory">Advisory</span>
-          <p class="tc-quote">Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.</p>
-          <div class="tc-attr-name">Grant Mobbs</div>
-          <div class="tc-attr-role">Strategy &amp; BD Director, Ferrovial</div>
-        </div>
-
-        <!-- TODO: Prof. Anusha Shah (Past President, ICE) — quote not on the site yet. Copy a slide above, paste the quote in, and set the name/role.
-        <div class="tc-slide" data-category="speaking">
-          <span class="tc-cat tc-cat--speaking">Speaking</span>
-          <p class="tc-quote">QUOTE HERE</p>
-          <div class="tc-attr-name">Prof. Anusha Shah</div>
-          <div class="tc-attr-role">Past President, ICE</div>
-        </div>
-        -->
-
-        <div class="tc-slide" data-category="training">
-          <span class="tc-cat tc-cat--training">Training</span>
-          <p class="tc-quote">Kate has worked with my team to deliver training and awareness sessions on several occasions, including a session to 80 people from our key supplier framework. A valuable, high-quality speaker, trainer and advocate.</p>
-          <div class="tc-attr-name">Emma Kent</div>
-          <div class="tc-attr-role">Managing Director, MPS</div>
-        </div>
-
-        <div class="tc-slide" data-category="advisory">
-          <span class="tc-cat tc-cat--advisory">Advisory</span>
-          <p class="tc-quote">Kate is a leader in road safety and engineering — if I were to call on expert advice again, Kate's name would be at the top of the list.</p>
-          <div class="tc-attr-name">Brian Deegan</div>
-          <div class="tc-attr-role">Director of Inspections, Active Travel England</div>
-        </div>
-
-        <div class="tc-slide" data-category="speaking">
-          <span class="tc-cat tc-cat--speaking">Speaking</span>
-          <p class="tc-quote">Her words were both inspiring and challenging. She encouraged us to think about how the construction sector can do more on sustainability, safety and diversity. Delegate feedback shows she really hit the mark.</p>
-          <div class="tc-attr-name">Martin Riley</div>
-          <div class="tc-attr-role">SVP Climate Performance, Tarmac</div>
-        </div>
-
-      </div><!-- /tc-carousel -->
-      <button class="tc-arrow tc-prev" id="tcPrev" aria-label="Previous">&#8249;</button>
-      <button class="tc-arrow tc-next" id="tcNext" aria-label="Next">&#8250;</button>
-    </div><!-- /tc-outer -->
-
-    <div class="tc-controls-row">
-      <button class="tc-pause-btn" id="tcPause">❚❚ Pause</button>
-      <div class="tc-prog-wrap"><div class="tc-prog-bar" id="tcBar"></div></div>
-      <span class="tc-count" id="tcCount">1 / 5</span>
-    </div>
-  </div>
-</section>
-
-<!-- Photo strip -->
-<div class="photo-strip-grid" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; background:var(--charcoal);">
-  <div style="position:relative;overflow:hidden;">
-    <img src="images/kate-keynote-expo.png" alt="Kate at Safety &amp; Health Expo" style="width:100%;height:340px;object-fit:cover;object-position:center 35%;filter:brightness(0.85);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.85)'" />
-    <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.65),transparent);padding:1.25rem 1rem 0.6rem;pointer-events:none;">
-      <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);">Safety &amp; Health Expo — Keynote</p>
-    </div>
-  </div>
-  <div style="position:relative;overflow:hidden;">
-    <img src="images/kate-global-engineering-congress.png" alt="Kate at Global Engineering Congress" style="width:100%;height:340px;object-fit:cover;object-position:center 55%;filter:brightness(0.85);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.85)'" />
-    <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.65),transparent);padding:1.25rem 1rem 0.6rem;pointer-events:none;">
-      <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);">Global Engineering Congress — Keynote</p>
-    </div>
-  </div>
-  <div style="position:relative;overflow:hidden;">
-    <img src="images/kate-lbc-radio.png" alt="Kate on LBC Radio" style="width:100%;height:340px;object-fit:cover;object-position:center 35%;filter:brightness(0.85);transition:filter 0.3s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.85)'" />
-    <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.65),transparent);padding:1.25rem 1rem 0.6rem;pointer-events:none;">
-      <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);">LBC 97.3FM — Live Interview</p>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════ CONTACT ══════════ -->
-<section class="contact-section" id="contact">
-  <div class="wrap">
-    <div class="contact-inner">
-      <span class="label">Get in Touch</span>
-      <h2>Ready to work together?</h2>
-      <p>Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.</p>
-      <p style="font-size:0.82rem;color:rgba(255,255,255,0.68);margin-top:-1.5rem;margin-bottom:2.5rem;">Speaking dates are typically booked 3–6 months in advance. Get in touch early to check availability.</p>
-      <form id="contactForm" class="contact-form">
-        <input type="hidden" name="_subject" value="New enquiry via cairnsconsultancy.com" />
-        <div class="fg">
-          <label for="f-name">Your name</label>
-          <input type="text" id="f-name" name="name" placeholder="Jane Smith" required />
-        </div>
-        <div class="fg">
-          <label for="f-email">Email address</label>
-          <input type="email" id="f-email" name="email" placeholder="jane@organisation.com" required />
-        </div>
-        <div class="fg">
-          <label for="f-org">Organisation</label>
-          <input type="text" id="f-org" name="organisation" placeholder="Company / event name" />
-        </div>
-        <div class="fg">
-          <label for="f-type">I'm interested in…</label>
-          <select id="f-type" name="service">
-            <option value="">Select a service</option>
-            <option>Inspire — Keynote Speaking</option>
-            <option>Align — Workshops &amp; Training</option>
-            <option>Embed — Advisory, Tender, Bid &amp; Peer Review</option>
-            <option>More than one / not sure yet</option>
-          </select>
-        </div>
-        <div class="fg fg--full">
-          <label for="f-msg">Tell me more</label>
-          <textarea id="f-msg" name="message" placeholder="Briefly describe what you're working on — project, event date, audience…"></textarea>
-        </div>
-        <div class="fg fg--full" style="text-align:center; margin-top:0.5rem;">
-          <button type="submit" class="btn btn--green" id="formSubmitBtn">Send Message →</button>
-          <p id="form-success">✓ Thanks — Kate will be in touch shortly.</p>
-          <p id="form-error" style="display:none;color:#ffb3b3;font-size:0.85rem;margin-top:0.75rem;">Something went wrong — please email <a href="mailto:info@cairnsconsultancy.com" style="text-decoration:underline;">info@cairnsconsultancy.com</a> directly.</p>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ FOOTER ══════════ -->
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <img src="images/logo-cc.jpg" alt="Cairns Consultancy" style="height:44px;width:auto;opacity:0.85;margin-bottom:1rem;display:block;" />
-        <p class="footer-tagline">
-          Advancing Sustainability · Safety · Inclusivity<br>
-          in Engineering · Construction · Logistics
-        </p>
+    <!-- ═════════════ CALL TO ACTION ═════════════ -->
+    <section class="cta-band on-dark" aria-labelledby="cta-title">
+      <div class="container reveal">
+        <h2 id="cta-title">Ready to work together?</h2>
+        <p>Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.</p>
+        <a class="btn btn--accent" href="contact">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Keynote Speaking</a></li>
-          <li><a href="#services">Workshops &amp; Training</a></li>
-          <li><a href="#services">Advisory &amp; Bid Support</a></li>
-        </ul>
+    </section>
+
+  </main>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/web/logo-cc.webp" alt="Cairns Consultancy" width="195" height="42" loading="lazy">
+          <p class="footer-tagline">Advancing Sustainability · Safety · Inclusivity<br>in Engineering · Construction · Logistics</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Services</p>
+          <ul>
+            <li><a href="services#inspire">Inspire — Keynote Speaking</a></li>
+            <li><a href="services#align">Align — Workshops &amp; Training</a></li>
+            <li><a href="services#embed">Embed — Advisory &amp; Bid Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Explore</p>
+          <ul>
+            <li><a href="about">About Kate</a></li>
+            <li><a href="speaking">Speaking &amp; Media</a></li>
+            <li><a href="impact">Impact</a></li>
+            <li><a href="impact#awards">Awards</a></li>
+            <li><a href="./#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <p class="footer-head">Contact</p>
+          <ul>
+            <li><a href="mailto:info@cairnsconsultancy.com">info@cairnsconsultancy.com</a></li>
+            <li><a href="https://www.cairnsconsultancy.com">www.cairnsconsultancy.com</a></li>
+            <li><a href="https://www.linkedin.com/in/kate-cairns/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="contact">Send an enquiry</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Links</h4>
-        <ul>
-          <li><a href="#about">About Kate</a></li>
-          <li><a href="#impact">Impact</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Cairns Consultancy. All rights reserved.</p>
+        <p>Kate Cairns · BEng (Hons) MSc DIC · CEnv CEng FICE</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Cairns Consultancy. All rights reserved.</p>
-      <p><a href="mailto:info@cairnsconsultancy.com" class="footer-link">info@cairnsconsultancy.com</a> &nbsp;·&nbsp; <a href="https://www.cairnsconsultancy.com" class="footer-link">www.cairnsconsultancy.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/kate-cairns/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a></p>
-    </div>
-  </div>
-</footer>
+  </footer>
 
-<script>
-  // ── Scroll: progress + float-cta + nav shadow + active links ──
-  const progress  = document.getElementById('progress');
-  const floatCta  = document.getElementById('float-cta');
-  const nav       = document.getElementById('nav');
-  const navLinks  = document.querySelectorAll('.nav-links a[data-section]');
-  const sections  = ['about','services','speaking','impact'].map(id => document.getElementById(id)).filter(Boolean);
-
-  window.addEventListener('scroll', () => {
-    const s = window.scrollY;
-    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    progress.style.width = (s / h * 100) + '%';
-    floatCta.classList.toggle('show', s > 500);
-    nav.classList.toggle('scrolled', s > 20);
-
-    // Active nav
-    let current = '';
-    sections.forEach(sec => {
-      if (s >= sec.offsetTop - 120) current = sec.id;
-    });
-    navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === current));
-  }, { passive: true });
-
-  // ── Mobile nav ──
-  const burger = document.getElementById('burger');
-  const drawer = document.getElementById('drawer');
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    drawer.classList.toggle('open');
-  });
-  function closeDrawer() {
-    burger.classList.remove('open');
-    drawer.classList.remove('open');
-  }
-
-  // ── Scroll reveals ──
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  // ── Auto-reveal cards ──
-  document.querySelectorAll('.stat-card, .award-card, .pillar, .appearance').forEach((el, i) => {
-    if (!el.classList.contains('reveal')) {
-      el.classList.add('reveal', 'up');
-      el.style.transitionDelay = (i % 4 * 0.08) + 's';
-      revealObs.observe(el);
-    }
-  });
-
-  // ── Counter animation ──
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el  = e.target;
-      const raw = el.textContent.trim();
-      const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
-      if (isNaN(num) || num === 0) return;
-      const suffix = raw.replace(/[0-9.]/g, '');
-      let start = 0;
-      const step = ts => {
-        if (!start) start = ts;
-        const p = Math.min((ts - start) / 1400, 1);
-        const e2 = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(e2 * num) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      counterObs.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObs.observe(el));
-
-  // ── Parallax on hero image ──
-  const heroImg = document.getElementById('hero-img');
-  if (heroImg) {
-    window.addEventListener('scroll', () => {
-      heroImg.style.transform = 'translateY(' + (window.scrollY * 0.18) + 'px)';
-    }, { passive: true });
-  }
-
-  // ── Testimonial carousel ──
-  (function(){
-    const slides   = Array.from(document.querySelectorAll('.tc-slide'));
-    const carousel = document.querySelector('.tc-carousel');
-    const bar      = document.getElementById('tcBar');
-    const count    = document.getElementById('tcCount');
-    const pauseBtn = document.getElementById('tcPause');
-    const prevBtn  = document.getElementById('tcPrev');
-    const nextBtn  = document.getElementById('tcNext');
-    if (!slides.length) return;
-    const CAT_COLORS = { speaking: '#8DC63F', training: '#8DC63F', advocacy: '#8DC63F', advisory: '#8DC63F' };
-    const DUR = 7000;
-    let cur = 0, paused = false, rafId = null, ts0 = null;
-    function show(n) {
-      slides[cur].classList.remove('active');
-      cur = ((n % slides.length) + slides.length) % slides.length;
-      slides[cur].classList.add('active');
-      if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
-      if (carousel) carousel.style.borderLeftColor = CAT_COLORS[slides[cur].dataset.category] || CAT_COLORS.speaking;
-      if (bar) bar.style.background = CAT_COLORS[slides[cur].dataset.category] || CAT_COLORS.speaking;
-      ts0 = null;
-      if (bar) bar.style.width = '0%';
-    }
-    function tick(ts) {
-      if (!ts0) ts0 = ts;
-      const pct = Math.min((ts - ts0) / DUR * 100, 100);
-      if (bar) bar.style.width = pct + '%';
-      if (ts - ts0 >= DUR) show(cur + 1);
-      if (!paused) rafId = requestAnimationFrame(tick);
-    }
-    function stop()  { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-    function start() { stop(); rafId = requestAnimationFrame(tick); }
-    if (pauseBtn) pauseBtn.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.textContent = paused ? '▶ Play' : '❚❚ Pause';
-      paused ? stop() : start();
-    });
-    if (prevBtn) prevBtn.addEventListener('click', () => { show(cur - 1); if (!paused) start(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { show(cur + 1); if (!paused) start(); });
-    if (count) count.textContent = '1 / ' + slides.length;
-    start();
-  })();
-
-  // ── Contact form ──
-  (function(){
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('formSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch('https://formspree.io/f/xbdvedll', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        });
-        if (res.ok) {
-          document.getElementById('form-success').style.display = 'block';
-          form.querySelectorAll('input,select,textarea').forEach(el => el.disabled = true);
-          btn.style.display = 'none';
-        } else {
-          throw new Error('Server error');
-        }
-      } catch {
-        btn.disabled = false;
-        btn.textContent = 'Send Message →';
-        document.getElementById('form-error').style.display = 'block';
-      }
-    });
-  })();
-</script>
+  <a class="float-cta" href="contact">Book Kate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </body>
 </html>
