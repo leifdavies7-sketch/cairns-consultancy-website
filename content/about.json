@@ -1,46 +1,66 @@
 {
   "hero": {
     "kicker": "About Kate",
-    "heading": "Bringing expertise to the hard problems.",
-    "intro": "A 20-year career at the frontline of engineering, safety and social change.",
+    "heading": "I help engineering and construction teams tackle risks beyond the site gates.",
+    "intro": "Chartered civil engineer, keynote speaker and independent adviser on safety, sustainability and inclusion.",
     "button": "Get in touch",
     "link": "See the impact"
+  },
+  "purpose": {
+    "why_label": "Why I do this",
+    "why": "I believe the people who live with engineering decisions deserve a say in them. That's why I ask who could be harmed, who has been heard and what we can change.",
+    "vision_label": "The vision",
+    "vision": "A future where people can travel safely, communities shape what gets built and the natural world can thrive."
+  },
+  "campaign": {
+    "kicker": "The story behind the work",
+    "heading": "See Me Save Me",
+    "body": "<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate, a civil engineer with the technical knowledge to understand what had happened and why, refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard.</p>",
+    "link": "Read the full See Me Save Me story"
   },
   "story": {
     "kicker": "Background",
     "heading": "Kate's story",
-    "body": "<p>Kate Cairns grew up on the wild Northumberland coastline — a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>\n<p>She helped instigate and develop CEEQUAL (now BREEAM Infrastructure) — the world's first sustainability standard for civil engineering — and served on its board for eight years. She is a long-standing Ambassador and Trainer for CLOCS, the UK's construction logistics and community safety standard. She is a Fellow of the ICE (FICE), Chartered Engineer (CEng), Chartered Environmentalist (CEnv), former elected ICE Council Member &amp; Chair of the ICE Fairness, Inclusion and Respect Panel, and former Royal Academy of Engineering Visiting Professor at Durham University. She has also served on the BRE Global Governing Body.</p>\n<p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.</p>",
-    "link": "Read about See Me Save Me"
+    "body": "<p>Kate Cairns grew up on the wild Northumberland coastline — a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>\n<p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.</p>"
+  },
+  "values": {
+    "kicker": "Values",
+    "heading": "How I work",
+    "items": [
+      "Listen to the people affected.",
+      "Challenge assumptions with evidence.",
+      "Take responsibility beyond the site gate."
+    ]
   },
   "credentials": {
     "kicker": "Credentials",
     "heading": "Qualifications & roles",
+    "qualifications": [
+      {
+        "abbr": "FICE",
+        "title": "Fellow of the Institution of Civil Engineers"
+      },
+      {
+        "abbr": "CEng",
+        "title": "Chartered Engineer"
+      },
+      {
+        "abbr": "CEnv",
+        "title": "Chartered Environmentalist"
+      }
+    ],
     "items": [
       {
-        "title": "Fellow of the Institution of Civil Engineers (FICE)",
-        "icon": "star"
-      },
-      {
-        "title": "Chartered Engineer (CEng)",
-        "icon": "badge"
-      },
-      {
-        "title": "Chartered Environmentalist (CEnv)",
-        "icon": "leaf"
-      },
-      {
-        "title": "Former elected ICE Council Member",
-        "note": "and Chair of the ICE Fairness, Inclusion & Respect Panel",
+        "title": "Former elected ICE Council Member and Chair of the ICE Fairness, Inclusion & Respect Panel",
+        "note": "Institution of Civil Engineers",
         "icon": "people"
       },
       {
-        "title": "Former Royal Academy of Engineering Visiting Professor",
-        "note": "Durham University",
+        "title": "Former Royal Academy of Engineering Visiting Professor at Durham University",
         "icon": "graduation"
       },
       {
-        "title": "BRE Global Governing Body",
-        "note": "Former member",
+        "title": "Former member of the BRE Global Governing Body",
         "icon": "building"
       },
       {
@@ -57,11 +77,11 @@
   },
   "cta": {
     "heading": "Ready to work together?",
-    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.",
+    "text": "Speaking, training or project advice: Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
     "title": "About Kate Cairns · Cairns Consultancy",
-    "description": "Kate Cairns is a Chartered Civil Engineer (CEng, FICE) and Chartered Environmentalist (CEnv) whose work shaped EU law and industry standards, including CEEQUAL and CLOCS."
+    "description": "Kate Cairns helps engineering and construction teams tackle risks beyond the site gates. A Chartered Civil Engineer (CEng, FICE) and Environmentalist (CEnv)."
   }
 }

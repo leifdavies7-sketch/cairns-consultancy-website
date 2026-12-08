@@ -45,12 +45,40 @@
     var poster = stage.querySelector('.video-poster');
     if (poster) poster.addEventListener('click', function () { play(poster.dataset.src, poster.dataset.title); });
     var thumbs = document.querySelectorAll('.video-thumb');
+    /* Title, running time and takeaway of the video that is playing (only when Kate has filled them in) */
+    var info = document.querySelector('[data-video-info]');
+    var showInfo = function (thumb) {
+      if (!info) return;
+      info.textContent = '';
+      var title = document.createElement('p');
+      title.className = 'video-info-title';
+      title.appendChild(document.createTextNode(thumb.dataset.title || ''));
+      if (thumb.dataset.duration) {
+        var time = document.createElement('span');
+        var said = document.createElement('span');
+        time.className = 'video-time';
+        said.className = 'visually-hidden';
+        said.textContent = 'Running time ';
+        time.appendChild(said);
+        time.appendChild(document.createTextNode(thumb.dataset.duration));
+        title.appendChild(document.createTextNode(' '));
+        title.appendChild(time);
+      }
+      info.appendChild(title);
+      if (thumb.dataset.takeaway) {
+        var take = document.createElement('p');
+        take.className = 'video-info-takeaway';
+        take.textContent = thumb.dataset.takeaway;
+        info.appendChild(take);
+      }
+    };
     Array.prototype.forEach.call(thumbs, function (thumb) {
       thumb.addEventListener('click', function () {
         Array.prototype.forEach.call(thumbs, function (t) {
           t.classList.toggle('is-active', t === thumb);
           t.setAttribute('aria-pressed', t === thumb ? 'true' : 'false');
         });
+        showInfo(thumb);
         play(thumb.dataset.src, thumb.dataset.title);
         if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
@@ -189,32 +217,63 @@
   /* ── Contact form (Formspree) ── */
   var form = document.getElementById('contactForm');
   if (form) {
-    /* contact?service=align etc. pre-selects that service (options carry data-service) */
-    var wanted = (new URLSearchParams(window.location.search).get('service') || '').replace(/[^a-z]/g, '');
-    if (wanted === 'speaking') wanted = 'inspire';
+    /* contact?service=project (or speaking, workshops, other) chooses that enquiry type. The options carry data-service
+       (inspire, align, embed, other); the friendlier names point at the same options. */
+    var aliases = { speaking: 'inspire', keynote: 'inspire', workshops: 'align', workshop: 'align', training: 'align',
+                    project: 'embed', projects: 'embed', advice: 'embed', advisory: 'embed' };
+    var wanted = (new URLSearchParams(window.location.search).get('service') || '').toLowerCase().replace(/[^a-z]/g, '');
+    wanted = aliases[wanted] || wanted;
     var option = wanted ? form.querySelector('select[name="service"] option[data-service="' + wanted + '"]') : null;
     if (option) option.selected = true;
 
+    var btn = form.querySelector('button[type="submit"]');
+    var ok = document.getElementById('form-success');
+    var err = document.getElementById('form-error');
+    var sending = false;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
+      if (sending) return;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      sending = true;
       var label = btn.innerHTML;
-      var ok = document.getElementById('form-success');
-      var err = document.getElementById('form-error');
-      err.style.display = 'none';
+      ok.hidden = true;
+      err.hidden = true;
       btn.disabled = true;
       btn.textContent = 'Sending…';
-      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      form.setAttribute('aria-busy', 'true');
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 20000) : null;   /* never sit on 'Sending…' for ever */
+
+      function finish() {
+        sending = false;
+        form.removeAttribute('aria-busy');
+        if (timer) window.clearTimeout(timer);
+      }
+      function show(el) {
+        el.hidden = false;
+        el.focus({ preventScroll: true });
+        el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
         .then(function (res) {
-          if (!res.ok) throw new Error('Server error');
-          ok.style.display = 'block';
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            /* The thank-you appears only when Formspree itself says the message was accepted */
+            if (!res.ok || data.ok !== true) throw new Error('Not sent');
+          });
+        })
+        .then(function () {
+          finish();
           form.querySelectorAll('input, select, textarea').forEach(function (el) { el.disabled = true; });
           btn.style.display = 'none';
+          show(ok);
         })
         .catch(function () {
+          finish();
           btn.disabled = false;
           btn.innerHTML = label;
-          err.style.display = 'block';
+          show(err);
         });
     });
   }

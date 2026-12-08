@@ -6,6 +6,39 @@
     "button": "Media enquiries",
     "link": "Podcasts & webinars"
   },
+  "featured": {
+    "kicker": "Featured",
+    "heading": "Start here",
+    "intro": "Three places to start. The full library of coverage, articles and interviews follows.",
+    "items": [
+      {
+        "label": "In Parliament",
+        "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
+        "source": "UK Parliament, House of Commons Transport Committee",
+        "date": "18 July 2014",
+        "summary": "Kate is quoted on page 20 of the Committee's report, which made recommendations to Government on cycling safety.",
+        "link_text": "Read the report",
+        "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf"
+      },
+      {
+        "label": "Interview",
+        "title": "An interview with Kate Cairns",
+        "source": "CLOCS",
+        "summary": "An interview with Kate in her role as CLOCS Ambassador.",
+        "link_text": "Read the interview",
+        "url": "https://clocs.org.uk/an-interview-with-kate-cairns/"
+      },
+      {
+        "label": "Article by Kate",
+        "title": "Engineers: deterring active travel or designing out road risk?",
+        "source": "Institution of Civil Engineers",
+        "date": "October 2021",
+        "summary": "Kate sets out new ICE guidance on designing out work-related road risk, to support Vision Zero and net zero.",
+        "link_text": "Read the article",
+        "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/engineers-deterring-active-travel-or-designing-out-road-risk"
+      }
+    ]
+  },
   "groups": [
     {
       "heading": "Proof of impact",
@@ -14,8 +47,8 @@
         {
           "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
           "source": "UK Parliament",
-          "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf",
-          "note": "Page 20"
+          "note": "Page 20",
+          "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf"
         },
         {
           "title": "See Me Save Me campaign: question to the Mayor",
@@ -25,8 +58,8 @@
         {
           "title": "Vital piece in the jigsaw of lorry blind-spot reduction legislation falls into place",
           "source": "European Cyclists’ Federation",
-          "url": "https://www.ecf.com/en/news/vital-piece-in-the-jigsaw-of-lorry-blind-spot-reduction-legislation-falls-into-place/",
-          "note": "How Kate helped change EU law"
+          "note": "How Kate helped change EU law",
+          "url": "https://www.ecf.com/en/news/vital-piece-in-the-jigsaw-of-lorry-blind-spot-reduction-legislation-falls-into-place/"
         },
         {
           "title": "Research leads to Europe-wide safety changes",
@@ -46,14 +79,14 @@
         {
           "title": "HGV safety and accident prevention",
           "source": "New Civil Engineer",
-          "url": "https://www.newcivilengineer.com/archive/safety-hgv-accident-prevention-09-10-2018/",
-          "note": "Kate quoted in the trade press"
+          "note": "Kate quoted in the trade press",
+          "url": "https://www.newcivilengineer.com/archive/safety-hgv-accident-prevention-09-10-2018/"
         },
         {
           "title": "The evolution of CLOCS",
           "source": "Standards Compliance Magazine",
-          "url": "https://issuu.com/cvmp/docs/standards_compliance_magazine_issue_no_3?fr=sM2EwMzgzNzY1NTc",
-          "note": "Page 15"
+          "note": "Page 15",
+          "url": "https://issuu.com/cvmp/docs/standards_compliance_magazine_issue_no_3?fr=sM2EwMzgzNzY1NTc"
         },
         {
           "title": "Vulnerable road user deaths and serious injuries with HGVs fall 50% under the Mayor’s lorry safety scheme",
@@ -73,8 +106,8 @@
         {
           "title": "Mandating vehicle safety technologies in GB type approval",
           "source": "GOV.UK",
-          "url": "https://www.gov.uk/government/consultations/mandating-vehicle-safety-technologies-in-gb-type-approval",
-          "note": "UK Government consultation on the EU measures Kate campaigned for"
+          "note": "UK Government consultation on the EU measures Kate campaigned for",
+          "url": "https://www.gov.uk/government/consultations/mandating-vehicle-safety-technologies-in-gb-type-approval"
         }
       ]
     },
@@ -131,7 +164,6 @@
     },
     {
       "heading": "Awards coverage",
-      "intro": "",
       "items": [
         {
           "title": "Top 50 Women in Engineering 2018",
@@ -156,14 +188,13 @@
         {
           "title": "Kate is commended at glitzy ceremony",
           "source": "Northumberland Gazette",
-          "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851",
-          "note": "Northern Power Women awards"
+          "note": "Northern Power Women awards",
+          "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851"
         }
       ]
     },
     {
       "heading": "Profiles & interviews",
-      "intro": "",
       "items": [
         {
           "title": "An interview with Kate Cairns",

@@ -7,46 +7,64 @@
     "link": "The See Me Save Me story"
   },
   "results": {
+    "kicker": "The vision",
+    "vision": "A future where people can travel safely, communities shape what gets built and the natural world can thrive.",
+    "intro": "These are some of the changes so far. Each figure links to its source.",
     "heading": "Results",
     "stats": [
       {
+        "tag": "Outcome of London's lorry safety scheme",
         "number": 50,
         "suffix": "%",
-        "label": "Reduction in HGV deaths and serious injuries in London under the Mayor's lorry safety scheme",
+        "label": "Reduction in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London",
+        "detail": "Announced by Transport for London on 17 November 2025",
         "source": "Road Safety GB",
         "url": "https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/"
       },
       {
+        "tag": "Outcome of European legislation",
         "number": 29,
         "label": "countries have adopted the EU blind-spot law Kate helped change",
+        "detail": "Loughborough University press release, August 2023",
         "source": "Loughborough University",
         "url": "https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/"
-      },
-      {
-        "number": 90,
-        "suffix": "%",
-        "label": "of fleet managers say drivers feel safer than they did five years ago",
-        "source": "Motor Transport",
-        "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
-      },
-      {
-        "number": 83,
-        "suffix": "%",
-        "label": "said in-cab camera systems helped prevent a serious crash involving one of their drivers",
-        "source": "Motor Transport",
-        "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
       }
-    ]
+    ],
+    "survey": {
+      "kicker": "Fleet manager survey",
+      "heading": "What fleet managers say",
+      "intro": "Survey responses from fleet managers, from Microlise research reported by Motor Transport. They show what managers say, not measured crash data.",
+      "stats": [
+        {
+          "tag": "Fleet manager survey response",
+          "number": 90,
+          "suffix": "%",
+          "label": "of fleet managers say drivers feel safer than they did five years ago",
+          "detail": "Microlise research",
+          "source": "Motor Transport",
+          "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
+        },
+        {
+          "tag": "Fleet manager survey response",
+          "number": 83,
+          "suffix": "%",
+          "label": "of fleet managers said in-cab camera systems helped prevent a serious crash involving one of their drivers",
+          "detail": "Microlise research",
+          "source": "Motor Transport",
+          "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
+        }
+      ]
+    }
   },
   "campaign": {
     "kicker": "Campaign legacy",
     "heading": "See Me Save Me",
     "body": "<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate — a civil engineer with the technical knowledge to understand exactly what had happened and why — refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. It worked. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard — contributing to a <em>50% reduction</em> in HGV-related deaths and serious injuries in the capital.</p>\n<p>This campaign is the origin of Kate's expertise — and why she speaks about safety not from a textbook, but from experience.</p>",
-    "achievements_heading": "What the campaign achieved",
+    "achievements_heading": "What the campaign helped bring about",
     "achievements": [
       "EU law changed — mandatory blind-spot safety technology on HGVs across Europe",
       "London's Direct Vision Standard introduced — the world's first scheme of its kind",
-      "50% reduction in HGV deaths and serious injuries in London since launch",
+      "A 50% fall in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs, under London's lorry safety scheme",
       "Raised at the London Assembly and cited in Parliamentary reports"
     ],
     "caption": "Kate on the cover of New Civil Engineer."
@@ -74,12 +92,12 @@
     ]
   },
   "cta": {
-    "heading": "Ready to work together?",
-    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.",
+    "heading": "Put this experience to work.",
+    "text": "Speaking, training or project advice: Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
     "title": "Impact — See Me Save Me, Awards & Results · Kate Cairns",
-    "description": "Real outcomes, from legislation to lives saved: the See Me Save Me campaign changed EU law on HGV blind spots, and Kate's work has been recognised with national awards."
+    "description": "Real outcomes: the See Me Save Me campaign changed EU law on HGV blind spots, and Kate's work has been recognised with national awards."
   }
 }

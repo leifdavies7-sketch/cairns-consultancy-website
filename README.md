@@ -16,6 +16,8 @@ If you add a new piece of text to a page, add it to both the content file and `.
 `build/build.py` turns `content/*.json` into the pages in `dist/` and copies `css/`, `js/`, `fonts/` and `images/` in beside them. It is plain Python 3, so there is nothing to install.
 Vercel runs it on every push (see `vercel.json`).
 
+`images/` also holds the full-size originals that the web-sized pictures in `images/web/` are made from. The build leaves out any picture that no page, style sheet or script mentions, so the originals stay in the project but are not published.
+
 Layout and design live in `build/build.py`, `css/site.css` and `js/site.js`.
 
 To look at the site on your own computer:

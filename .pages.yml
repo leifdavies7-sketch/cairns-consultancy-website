@@ -110,8 +110,12 @@ content:
             label: Green button
             type: string
             required: true
+          - name: second_button
+            label: Second button
+            description: Opens the Contact page with Project advice already chosen. Leave empty to hide it.
+            type: string
           - name: link
-            label: Link next to the button
+            label: Link next to the buttons
             type: string
             required: true
           - name: badges
@@ -178,6 +182,9 @@ content:
             label: Heading
             type: string
             required: true
+          - name: intro
+            label: Mission statement under the heading
+            type: text
           - name: button
             label: Button under the cards
             type: string
@@ -214,6 +221,45 @@ content:
             description: The CLOCS logo is always shown after these.
             type: string
             list: true
+      - name: case_study
+        label: Case study
+        description: The dark box above the testimonials. It shows who the client was, the problem, what Kate did and what the client gained.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: client
+            label: The client
+            type: string
+            required: true
+          - name: problem
+            label: The problem
+            type: text
+            required: true
+          - name: action
+            label: What Kate did
+            type: text
+            required: true
+          - name: result
+            label: What the client gained
+            description: Only what the client has said. Do not add results that are not in their testimonial.
+            type: text
+            required: true
+          - name: link
+            label: Link under the case study
+            type: string
+            required: true
+          - name: testimonial_name
+            label: Whose testimonial the link opens
+            description: The name exactly as it appears on the Testimonials page.
+            type: string
+            required: true
       - name: testimonials
         label: Testimonials
         type: object
@@ -294,8 +340,51 @@ content:
     fields:
       - name: hero
         component: page_top
+      - name: purpose
+        label: Why and vision
+        description: The first thing under the top of the page. Written in Kate's own voice.
+        type: object
+        fields:
+          - name: why_label
+            label: Small green line above Why
+            type: string
+            required: true
+          - name: why
+            label: Why Kate does this work
+            type: text
+            required: true
+          - name: vision_label
+            label: Small green line above the vision
+            type: string
+            required: true
+          - name: vision
+            label: The vision
+            type: text
+            required: true
+      - name: campaign
+        label: See Me Save Me story
+        description: A short version. The full story is on the Impact page.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Story
+            component: formatted_text
+            required: true
+          - name: link
+            label: Link under the story
+            description: Opens the full story on the Impact page.
+            type: string
+            required: true
       - name: story
-        label: Kate's story
+        label: Kate's background
         type: object
         fields:
           - name: kicker
@@ -311,10 +400,25 @@ content:
             description: The first paragraph is shown larger. Use B to make words bold.
             component: formatted_text
             required: true
-          - name: link
-            label: Link under the story
+      - name: values
+        label: Values
+        description: How Kate works. Three short statements.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
             type: string
             required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: The three values
+            type: text
+            list:
+              min: 3
+              max: 3
       - name: credentials
         label: Qualifications & roles
         description: The letters after Kate's name under this heading are edited in Contact details & footer.
@@ -328,8 +432,27 @@ content:
             label: Heading
             type: string
             required: true
+          - name: qualifications
+            label: Professional qualifications
+            description: Shown first, as large letters with the full title underneath.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{abbr} {title}'
+            fields:
+              - name: abbr
+                label: Letters
+                description: For example FICE.
+                type: string
+                required: true
+              - name: title
+                label: Full title
+                type: string
+                required: true
           - name: items
-            label: Qualifications and roles
+            label: Roles and standards
+            description: Write each as a full title. The smaller text underneath is for the organisation or a short description.
             type: object
             list:
               min: 1
@@ -338,7 +461,7 @@ content:
                 summary: '{title}'
             fields:
               - name: title
-                label: Qualification or role
+                label: Full title of the role
                 type: string
                 required: true
               - name: note
@@ -399,8 +522,8 @@ content:
             type: string
             required: true
       - name: services
-        label: Inspire, Align and Embed
-        description: These also appear on the Home page and in the contact form. The Inspire list is also the Signature topics on the Speaking page.
+        label: The three services (A Speaking, B Workshops and training, C Project advice)
+        description: These also appear on the Home page, in the footer and in the enquiry form. The Inspire list is also the Signature topics on the Speaking page.
         type: object
         list:
           min: 3
@@ -421,7 +544,8 @@ content:
             type: string
             required: true
           - name: service
-            label: What it is
+            label: Name of the service
+            description: Shown as the heading on the Services page, and in the enquiry form.
             type: string
             required: true
           - name: description
@@ -437,6 +561,31 @@ content:
             type: string
             list:
               min: 1
+          - name: example
+            label: A concrete example (optional)
+            description: One or two sentences that show what the work looks like, in Kate's voice. Shown above the list.
+            type: text
+          - name: endorsement
+            label: A testimonial to show beside one item (optional)
+            description: Use the client's exact words.
+            type: object
+            fields:
+              - name: quote
+                label: What they said
+                type: text
+              - name: name
+                label: Name
+                type: string
+              - name: role
+                label: Job title and organisation
+                type: string
+              - name: beside
+                label: Show beside list item number
+                description: 1 is the first item in the list.
+                type: number
+                options:
+                  min: 1
+                  step: 1
       - name: cta
         component: bottom_box
       - name: seo
@@ -494,6 +643,14 @@ content:
                 label: YouTube or Vimeo link
                 component: web_address
                 required: true
+              - name: duration
+                label: Running time (optional)
+                description: For example 12:30. Only add it once you have checked the video.
+                type: string
+              - name: takeaway
+                label: What the audience takes away (optional)
+                description: One sentence. Shown under the video when it is playing.
+                type: text
       - name: media
         label: Podcasts & webinars
         type: object
@@ -565,23 +722,39 @@ content:
         component: page_top
       - name: results
         label: Results (the big numbers)
+        description: The vision, then the outcomes, then the fleet manager survey in its own section.
         type: object
         fields:
+          - name: kicker
+            label: Small green line above the vision
+            type: string
+            required: true
+          - name: vision
+            label: The vision
+            type: text
+            required: true
+          - name: intro
+            label: Line under the vision (optional)
+            type: text
           - name: heading
-            label: Small green heading
+            label: Small green heading above the numbers
             type: string
             required: true
           - name: stats
-            label: Numbers
-            description: Up to four.
+            label: Outcomes
+            description: One card for each outcome, for example London's lorry safety scheme and European legislation. Up to four.
             type: object
             list:
               min: 1
               max: 4
               collapsible:
                 collapsed: true
-                summary: '{number}{suffix} {label}'
+                summary: '{number}{suffix} {tag}'
             fields:
+              - name: tag
+                label: What this outcome belongs to
+                description: Shown as a label at the top of the card, for example Outcome of London's lorry safety scheme.
+                type: string
               - name: number
                 label: Number
                 description: It counts up when the page is shown.
@@ -598,6 +771,10 @@ content:
                 label: Text under the number
                 type: text
                 required: true
+              - name: detail
+                label: Period or who announced it (optional)
+                description: For example the date it was announced, or the years compared. Only add what the source says.
+                type: text
               - name: source
                 label: Source
                 description: Who published the figure.
@@ -606,6 +783,60 @@ content:
                 label: Source web address (optional)
                 description: The number links here.
                 component: web_address
+          - name: survey
+            label: Fleet manager survey
+            description: Survey responses, kept apart from the outcomes above.
+            type: object
+            fields:
+              - name: kicker
+                label: Small green line above the heading
+                type: string
+                required: true
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Text under the heading
+                type: text
+              - name: stats
+                label: Survey results
+                description: Up to four.
+                type: object
+                list:
+                  min: 1
+                  max: 4
+                  collapsible:
+                    collapsed: true
+                    summary: '{number}{suffix} {label}'
+                fields:
+                  - name: tag
+                    label: Label at the top of the card
+                    type: string
+                  - name: number
+                    label: Number
+                    type: number
+                    required: true
+                    options:
+                      min: 0
+                      step: any
+                  - name: suffix
+                    label: After the number
+                    type: string
+                  - name: label
+                    label: Text under the number
+                    type: text
+                    required: true
+                  - name: detail
+                    label: Who ran the survey, when, and how many people (optional)
+                    description: Only add what the source says.
+                    type: text
+                  - name: source
+                    label: Source
+                    type: string
+                  - name: url
+                    label: Source web address (optional)
+                    component: web_address
       - name: campaign
         label: See Me Save Me
         type: object
@@ -678,6 +909,61 @@ content:
     fields:
       - name: hero
         component: page_top
+      - name: featured
+        label: Featured (top of the page)
+        description: Three standout items shown as large cards above the rest of the coverage.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text under the heading
+            type: text
+          - name: items
+            label: Featured items
+            type: object
+            list:
+              min: 1
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: '{label}: {title}'
+            fields:
+              - name: label
+                label: Label on the card
+                description: For example In Parliament, Interview, Article by Kate.
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: source
+                label: Publication or organisation
+                type: string
+                required: true
+              - name: date
+                label: Date (optional)
+                description: Only if you have checked it, for example 18 July 2014.
+                type: string
+              - name: summary
+                label: Why it matters (one sentence)
+                type: text
+                required: true
+              - name: link_text
+                label: Words on the link
+                description: For example Read the report.
+                type: string
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
       - name: groups
         label: Sections
         description: Each section is a heading with a list of links. Use Add for a new section, and drag to reorder.
@@ -807,6 +1093,10 @@ content:
             required: true
           - name: intro
             label: Text under the heading
+            type: string
+          - name: message_guidance
+            label: Question above the message box
+            description: Helps people say what they need, and by when.
             type: string
           - name: button
             label: Send button

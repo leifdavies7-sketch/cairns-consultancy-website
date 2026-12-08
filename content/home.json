@@ -3,8 +3,9 @@
     "kicker": "Keynote Speaker | Trainer | Consultant",
     "heading": "Saving time, money, reputation",
     "heading_green": "and lives.",
-    "intro": "Driving best practice in Sustainability, Safety & Inclusivity across Engineering, Construction & Logistics.",
+    "intro": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
     "button": "Book Kate to Speak",
+    "second_button": "Discuss a project",
     "link": "Explore services",
     "badges": [
       "Telegraph / WES Top 50\nWomen in Engineering",
@@ -39,6 +40,7 @@
   "framework": {
     "kicker": "A three-tier progressive framework for change",
     "heading": "How we work together",
+    "intro": "I help project teams spot risks and act on them when they design, buy and build.",
     "button": "See the full framework"
   },
   "meet": {
@@ -59,13 +61,23 @@
       "LBC 97.3FM"
     ]
   },
+  "case_study": {
+    "kicker": "Case study",
+    "heading": "Mace: engaging staff and suppliers on cycle safety",
+    "client": "Mace",
+    "problem": "Mace asked Kate to help engage staff and suppliers on cycle safety.",
+    "action": "She spoke with leaders and managers.",
+    "result": "Mace says her work helped the team identify which issues to tackle first.",
+    "link": "Read Mace's full testimonial",
+    "testimonial_name": "Mark Reynolds"
+  },
   "testimonials": {
     "kicker": "What people say",
     "heading": "In their own words",
     "intro": "From training rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.",
     "items": [
       {
-        "quote": "Kate's work is truly amazing, she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.",
+        "quote": "Kate assisted us with our engagement strategy — she met and spoke with several members of our team from business leaders to managers. Her work is truly amazing; she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.",
         "name": "Mark Reynolds",
         "role": "CEO, Mace",
         "type": "training"
@@ -103,7 +115,7 @@
   },
   "seo": {
     "title": "Kate Cairns — Keynote Speaker · Trainer · Consultant",
-    "description": "Kate Cairns — Keynote Speaker, Trainer and Consultant. Saving time, money, reputation and lives by driving best practice in Sustainability, Safety and Inclusivity across Engineering, Construction and Logistics. FICE, CEng, CEnv.",
-    "share_description": "Saving time, money, reputation and lives by driving best practice in Sustainability, Safety & Inclusivity across Engineering, Construction & Logistics."
+    "description": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams, from Kate Cairns.",
+    "share_description": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams."
   }
 }
