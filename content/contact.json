@@ -1,18 +1,17 @@
 {
   "kicker": "Get in touch",
   "heading": "Ready to work together?",
-  "intro": "Tell Kate about your event, your team or your project. She responds to every enquiry personally.",
+  "intro": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
   "note": "Speaking dates are typically booked 3–6 months in advance. Get in touch early to check availability.",
   "form": {
     "heading": "Send an enquiry",
-    "intro": "Tell Kate a little about what you need.",
+    "intro": "Every keynote, workshop, and advisory engagement is tailored to your audience and objectives. Share your dates and goals below, and Kate will respond personally.",
     "message_guidance": "What decision are you facing, and when do you need advice?",
     "button": "Send message",
-    "reply_note": "Kate responds to every enquiry personally.",
     "thank_you": "Thanks — Kate will be in touch shortly."
   },
   "seo": {
-    "title": "Contact Kate Cairns · Speaking, Workshops and Project Advice",
-    "description": "Ask Kate Cairns about keynote speaking, workshops and training, or project advice such as tender support. She responds to every enquiry personally."
+    "title": "Contact Kate Cairns · Keynote, Workshop or Advisory Enquiries",
+    "description": "Get in touch with Kate Cairns about keynote speaking, bespoke multi-stakeholder workshops, or advisory, tender and bid support. Kate responds personally."
   }
 }

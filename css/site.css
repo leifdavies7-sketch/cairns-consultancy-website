@@ -129,7 +129,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark strong { color: var(--white); }
 .on-dark .kicker { color: var(--green-light); }
 
-/* Homepage: "Keynote Speaker | Trainer | Consultant" in bold, sized to run the
+/* Homepage: "Keynote Speaker | Facilitator | Consultant" in bold, sized to run the
    full width of the text under the heading (the whole width on a phone).
    The build puts the line's width in em into --em (see roles() in build/build.py);
    dividing the space by it gives the font size that fills the line, with 1% to
@@ -174,6 +174,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 }
 .btn svg, .link-arrow svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
 .btn:hover svg, .link-arrow:hover svg { transform: translateX(4px); }
+.link-arrow--out:hover svg { transform: translate(3px, -3px); }   /* a link that leaves the site has a diagonal arrow, so it moves diagonally */
 .btn--primary { background: var(--green-ink); color: var(--white); }
 .btn--primary:hover { background: var(--green-deep); box-shadow: 0 10px 24px -10px rgba(2, 126, 53, 0.55); }
 .btn--accent { background: var(--green-light); color: var(--night); }
@@ -371,9 +372,8 @@ html.menu-open { overflow: hidden; }
 }
 .offer h3 { margin-top: 1.5rem; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); letter-spacing: 0.07em; text-transform: uppercase; color: var(--white); }
 .offer .meta { margin-top: 0.4rem; font-weight: 600; color: var(--green-light); }
-.offer .desc { margin-top: 1.1rem; color: rgba(255, 255, 255, 0.8); }
-.offer .link-arrow { margin-top: auto; }
-.offer-foot { margin-top: 1.75rem; padding-top: 1.4rem; border-top: 1px solid var(--line-dark); flex: 1; display: flex; align-items: flex-end; }
+.offer .desc { margin-top: 1.1rem; margin-bottom: 1.75rem; color: rgba(255, 255, 255, 0.8); }
+.offer-foot { margin-top: auto; padding-top: 1.4rem; border-top: 1px solid var(--line-dark); display: flex; }   /* pinned to the bottom, so the rule and link line up across cards whatever the description's length */
 .offerings-cta { margin-top: clamp(3rem, 5vw, 4rem); text-align: center; }
 
 /* ---------- Feature split (photo + text) ---------- */
@@ -439,18 +439,24 @@ html.menu-open { overflow: hidden; }
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
 .cta-band h2 { color: var(--white); max-width: 22ch; margin-inline: auto; }
-.cta-band p { max-width: 38rem; margin: 1.25rem auto 0; font-size: 1.1rem; }
+.cta-band p { max-width: 38rem; margin: 1.25rem auto 0; font-size: 1.1rem; text-wrap: balance; }
 .cta-band .btn { margin-top: 2.25rem; }
 .cta-band--light { background: var(--white); color: var(--text); }
 .cta-band--light h2 { color: var(--charcoal); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; font-size: 0.95rem; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; }
+/* Four columns, each wide enough for what it holds: the tagline's first line, "Align — Bespoke Multi-Stakeholder Workshops", the longest link, the email address. Narrower than 1200px they become three columns under the logo. */
+.footer-grid { display: grid; grid-template-columns: minmax(19.5rem, 1.5fr) minmax(20.5rem, 1.5fr) minmax(9.5rem, 0.8fr) minmax(12.5rem, 1fr); gap: 2.5rem; }
+@media (max-width: 1200px) {
+  .footer-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
+}
 .footer-brand img { height: 42px; width: auto; }
 .footer-tagline { margin-top: 1.1rem; max-width: 22rem; color: var(--muted); line-height: 1.6; }
 .footer-head { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 1.1rem; }
 .footer-col ul { display: grid; gap: 0.65rem; }
+.footer-col li { text-wrap: balance; }
 .footer-col a { color: var(--text); transition: color 0.2s; overflow-wrap: anywhere; }
 .footer-col a:hover { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 0.88rem; color: var(--muted); }
@@ -669,11 +675,6 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
-  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
-}
-
 @media (max-width: 960px) {
   :root { --header-h: 68px; }
   .main-nav, .social-link { display: none; }
@@ -760,37 +761,48 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
    A slightly lighter lime clears 4.5:1 everywhere; the brand lime stays for shapes, buttons and large type. */
 :root { --green-on-dark: #A2D45F; }
 main:focus { outline: none; }   /* focus lands here from the skip link; the page itself is not a control */
-.on-dark .kicker, .hero .kicker, .case .kicker, .case-step dt, .results-head, .example-label, .on-dark .list-label { color: var(--green-on-dark); }
+.on-dark .kicker, .hero .kicker, .results-head, .example-label, .on-dark .list-label, .on-dark .proof-label { color: var(--green-on-dark); }
 .tag { background: rgba(141, 198, 63, 0.1); color: var(--green-on-dark); }
 .route-label .arw { color: var(--green-ink); }
 /* Photo captions sit on photographs of any brightness: a deeper scrim keeps the white text readable */
 .strip figcaption { background: linear-gradient(to top, rgba(14, 18, 20, 0.92) 0%, rgba(14, 18, 20, 0.8) 45%, rgba(14, 18, 20, 0) 100%); color: var(--white); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
 
-/* ---------- Two buttons of equal weight in the home hero ---------- */
+/* ---------- Home hero: one button for each of the three offers ---------- */
 .btn--light { background: var(--white); color: var(--night); }
 .btn--light:hover { background: var(--paper); box-shadow: 0 12px 28px -12px rgba(255, 255, 255, 0.35); }
 .hero-actions--pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; max-width: 36rem; }
 .hero-actions--pair .link-arrow { grid-column: 1 / -1; justify-self: start; margin-top: 0.4rem; }
+.hero-actions--trio .link-arrow { grid-column: auto; align-self: center; margin-top: 0; }   /* three buttons fill three places in a two-column grid; the link takes the fourth */
 .on-dark .section-head p.mission { max-width: 40rem; margin-inline: auto; font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem); line-height: 1.5; color: var(--white); }
 
-/* ---------- Case study (home) ---------- */
-.case {
-  padding: clamp(2rem, 5vw, 3.75rem);
-  background: radial-gradient(900px 420px at 100% 0%, rgba(141, 198, 63, 0.10), transparent 65%), linear-gradient(180deg, var(--dark) 0%, var(--night) 100%);
-  border-top: 4px solid var(--green-light);
-  color: rgba(255, 255, 255, 0.84);
-  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, 0.6);
-}
-.case .kicker { margin-bottom: 1rem; }
-.case h2 { color: var(--white); max-width: 24ch; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.7rem); }
-.case-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line-dark); }
-.case-step { padding: 1.6rem 1.5rem 0 0; }
-.case-step + .case-step { padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
-.case-step dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.case-step dd { margin-top: 0.8rem; font-size: 1.08rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92); }
-.case-step dd.case-client { font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--white); }
-.case .link-arrow { margin-top: clamp(1.75rem, 3vw, 2.5rem); color: var(--green-light); }
-.case .link-arrow:hover { color: var(--green-light-2); }
+/* ---------- An example for each service: what Kate did for a client, and a link to what they said ---------- */
+.proof { margin-top: clamp(2.75rem, 5vw, 4rem); }              /* on Services it shares the two columns of the section above it; the rule under the list above already separates them */
+.proof-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
+.proof-client { margin-top: 0.7rem; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--charcoal); }
+.on-dark .proof-client { color: var(--white); }
+.proof-did { max-width: 38rem; font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem); line-height: 1.5; color: var(--charcoal); text-wrap: pretty; }
+.on-dark .proof-did { color: rgba(255, 255, 255, 0.92); }
+.proof .link-arrow, .proof-card .link-arrow { margin-top: 1.25rem; }
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
+.proof-card { display: flex; flex-direction: column; padding-top: 1.75rem; border-top: 3px solid var(--green); }
+.proof-card .proof-did { margin-top: 1.1rem; font-size: 1.08rem; }
+.proof-card .link-arrow { margin-top: auto; padding-top: 1.5rem; }   /* pinned to the bottom, so the three links line up whatever the length of the text above */
+
+/* ---------- Services: how clients engage Kate, a box under the three route cards ---------- */
+.engage { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem); background: var(--paper); }
+.engage-head { max-width: 46rem; }
+.engage h3 { font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; }
+.engage-sub { display: block; }                                              /* the part after the colon starts a new line, so the phrase "Single Session" is never split */
+.engage-intro { margin-top: 0.9rem; font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
+.engage-head + .stages { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.stage { padding-top: 1.5rem; border-top: 3px solid var(--green); }       /* the same top rule as the three examples on Home */
+.stage-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
+.stage-title { margin-top: 0.6rem; font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); line-height: 1.1; letter-spacing: -0.01em; }
+.stage-meta { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.stage-meta > span { display: block; }                                           /* the format and the length each take a line (child selector: the no-break spans inside them stay inline) */
+.stage-length { font-weight: 600; color: var(--charcoal); }
+.stage-text { max-width: 40rem; margin-top: 0.9rem; font-size: 1rem; line-height: 1.65; color: var(--text); }
 
 /* ---------- About: why, vision, values, qualifications ---------- */
 .purpose { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -805,7 +817,15 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 .creds-sub { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; line-height: 1.4; text-transform: uppercase; color: var(--green-ink); }
 .creds-sub:not(:first-child) { margin-top: 2.75rem; }
 .quals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.quals li { padding: 1.4rem 1.25rem 1.3rem; background: var(--paper); border-top: 3px solid var(--green); }
+.quals li { background: var(--paper); border-top: 3px solid var(--green); }
+.qual-body { display: flex; flex-direction: column; height: 100%; padding: 1.4rem 1.25rem 1.3rem; }
+a.qual-body { transition: background-color 0.25s var(--ease); }
+a.qual-body:hover { background: var(--white); box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.35); }
+.qual-out { display: block; margin-top: auto; padding-top: 1.1rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; color: var(--green-ink); }
+.qual-out svg { display: inline-block; width: 15px; height: 15px; margin-left: 0.4rem; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+a.qual-body:hover .qual-out { color: var(--green-deep); }
+a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
+.cred-link { margin-top: 0.55rem; font-size: 0.93rem; }
 .qual-abbr { display: block; font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem); line-height: 1; letter-spacing: -0.02em; color: var(--green-ink); }
 .qual-title { display: block; margin-top: 0.7rem; font-size: 0.98rem; line-height: 1.4; color: var(--charcoal); }
 .cred-title { display: block; }
@@ -818,18 +838,23 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 .route-label { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .route-label .arw { margin-inline: 0.2em; }
 .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.route a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; height: 100%; padding: 1.25rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--green); transition: background-color 0.25s, box-shadow 0.3s; }
+.route a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: start; height: 100%; padding: 1.25rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--green); transition: background-color 0.25s, box-shadow 0.3s; }
 .route a:hover { background: var(--paper); box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.4); }
 .route-letter { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--green-pale); color: var(--green-ink); font-size: 1.1rem; font-weight: 700; }
 .route-name { display: block; font-size: 1.2rem; line-height: 1.25; color: var(--charcoal); }
-.route-stage { display: block; margin-top: 0.25rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.route svg { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.route-text { padding-top: 0.5rem; }   /* the name's first line sits level with the middle of the letter, so every card reads from the same line even when a subheading wraps */
+.route-sub { display: block; margin-top: 0.25rem; font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
+.route svg { margin-top: 0.75rem; width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
 .route a:hover svg { transform: translateY(3px); }
 .list-label { margin-bottom: 1rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
 
-.split-head .cat-link { margin-top: 1.75rem; }
+/* The heading block every pillar shares: name (h2), what it is, what it is for, one plain enquiry link */
+.cat-sub { margin-top: 0.7rem; font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); font-weight: 600; line-height: 1.35; color: var(--green-ink); text-wrap: balance; }
+.on-dark .cat-sub { color: var(--green-on-dark); }   /* the lighter green the kickers use on dark, which keeps this text above 4.5:1 over the glow behind it on phones */
+.cat-desc { margin-top: 1.1rem; }
+.cat-link { margin-top: 1.75rem; }
 .cat-head { max-width: 46rem; }
-.cat-head .lede { margin-top: 1.25rem; color: rgba(255, 255, 255, 0.85); }
+.cat-head .cat-desc { color: rgba(255, 255, 255, 0.85); }
 .example { max-width: 46rem; margin-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.5rem); padding: 0.4rem 0 0.4rem 1.75rem; border-left: 3px solid var(--green-light); font-size: clamp(1.3rem, 1.05rem + 1vw, 1.9rem); line-height: 1.35; color: var(--white); text-wrap: balance; }
 .example-label { display: block; margin-bottom: 0.6rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
 .rows--scope > li { grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
@@ -840,7 +865,6 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 .scope-quote blockquote::after { content: "\201D"; }
 .scope-quote figcaption { margin-top: 0.9rem; font-size: 0.92rem; font-weight: 600; color: var(--white); }
 .scope-quote figcaption span { display: block; font-weight: 400; color: rgba(255, 255, 255, 0.72); }
-.cat-cta { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
 /* ---------- Impact: the vision, the outcomes, and the survey kept apart ---------- */
 .vision { max-width: 56rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -875,6 +899,10 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 .feature-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
 .feature-card:hover .feature-link svg { transform: translate(3px, -3px); }
 
+.media-photo { margin-top: 2rem; max-width: 26rem; }
+.media-photo img { display: block; width: 100%; height: auto; }
+.media-photo figcaption { margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }   /* the same size as the other photo captions on the site */
+
 /* ---------- Testimonials: a card opened from a link on another page ---------- */
 .quote-card { scroll-margin-top: calc(var(--header-h) + 24px); }
 .quote-card:target { outline: 3px solid var(--green-light); outline-offset: 5px; }
@@ -895,10 +923,9 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 @media (max-width: 960px) {
   .purpose { grid-template-columns: 1fr; }
   .values { grid-template-columns: 1fr; }
-  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-step { padding-bottom: 1.5rem; }
-  .case-step + .case-step { padding-left: 0; border-left: 0; }
-  .case-step:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
+  .proofs { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem; }
+  .stages { grid-template-columns: 1fr; gap: 2rem; }
+  .proof { gap: 1.25rem; }                      /* stacked: the client and what Kate did for them read as one unit */
   .route { grid-template-columns: 1fr; }
   .rows--scope > li { grid-template-columns: 4.5rem minmax(0, 1fr); }
   .rows--scope .scope-quote { grid-column: 2; margin-top: 0.5rem; }
@@ -906,15 +933,80 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
   .stats--duo .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
-  .case-grid { grid-template-columns: 1fr; }
-  .case-step, .case-step + .case-step, .case-step:nth-child(even) { padding: 1.25rem 0; border-left: 0; }
-  .case-step + .case-step { border-top: 1px solid var(--line-dark); }
   .quals { grid-template-columns: 1fr; }
-  .quals li { display: flex; align-items: baseline; gap: 1rem; padding: 1.1rem 1.25rem; }
+  .qual-body { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; padding: 1.1rem 1.25rem; }
   .qual-abbr { flex: 0 0 5.5rem; }
-  .qual-title { margin-top: 0; }
+  .qual-title { margin-top: 0; flex: 1 1 10rem; }
+  .qual-out { flex: 1 0 100%; margin-top: 0; padding-top: 0.6rem; padding-left: 6.5rem; }
   .rows--scope > li { grid-template-columns: 3rem minmax(0, 1fr); }
   .stats--duo { grid-template-columns: 1fr; }
   .stats--duo .stat, .stats--duo .stat:nth-child(odd) { padding-inline: 0; border-left: 0; }
   .stats--duo .stat + .stat { border-top: 1px solid var(--line); }
+}
+
+/* ---------- Clips that are not YouTube or Vimeo: listed as links under the player ---------- */
+.video-links { display: grid; gap: 0.85rem; margin-top: 1.5rem; }
+
+/* ---------- Logo grids: Trusted By & Delivered With (Home, Services), As Featured In (Media) ----------
+   Names in grey capitals at 75% opacity. The build sets --cols, --cols-lg and --cols-md on the list
+   so the rows come out even (14 names: 7 + 7 on wide screens, 5 + 5 + 4 on laptops, 4 a row on tablets). */
+.logos { padding-block: clamp(3rem, 5.5vw, 4.5rem); text-align: center; }
+.logos .kicker { margin-bottom: clamp(1.75rem, 3vw, 2.25rem); }
+.logo-grid { --per-row: var(--cols, 6); display: flex; flex-wrap: wrap; justify-content: center; row-gap: clamp(1.6rem, 2.6vw, 2.1rem); max-width: 70rem; margin-inline: auto; }
+.logo-grid > li { flex: 0 0 calc(100% / var(--per-row)); display: flex; align-items: center; justify-content: center; padding-inline: 0.7rem; }
+.logo-word { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.13em; line-height: 1.45; text-transform: uppercase; text-wrap: balance; color: var(--night); opacity: 0.75; }
+.logo-abbr { display: block; margin-top: 0.25rem; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: none; }
+.logo-grid img { filter: grayscale(1); opacity: 0.75; max-height: 2.75rem; width: auto; max-width: 100%; }
+@media (max-width: 1200px) { .logo-grid { --per-row: var(--cols-lg, 5); } }
+@media (max-width: 960px) { .logo-grid { --per-row: var(--cols-md, 4); } }
+@media (max-width: 640px) {
+  .logo-grid { --per-row: 2; row-gap: 1.5rem; }
+  .logo-grid > li { padding-inline: 0.4rem; }
+  .logo-word { font-size: 0.74rem; letter-spacing: 0.1em; }
+}
+
+/* ---------- Media: the BBC Radio 4 clip ----------
+   The headphones photo, clean (nothing on top of it): clicking it plays or pauses the clip.
+   Directly under it the title and subtitle, then a slim bar: play/pause, time, a progress slider you can drag, length.
+   Without JavaScript the browser's own player shows in place of the bar. */
+.listen { text-align: center; }
+.listen-kicker { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+.listen-card { max-width: 25rem; margin-inline: auto; text-align: left; background: var(--white); box-shadow: 0 20px 44px -26px rgba(38, 46, 51, 0.4); }
+.listen-photo { overflow: hidden; }
+.listen-photo img { width: 100%; height: auto; }
+.listen-card.has-player .listen-photo { cursor: pointer; }
+.listen-card.has-player .listen-photo img { transition: transform 0.6s var(--ease); }
+.listen-card.has-player .listen-photo:hover img { transform: scale(1.025); }
+.listen-body { padding: 1.35rem 1.5rem 1.4rem; }
+.listen-title { font-size: clamp(1.2rem, 1.08rem + 0.4vw, 1.4rem); line-height: 1.3; letter-spacing: -0.01em; }
+.listen-sub { margin-top: 0.5rem; font-size: 0.98rem; line-height: 1.6; color: var(--muted); }
+.listen-body audio { display: block; width: 100%; margin-top: 1.1rem; }
+.player { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.1rem; }
+.player[hidden] { display: none; }
+.player-toggle {
+  flex-shrink: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--green); color: var(--white); transition: background-color 0.2s;
+}
+.player-toggle:hover { background: var(--green-deep); }
+.player-toggle svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.player-toggle .icon-play { fill: currentColor; margin-left: 0.15rem; }   /* a triangle looks centred a little right of centre */
+.player-toggle .icon-pause { display: none; }
+.listen-card.is-playing .player-toggle .icon-play { display: none; }
+.listen-card.is-playing .player-toggle .icon-pause { display: block; }
+.player-time { flex-shrink: 0; min-width: 2.4em; font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.player-time--end { text-align: right; }
+.player-seek {                                   /* a 4px line with a small round handle; the whole 28px height takes clicks */
+  --p: 0%;
+  flex: 1; min-width: 0; height: 1.75rem; margin: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.player-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--green) var(--p), #C9D0D3 var(--p)); }
+.player-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--green); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--green); }
+.player-seek::-moz-range-track { height: 4px; border-radius: 2px; background: #C9D0D3; }
+.player-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--green); }
+.player-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--green); }
+.player-seek:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .listen-body { padding: 1.2rem 1.15rem 1.25rem; }
+  .player { gap: 0.55rem; }
 }

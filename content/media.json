@@ -6,6 +6,23 @@
     "button": "Media enquiries",
     "link": "Podcasts & webinars"
   },
+  "featured_in": {
+    "heading": "As Featured In",
+    "names": [
+      "BBC Radio 4",
+      "BBC Two",
+      "BBC Look North",
+      "ITV News",
+      "LBC",
+      "The Times",
+      "The Guardian",
+      "The Telegraph",
+      "London Evening Standard",
+      "New Civil Engineer (NCE)",
+      "Commercial Vehicle (CV)",
+      "LAPV"
+    ]
+  },
   "featured": {
     "kicker": "Featured",
     "heading": "Start here",
@@ -16,8 +33,8 @@
         "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
         "source": "UK Parliament, House of Commons Transport Committee",
         "date": "18 July 2014",
-        "summary": "Kate is quoted on page 20 of the Committee's report, which made recommendations to Government on cycling safety.",
-        "link_text": "Read the report",
+        "summary": "The Committee quotes Kate’s written evidence in its deliberations. Look for it on page 19 of the report.",
+        "link_text": "Read the report, page 19",
         "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf"
       },
       {
@@ -39,6 +56,11 @@
       }
     ]
   },
+  "listen": {
+    "kicker": "Listen",
+    "title": "BBC Radio 4 – World at One",
+    "subtitle": "Live interview with Mark Mardell on the government vote on HGV safety (recorded with less than an hour’s notice)"
+  },
   "groups": [
     {
       "heading": "Proof of impact",
@@ -47,7 +69,7 @@
         {
           "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
           "source": "UK Parliament",
-          "note": "Page 20",
+          "note": "Page 19: quotes Kate’s written evidence",
           "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf"
         },
         {
@@ -195,6 +217,8 @@
     },
     {
       "heading": "Profiles & interviews",
+      "photo": "lbc-radio",
+      "photo_caption": "LBC 97.3FM — Live Interview",
       "items": [
         {
           "title": "An interview with Kate Cairns",

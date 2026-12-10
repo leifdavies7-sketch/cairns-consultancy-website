@@ -14,13 +14,41 @@
   "journey": {
     "kicker": "How we work together"
   },
+  "engage": {
+    "heading": "How Clients Engage Kate: Single Session or 3-Stage Phased Rollout",
+    "intro": "Book any pillar individually, or deploy Kate’s proven three-stage rollout across your leadership, project teams, and supply chain:",
+    "stages": [
+      {
+        "label": "Stage 1 · Inspire",
+        "title": "The Why",
+        "format": "Online Leadership & Team Keynote",
+        "length": "60–75 mins",
+        "text": "Aligning your internal leaders and project teams on the human and commercial Why before workshop day."
+      },
+      {
+        "label": "Stage 2 · Align",
+        "title": "The What",
+        "format": "In-Person Multi-Stakeholder Workshop",
+        "length": "Half or Full Day",
+        "text": "Bringing procurement, project managers, external consultants, and local authorities into one room to define What real-world issues need solving across planning, Section 106, and site delivery."
+      },
+      {
+        "label": "Stage 3 · Embed",
+        "title": "The How",
+        "format": "Online Supply Chain Cascade Forum",
+        "length": "60–90 mins",
+        "text": "Establishing How and to whom those shared objectives are communicated across 50–100+ key framework suppliers and subcontractors so standards stick on site."
+      }
+    ]
+  },
   "services": [
     {
       "slug": "inspire",
       "title": "Inspire",
       "step": "01 · Awareness",
-      "service": "Speaking",
+      "service": "Keynote Speaking",
       "description": "High-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.",
+      "cta": "Book Kate to Speak",
       "list_heading": "Signature topics",
       "items": [
         "The Cost of Complacency (Leadership Blind Spots)",
@@ -28,28 +56,40 @@
         "Creating C.H.A.N.G.E.",
         "Where Sustainability & Inclusivity Cross Over",
         "How to Be Heard (Real Media Influence)"
-      ]
+      ],
+      "proof": {
+        "client": "Tarmac",
+        "did": "Kate spoke to Tarmac about how the construction sector can do more on sustainability, safety and diversity.",
+        "testimonial_name": "Martin Riley"
+      }
     },
     {
       "slug": "align",
       "title": "Align",
       "step": "02 · Acceptance",
-      "service": "Workshops and training",
-      "description": "Executive and supply chain workshops moving clients, designers and contractors from signed paperwork to systemic risk ownership, aligning responsibility with reality.",
+      "service": "Bespoke Multi-Stakeholder Workshops",
+      "description": "Designed for teams ready to move beyond tick-box compliance and conventional training. Kate facilitates high-trust sessions bringing clients, contractors, consultants, and local authorities into one room—aligning responsibility with real-world site, procurement, and planning obligations.",
+      "cta": "Enquire About a Workshop",
       "list_heading": "Core programmes",
       "items": [
         "Executive Boardroom Briefings",
         "The 5 Whys × Influence on Behaviour Workshop",
         "Coal-Face-to-Boardroom Listening Rooms",
-        "CLOCS, CDM & Local Authority Procurement"
-      ]
+        "Multi-Stakeholder Supply Chain & Planning Alignment (CLOCS, CDM & Section 106)"
+      ],
+      "proof": {
+        "client": "MPS",
+        "did": "Kate delivered awareness sessions with MPS’s team on several occasions, including one for 80 people from its key supplier framework.",
+        "testimonial_name": "Emma Kent"
+      }
     },
     {
       "slug": "embed",
       "title": "Embed",
       "step": "03 · Action",
-      "service": "Project advice",
+      "service": "Advisory, Tender & Bid Support",
       "description": "Strategic bid support, procurement clauses, gap analysis & inclusive masterplanning for major infrastructure.",
+      "cta": "Request Advisory / Peer Review",
       "list_heading": "Advisory scope",
       "items": [
         "Major Tender & Bid Support",
@@ -58,6 +98,11 @@
         "Inclusive Masterplanning & Cultural Governance"
       ],
       "example": "Preparing a tender? I can review your safety requirements and flag gaps before you issue it.",
+      "proof": {
+        "client": "Ferrovial",
+        "did": "Kate challenged Ferrovial’s team to raise the bar on its working practices.",
+        "testimonial_name": "Grant Mobbs"
+      },
       "endorsement": {
         "quote": "Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.",
         "name": "Grant Mobbs",
@@ -68,11 +113,11 @@
   ],
   "cta": {
     "heading": "Discuss what you need.",
-    "text": "Whether it is an event, a training programme or a project decision, Kate responds to every enquiry personally.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
-    "title": "Services — Speaking, Training and Project Advice · Kate Cairns",
-    "description": "Keynote speaking, workshops and training, and project advice from Kate Cairns, including tender and bid support, procurement clauses and peer review."
+    "title": "Services — Inspire, Align, Embed · Kate Cairns",
+    "description": "Three ways to work with Kate Cairns: Inspire (keynote speaking), Align (bespoke multi-stakeholder workshops) and Embed (advisory, tender and bid support)."
   }
 }

@@ -217,8 +217,8 @@
   /* ── Contact form (Formspree) ── */
   var form = document.getElementById('contactForm');
   if (form) {
-    /* contact?service=project (or speaking, workshops, other) chooses that enquiry type. The options carry data-service
-       (inspire, align, embed, other); the friendlier names point at the same options. */
+    /* contact?service=inspire (or align, embed, other) chooses that enquiry type. The options carry data-service
+       (inspire, align, embed, other); older links that say speaking, workshops or project point at the same options. */
     var aliases = { speaking: 'inspire', keynote: 'inspire', workshops: 'align', workshop: 'align', training: 'align',
                     project: 'embed', projects: 'embed', advice: 'embed', advisory: 'embed' };
     var wanted = (new URLSearchParams(window.location.search).get('service') || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -277,6 +277,53 @@
         });
     });
   }
+
+  /* ── Listen (Media): the radio clip. Clicking the photo plays or pauses it; the slim bar under the words
+        has a play/pause button and a slider to skip around. Without this script the browser's own player shows. ── */
+  document.querySelectorAll('.listen-card').forEach(function (card) {
+    var audio = card.querySelector('audio'), bar = card.querySelector('.player');
+    if (!audio || !bar) return;
+    var photo = card.querySelector('.listen-photo'), btn = bar.querySelector('.player-toggle'),
+        label = btn.querySelector('[data-label]'), seek = bar.querySelector('.player-seek'),
+        now = bar.querySelector('[data-current]'), end = bar.querySelector('[data-duration]'), dragging = false;
+    function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function length() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : +seek.max; }
+    function show(t) {
+      var d = length();
+      seek.value = t;
+      seek.style.setProperty('--p', (d ? Math.min(100, t / d * 100) : 0) + '%');
+      now.textContent = clock(t);
+      seek.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(d));
+    }
+    function sync() {
+      var playing = !audio.paused && !audio.ended;
+      card.classList.toggle('is-playing', playing);
+      label.textContent = playing ? 'Pause the interview' : 'Play the interview';
+    }
+    function toggle() {
+      if (audio.paused || audio.ended) {
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } else {
+        audio.pause();
+      }
+      sync();   // the play and pause events arrive a moment later; show the change straight away
+    }
+    function skipTo() { audio.currentTime = +seek.value; show(+seek.value); }
+    audio.controls = false;
+    bar.hidden = false;
+    card.classList.add('has-player');
+    btn.addEventListener('click', toggle);
+    if (photo) photo.addEventListener('click', toggle);
+    seek.addEventListener('input', function () { dragging = true; skipTo(); });
+    seek.addEventListener('change', function () { dragging = false; skipTo(); });
+    seek.addEventListener('blur', function () { dragging = false; });
+    audio.addEventListener('timeupdate', function () { if (!dragging) show(audio.currentTime); });
+    audio.addEventListener('loadedmetadata', function () { seek.max = length(); end.textContent = clock(length()); show(audio.currentTime); });
+    ['play', 'pause', 'ended'].forEach(function (type) { audio.addEventListener(type, sync); });
+    sync();
+    show(0);
+  });
 
   /* ── Current year in the footer ── */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

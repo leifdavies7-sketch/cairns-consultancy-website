@@ -6,6 +6,21 @@
     "button": "Get in touch",
     "link": "The See Me Save Me story"
   },
+  "clips": {
+    "kicker": "Watch",
+    "heading": "The change, in Kate’s words",
+    "intro": "Interviews about the campaign to change the law on HGV blind spots.",
+    "items": [
+      {
+        "title": "2010 European Parliament interview",
+        "url": "https://youtu.be/gIv47u4WzM4"
+      },
+      {
+        "title": "Video on LinkedIn",
+        "url": "https://www.linkedin.com/posts/jockboyle_vizionzero-activity-7323314647242059777-jNev"
+      }
+    ]
+  },
   "results": {
     "kicker": "The vision",
     "vision": "A future where people can travel safely, communities shape what gets built and the natural world can thrive.",
@@ -13,7 +28,7 @@
     "heading": "Results",
     "stats": [
       {
-        "tag": "Outcome of London's lorry safety scheme",
+        "tag": "Outcome of safer lorry design and rules",
         "number": 50,
         "suffix": "%",
         "label": "Reduction in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London",
@@ -60,12 +75,15 @@
     "kicker": "Campaign legacy",
     "heading": "See Me Save Me",
     "body": "<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate — a civil engineer with the technical knowledge to understand exactly what had happened and why — refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. It worked. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard — contributing to a <em>50% reduction</em> in HGV-related deaths and serious injuries in the capital.</p>\n<p>This campaign is the origin of Kate's expertise — and why she speaks about safety not from a textbook, but from experience.</p>",
-    "achievements_heading": "What the campaign helped bring about",
+    "video_link": "Watch the 2010 European Parliament interview",
+    "video_url": "https://youtu.be/gIv47u4WzM4",
+    "achievements_heading": "What the campaign achieved",
     "achievements": [
       "EU law changed — mandatory blind-spot safety technology on HGVs across Europe",
       "London's Direct Vision Standard introduced — the world's first scheme of its kind",
-      "A 50% fall in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs, under London's lorry safety scheme",
-      "Raised at the London Assembly and cited in Parliamentary reports"
+      "A 50% fall in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London, following safer lorry design and rules",
+      "Raised at the London Assembly and cited in Parliamentary reports",
+      "Instigated and helped lead two world-first industry standards: CLOCS (Construction Logistics and Community Safety) and CEEQUAL"
     ],
     "caption": "Kate on the cover of New Civil Engineer."
   },
@@ -93,7 +111,7 @@
   },
   "cta": {
     "heading": "Put this experience to work.",
-    "text": "Speaking, training or project advice: Kate responds to every enquiry personally.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {

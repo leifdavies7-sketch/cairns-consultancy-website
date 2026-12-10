@@ -1,11 +1,12 @@
 {
   "hero": {
-    "kicker": "Keynote Speaker | Trainer | Consultant",
+    "kicker": "Keynote Speaker | Facilitator | Consultant",
     "heading": "Saving time, money, reputation",
     "heading_green": "and lives.",
-    "intro": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
+    "intro": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
     "button": "Book Kate to Speak",
-    "second_button": "Discuss a project",
+    "second_button": "Plan a workshop",
+    "third_button": "Discuss a project",
     "link": "Explore services",
     "badges": [
       "Telegraph / WES Top 50\nWomen in Engineering",
@@ -17,6 +18,25 @@
       "name": "Malcolm Wilson",
       "role": "Conference delegate"
     }
+  },
+  "trusted": {
+    "heading": "Trusted By & Delivered With",
+    "names": [
+      "Mace",
+      "Transport for London (TfL)",
+      "Metropolitan Police",
+      "HS2",
+      "Costain",
+      "Tarmac",
+      "Thames Tideway",
+      "Office of Rail and Road (ORR)",
+      "Institution of Civil Engineers (ICE)",
+      "Active Travel England",
+      "Durham University",
+      "Northumbria University",
+      "Mineral Products Association (MPA)",
+      "Major Projects Association (MPA)"
+    ]
   },
   "challenge": {
     "kicker": "The challenge",
@@ -61,26 +81,20 @@
       "LBC 97.3FM"
     ]
   },
-  "case_study": {
-    "kicker": "Case study",
-    "heading": "Mace: engaging staff and suppliers on cycle safety",
-    "client": "Mace",
-    "problem": "Mace asked Kate to help engage staff and suppliers on cycle safety.",
-    "action": "She spoke with leaders and managers.",
-    "result": "Mace says her work helped the team identify which issues to tackle first.",
-    "link": "Read Mace's full testimonial",
-    "testimonial_name": "Mark Reynolds"
+  "proof": {
+    "kicker": "In practice",
+    "heading": "Inspire, Align and Embed in practice"
   },
   "testimonials": {
     "kicker": "What people say",
     "heading": "In their own words",
-    "intro": "From training rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.",
+    "intro": "From workshop rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.",
     "items": [
       {
         "quote": "Kate assisted us with our engagement strategy — she met and spoke with several members of our team from business leaders to managers. Her work is truly amazing; she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.",
         "name": "Mark Reynolds",
         "role": "CEO, Mace",
-        "type": "training"
+        "type": "workshops"
       },
       {
         "quote": "Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.",
@@ -92,7 +106,7 @@
         "quote": "Kate has worked with my team to deliver training and awareness sessions on several occasions, including a session to 80 people from our key supplier framework. A valuable, high-quality speaker, trainer and advocate.",
         "name": "Emma Kent",
         "role": "Managing Director, MPS",
-        "type": "training"
+        "type": "workshops"
       },
       {
         "quote": "Kate is a leader in road safety and engineering — if I were to call on expert advice again, Kate's name would be at the top of the list.",
@@ -110,12 +124,12 @@
   },
   "cta": {
     "heading": "Ready to work together?",
-    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a training programme for your team — Kate responds to every enquiry personally.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
-    "title": "Kate Cairns — Keynote Speaker · Trainer · Consultant",
-    "description": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams, from Kate Cairns.",
-    "share_description": "Independent advice, training and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams."
+    "title": "Kate Cairns — Keynote Speaker · Facilitator · Consultant",
+    "description": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
+    "share_description": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams."
   }
 }
