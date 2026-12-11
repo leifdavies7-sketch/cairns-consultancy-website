@@ -180,7 +180,8 @@ content:
             type: string
             required: true
           - name: button
-            label: Button under the cards
+            label: Link under the cards
+            description: An arrow link to the Services page. Boxes are kept for booking Kate.
             type: string
             required: true
       - name: meet
@@ -441,8 +442,8 @@ content:
             type: string
             required: true
       - name: engage
-        label: How clients engage Kate (note under the three cards)
-        description: The note directly under the Inspire → Align → Embed cards. Delete all the stages to hide it.
+        label: How clients engage Kate (white band under the three cards)
+        description: Its own white band, straight after the Inspire → Align → Embed cards. Delete all the stages to hide it.
         type: object
         fields:
           - name: heading
@@ -475,7 +476,7 @@ content:
                 type: text
       - name: services
         label: The three services (Inspire, Align, Embed)
-        description: These also appear on the Home page, in the footer and in the enquiry form. The Inspire list is also the Signature topics on the Speaking page.
+        description: These also appear on the Home page, in the footer and in the enquiry form.
         type: object
         list:
           min: 3
@@ -505,8 +506,8 @@ content:
             type: text
             required: true
           - name: cta
-            label: Enquiry link at the foot of the card
-            description: The words on the link to the contact form at the foot of this service's card, on the Services and Home pages. It opens the form with this service already chosen.
+            label: Booking button at the foot of the card
+            description: The words on the green button at the foot of this service's card, on the Services and Home pages. It opens the contact form with this service already chosen.
             type: string
             required: true
           - name: list_heading
@@ -515,6 +516,7 @@ content:
             required: true
           - name: items
             label: List
+            description: Three points for each service, so the three cards match.
             type: string
             list:
               min: 1
@@ -548,13 +550,19 @@ content:
         component: page_top
       - name: topics
         label: Signature topics
-        description: The topics themselves are the Inspire list on the Services page.
+        description: Shown on the Speaking page only. The Services page has its own shorter Inspire list.
         type: object
         fields:
           - name: heading
             label: Heading
             type: string
             required: true
+          - name: items
+            label: Topics
+            description: One talk title per line, in the order they appear.
+            type: string
+            list:
+              min: 1
       - name: videos
         label: Videos
         description: YouTube or Vimeo links. The first one shows large; the rest appear underneath to choose from.

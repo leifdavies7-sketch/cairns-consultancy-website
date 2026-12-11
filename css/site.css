@@ -164,16 +164,18 @@ strong { font-weight: 600; color: var(--charcoal); }
 .section--flush-bottom { padding-bottom: 0; }
 
 /* ---------- Buttons & links ---------- */
+/* A box always books Kate (it opens the contact form); an arrow link goes to another part of the site. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+  min-width: 15rem;                                  /* every booking box is the same size, whatever its words */
   padding: 1.05rem 1.7rem;
   border-radius: 2px;
-  font-size: 0.98rem; font-weight: 600; line-height: 1; letter-spacing: 0.01em;
+  font-size: 0.98rem; font-weight: 600; line-height: 1; letter-spacing: 0.01em; text-align: center;
   white-space: nowrap;
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.btn svg, .link-arrow svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
-.btn:hover svg, .link-arrow:hover svg { transform: translateX(4px); }
+.link-arrow svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.link-arrow:hover svg { transform: translateX(4px); }
 .link-arrow--out:hover svg { transform: translate(3px, -3px); }   /* a link that leaves the site has a diagonal arrow, so it moves diagonally */
 .btn--primary { background: var(--green-ink); color: var(--white); }
 .btn--primary:hover { background: var(--green-deep); box-shadow: 0 10px 24px -10px rgba(2, 126, 53, 0.55); }
@@ -181,7 +183,7 @@ strong { font-weight: 600; color: var(--charcoal); }
 .btn--accent:hover { background: var(--green-light-2); box-shadow: 0 12px 28px -12px rgba(141, 198, 63, 0.6); }
 .btn--outline-light { border: 1px solid rgba(255, 255, 255, 0.4); color: var(--white); }
 .btn--outline-light:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
-.btn--sm { padding: 0.8rem 1.2rem; font-size: 0.92rem; }
+.btn--sm { min-width: 0; padding: 0.8rem 1.2rem; font-size: 0.92rem; }   /* the small Book Kate in the header bar */
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
@@ -203,14 +205,13 @@ strong { font-weight: 600; color: var(--charcoal); }
 .float-cta {
   position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 90;
   display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.9rem 1.4rem; border-radius: 100px;
+  padding: 0.95rem 1.5rem; border-radius: 2px;
   background: var(--green-ink); color: var(--white);
   font-size: 0.92rem; font-weight: 600; letter-spacing: 0.01em;
   box-shadow: 0 14px 34px -12px rgba(2, 126, 53, 0.6), 0 2px 8px rgba(0, 0, 0, 0.08);
   opacity: 0; transform: translateY(14px); pointer-events: none;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background-color 0.2s;
 }
-.float-cta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .float-cta.is-visible, .float-cta:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
 .float-cta:hover { background: var(--green-deep); }
 html.menu-open .float-cta { opacity: 0; pointer-events: none; }
@@ -373,7 +374,8 @@ html.menu-open { overflow: hidden; }
 .offer h3 { margin-top: 1.5rem; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); letter-spacing: 0.07em; text-transform: uppercase; color: var(--white); }
 .offer .meta { margin-top: 0.4rem; font-weight: 600; color: var(--green-light); }
 .offer .desc { margin-top: 1.1rem; margin-bottom: 1.75rem; color: rgba(255, 255, 255, 0.8); }
-.offer-foot { margin-top: auto; padding-top: 1.4rem; border-top: 1px solid var(--line-dark); display: flex; }   /* pinned to the bottom, so the rule and link line up across cards whatever the description's length */
+.offer-foot { margin-top: auto; padding-top: 1.4rem; border-top: 1px solid var(--line-dark); display: flex; }   /* pinned to the bottom, so the rule and button line up across cards whatever the description's length */
+.offer-foot .btn { flex: 1; min-width: 0; padding: 0.95rem 1rem; white-space: normal; line-height: 1.2; }   /* the three buttons are the width of their cards, so all the same size; on one line as tall as every other box, and room for a second line if the words need it */
 .offerings-cta { margin-top: clamp(3rem, 5vw, 4rem); text-align: center; }
 
 /* ---------- Feature split (photo + text) ---------- */
@@ -498,7 +500,7 @@ html.menu-open { overflow: hidden; }
 .journey-list { margin-top: 0.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .journey-list li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
 .journey-list li::before { content: "\2014"; color: var(--green-light); font-weight: 700; }
-.journey-cta { margin-top: auto; padding-top: 1.9rem; align-self: start; justify-self: start; }   /* the enquiry link closes the card */
+.journey-cta { margin-top: 1.9rem; min-width: 0; padding: 0.95rem 1rem; white-space: normal; line-height: 1.2; }   /* the booking box closes the card, the card's full width, so the three match; on one line as tall as every other box */
 .journey-card .proof { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); }
 .journey-card .proof-did { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
 .journey-card .proof .link-arrow { margin-top: 0.75rem; font-size: 0.92rem; }
@@ -775,19 +777,19 @@ main:focus { outline: none; }   /* focus lands here from the skip link; the page
 .proof-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
 .proof-did { text-wrap: pretty; }
 
-/* ---------- Services: how clients engage Kate, a quiet note under the three cards (on the dark section) ---------- */
-.engage { margin-top: clamp(2.5rem, 5vw, 3.75rem); padding-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid var(--line-dark); }
+/* ---------- Services: how clients engage Kate, its own white band after the dark cards, in dark green ---------- */
 .engage-head { max-width: 46rem; }
-.engage h3 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.35; letter-spacing: -0.005em; color: var(--white); }
-.engage-sub { display: block; color: rgba(255, 255, 255, 0.78); }            /* the part after the colon starts a new line, so the phrase "Single Session" is never split */
-.engage-intro { margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.engage h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem); color: var(--green-ink); }
+.engage-sub { display: block; margin-top: 0.5rem; font-size: 0.62em; line-height: 1.3; color: var(--charcoal); }   /* the part after the colon starts a new line, so the phrase "Single Session" is never split */
+.engage-intro { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.65; color: var(--text); }
 .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
-.engage-head + .stages { margin-top: clamp(1.5rem, 2.5vw, 2rem); }
-.stage-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-on-dark); }
-.stage-meta { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+.engage-head + .stages { margin-top: clamp(2rem, 3.5vw, 2.75rem); }
+.stage { padding-top: 1.35rem; border-top: 3px solid var(--green-ink); }
+.stage-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
+.stage-meta { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: var(--charcoal); }
 .stage-meta > span { display: block; }                                           /* the format and the length each take a line (child selector: the no-break spans inside them stay inline) */
-.stage-length { font-weight: 600; color: var(--white); }
-.stage-text { max-width: 40rem; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.85); }
+.stage-length { font-weight: 600; color: var(--green-ink); }
+.stage-text { max-width: 40rem; margin-top: 0.7rem; font-size: 0.98rem; line-height: 1.65; color: var(--text); }
 
 /* ---------- About: qualifications and roles ---------- */
 .creds-sub { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; line-height: 1.4; text-transform: uppercase; color: var(--green-ink); }

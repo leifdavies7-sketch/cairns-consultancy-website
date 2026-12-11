@@ -328,7 +328,7 @@ def header(b, current, home):
     <ul>
 {drawer}
     </ul>
-    <a class="btn btn--primary" href="{b}contact">Book Kate {ARROW}</a>
+    <a class="btn btn--primary" href="{b}contact">Book Kate</a>
     <div class="drawer-meta">
       <a href="mailto:{attr(EMAIL)}">{t(EMAIL)}</a>
       <a href="{attr(LINKEDIN)}" target="_blank" rel="noopener">Kate on LinkedIn</a>
@@ -339,7 +339,7 @@ def header(b, current, home):
 
 def footer(b, home, float_cta=True):
     service_links = "\n".join(f'            <li><a href="{b}services#{attr(s["slug"])}">{keep_hyphenated(t(service_label(s, " — ")))}</a></li>' for s in SERVICES)
-    cta = f'\n  <aside aria-label="Quick booking"><a class="float-cta" href="{b}contact">Book Kate {ARROW_UR}</a></aside>\n' if float_cta else "\n"
+    cta = f'\n  <aside aria-label="Quick booking"><a class="float-cta" href="{b}contact">Book Kate</a></aside>\n' if float_cta else "\n"
     return f"""
   <!-- ═════════════ FOOTER ═════════════ -->
   <footer class="site-footer">
@@ -388,10 +388,10 @@ def footer(b, home, float_cta=True):
 
 
 def actions(hero, button_href, link_href):
-    """The button and the arrow link under a page's main heading."""
+    """The booking button (a box, no arrow) and the arrow link to another part of the site, under a page's main heading."""
     parts = []
     if plain(hero["button"]):
-        parts.append(f'<a class="btn btn--accent" href="{button_href}">{t(hero["button"])} {ARROW}</a>')
+        parts.append(f'<a class="btn btn--accent" href="{button_href}">{t(hero["button"])}</a>')
     if plain(hero["link"]):
         parts.append(f'<a class="link-arrow" href="{link_href}">{t(hero["link"])} {ARROW}</a>')
     return "\n            ".join(parts)
@@ -439,7 +439,7 @@ def cta_band(cta, href, light=False):
       <div class="container reveal">
         <h2 id="cta-title">{t(cta['heading'])}</h2>
         <p>{tie_dash(t(cta['text']))}</p>
-        <a class="btn {btn}" href="{href}">{t(cta['button'])} {ARROW}</a>
+        <a class="btn {btn}" href="{href}">{t(cta['button'])}</a>
       </div>
     </section>
 
@@ -579,7 +579,7 @@ def home_page():
             <h3>{t(s['title'])}</h3>
             <p class="meta">{keep_hyphenated(t(s['service']))}</p>
             <p class="desc">{keep_hyphenated(t(s['description']))}</p>
-            <div class="offer-foot"><a class="link-arrow" href="contact?service={attr(s['slug'])}">{t(service_cta(s))} {ARROW}</a></div>
+            <div class="offer-foot"><a class="btn btn--accent" href="contact?service={attr(s['slug'])}">{t(service_cta(s))}</a></div>
           </article>""" for i, s in enumerate(SERVICES))
 
     rows = "\n".join(f"""            <li class="reveal d{i + 1}">
@@ -642,7 +642,7 @@ def home_page():
 {offers}
         </div>
         <div class="offerings-cta reveal">
-          <a class="btn btn--accent" href="services">{t(framework['button'])} {ARROW}</a>
+          <a class="link-arrow" href="services">{t(framework['button'])} {ARROW}</a>
         </div>
       </div>
     </section>
@@ -801,8 +801,9 @@ def services_page():
             </div>"""
 
     def engage_note(e):
-        """The note under the three cards: how clients engage Kate, as a single session or a phased rollout. Each stage has
-        its label, format, length and what happens in it. Nothing is drawn when no stage has any words."""
+        """How clients engage Kate, as a single session or a phased rollout: its own white band straight after the three dark
+        cards, in dark green. Each stage has its label, format, length and what happens in it. Nothing is drawn when no stage
+        has any words."""
         def txt(tag, value, attrs=""):
             return f"<{tag}{attrs}>{keep_hyphenated(keep_ranges(t(value)))}</{tag}>" if plain(value) else ""
         stages = []
@@ -823,7 +824,7 @@ def services_page():
         head_ = ""
         if plain(e["heading"]) or plain(e["intro"]):
             title = keep_hyphenated(keep_ranges(t(e["heading"]))).replace(": ", ':<span class="engage-sub"> ', 1)     # "Title: subtitle" breaks after the colon
-            title = f'<h3 id="engage-title">{title}{"</span>" if "engage-sub" in title else ""}</h3>' if plain(e["heading"]) else ""
+            title = f'<h2 id="engage-title">{title}{"</span>" if "engage-sub" in title else ""}</h2>' if plain(e["heading"]) else ""
             head_ = f"""
           <div class="engage-head">
             {title}
@@ -831,10 +832,14 @@ def services_page():
           </div>"""
         name = ' aria-labelledby="engage-title"' if plain(e["heading"]) else ' aria-label="How clients engage Kate"'
         return f"""
-        <section class="engage reveal"{name}>{head_}
+    <!-- ═════════════ HOW CLIENTS ENGAGE KATE ═════════════ -->
+    <section class="section bg-white engage" id="engage"{name}>
+      <div class="container reveal">{head_}
           <ol class="stages">{"".join(stages)}
           </ol>
-        </section>"""
+      </div>
+    </section>
+"""
 
     cards = []
     for i, s in enumerate(SERVICES):
@@ -852,7 +857,7 @@ def services_page():
             <ul class="journey-list">
 {lis}
             </ul>{example(s)}
-            <a class="link-arrow journey-cta" href="contact?service={slug_}">{t(service_cta(s))} {ARROW}</a>
+            <a class="btn btn--accent journey-cta" href="contact?service={slug_}">{t(service_cta(s))}</a>
           </article>""")
     cards = "\n\n".join(cards)
     out += f"""
@@ -881,10 +886,10 @@ def services_page():
 
 {cards}
 
-        </div>{engage_note(p["engage"])}
+        </div>
       </div>
     </section>
-"""
+{engage_note(p["engage"])}"""
     out += logo_grid(load("home")["trusted"], "trusted", "bg-paper")      # one list, written on the Home page form
     out += cta_band(p["cta"], "contact", light=True)
     out += footer(b, home)
@@ -987,7 +992,13 @@ def speaking_page():
     out += header(b, "speaking", home)
     out += page_hero(hero, actions(hero, "contact?service=inspire", "#topics"),
                      ("kate-speaking-podium-portrait.webp", "Kate Cairns speaking at a conference", 1000, 1250, "50% 20%"))
-    topics = "\n".join(f"""            <li class="reveal d{min(i + 1, 4)}"><span class="num">{i + 1:02d}</span><h3>{t(x)}</h3></li>""" for i, x in enumerate(inspire["items"]))
+    topic_list = [x for x in p["topics"]["items"] if plain(x)]      # written on the Speaking page form; the Services Inspire list is a shorter one
+    topics = "\n".join(f"""            <li class="reveal d{min(i + 1, 4)}"><span class="num">{i + 1:02d}</span><h3>{t(x)}</h3></li>""" for i, x in enumerate(topic_list))
+    if topics:
+        topics = f"""
+        <ol class="rows rows--titles">
+{topics}
+        </ol>"""
     items = []
     for m in media["items"]:
         note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
@@ -1002,9 +1013,7 @@ def speaking_page():
           <h2 id="topics-title">{t(p['topics']['heading'])}</h2>
           <p>{t(inspire['description'])}</p>
         </div>
-        <ol class="rows rows--titles">
 {topics}
-        </ol>
       </div>
     </section>
 
@@ -1381,7 +1390,7 @@ def contact_page():
               <textarea id="f-msg" name="message"{described} placeholder="Briefly describe what you're working on — project, event date, audience…"></textarea>
             </div>
             <div class="field--full form-actions">
-              <button type="submit" class="btn btn--primary">{t(form['button'])} {ARROW}</button>
+              <button type="submit" class="btn btn--primary">{t(form['button'])}</button>
               {opt('small', form['reply_note'])}
             </div>
             <p class="field--full form-privacy">Your details are only used to reply to your enquiry. See the <a href="privacy">privacy notice</a>.</p>
@@ -1457,8 +1466,8 @@ def not_found_page():
           <h1 id="page-title">Sorry, that page can't be found.</h1>
           <p class="lede">It may have moved when the site was reorganised. Everything is still here — try one of these:</p>
           <div class="hero-actions">
-            <a class="btn btn--accent" href="/">Go to the home page {ARROW}</a>
-            <a class="link-arrow" href="/contact">Contact Kate {ARROW}</a>
+            <a class="btn btn--accent" href="/contact">Contact Kate</a>
+            <a class="link-arrow" href="/">Go to the home page {ARROW}</a>
           </div>
         </div>
       </div>
