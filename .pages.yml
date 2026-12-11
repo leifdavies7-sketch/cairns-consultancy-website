@@ -107,20 +107,12 @@ content:
             type: text
             required: true
           - name: button
-            label: First button (green) — Inspire
+            label: Button (green)
             description: Opens the Contact page with Inspire — Keynote Speaking already chosen.
             type: string
             required: true
-          - name: second_button
-            label: Second button — Align
-            description: Opens the Contact page with Align — Bespoke Multi-Stakeholder Workshops already chosen. Leave empty to hide it.
-            type: string
-          - name: third_button
-            label: Third button — Embed
-            description: Opens the Contact page with Embed — Advisory, Tender & Bid Support already chosen. Leave empty to hide it.
-            type: string
           - name: link
-            label: Link next to the buttons
+            label: Link next to the button
             type: string
             required: true
           - name: badges
@@ -143,19 +135,6 @@ content:
               - name: role
                 label: Who they are
                 type: string
-      - name: trusted
-        label: Trusted By & Delivered With
-        description: The names under the opening section, also shown above the closing call to action on the Services page. They appear in grey capitals. A short form in brackets at the end, such as Transport for London (TfL), goes on a small line underneath.
-        type: object
-        fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: names
-            label: Organisations
-            type: string
-            list: true
       - name: challenge
         label: The challenge
         type: object
@@ -200,9 +179,6 @@ content:
             label: Heading
             type: string
             required: true
-          - name: intro
-            label: Mission statement under the heading
-            type: text
           - name: button
             label: Button under the cards
             type: string
@@ -226,30 +202,6 @@ content:
             label: Link to the About page
             type: string
             required: true
-      - name: press
-        label: As seen in
-        type: object
-        fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: names
-            label: Names
-            description: The CLOCS logo is always shown after these.
-            type: string
-            list: true
-      - name: proof
-        label: In practice
-        description: The heading above one example for each service (Inspire, Align, Embed). The examples themselves are written on the Services page, under each service, and shown here too.
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the heading
-            type: string
-          - name: heading
-            label: Heading
-            type: string
       - name: testimonials
         label: Testimonials
         type: object
@@ -296,6 +248,19 @@ content:
                     - { value: workshops, label: Workshops }
                     - { value: advisory, label: Advisory }
                     - { value: campaigning, label: Campaigning }
+      - name: trusted
+        label: Trusted By & Delivered With
+        description: The names near the bottom of the page, just above the closing call to action. The same list is shown above the closing call to action on the Services page. They appear in grey capitals. A short form in brackets at the end, such as Transport for London (TfL), goes on a small line underneath.
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: names
+            label: Organisations
+            type: string
+            list: true
       - name: cta
         component: bottom_box
       - name: seo
@@ -330,55 +295,9 @@ content:
     fields:
       - name: hero
         component: page_top
-      - name: purpose
-        label: Why and vision
-        description: The first thing under the top of the page. Written in Kate's own voice.
-        type: object
-        fields:
-          - name: why_label
-            label: Small green line above Why
-            type: string
-            required: true
-          - name: why
-            label: Why Kate does this work
-            type: text
-            required: true
-          - name: vision_label
-            label: Small green line above the vision
-            type: string
-            required: true
-          - name: vision
-            label: The vision
-            type: text
-            required: true
-      - name: campaign
-        label: See Me Save Me story
-        description: A short version. The full story is on the Impact page.
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the heading
-            type: string
-            required: true
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Story
-            component: formatted_text
-            required: true
-          - name: bridge
-            label: Sentence above the link (optional)
-            description: A short line that connects Kate's campaigning to the work she does through Cairns Consultancy today.
-            type: text
-          - name: link
-            label: Link under the story
-            description: Opens the full story on the Impact page.
-            type: string
-            required: true
       - name: story
-        label: Kate's background
+        label: Kate's story
+        description: Background, the See Me Save Me campaign and the work today, in one section. Write about Kate as "she", not "I".
         type: object
         fields:
           - name: kicker
@@ -394,25 +313,15 @@ content:
             description: The first paragraph is shown larger. Use B to make words bold.
             component: formatted_text
             required: true
-      - name: values
-        label: Values
-        description: How Kate works. Three short statements.
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the heading
-            type: string
-            required: true
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: items
-            label: The three values
+          - name: bridge
+            label: Sentence above the link (optional)
+            description: A short line that connects Kate's campaigning to the work she does through Cairns Consultancy today.
             type: text
-            list:
-              min: 3
-              max: 3
+          - name: link
+            label: Link under the story
+            description: Opens the full See Me Save Me story on the Impact page.
+            type: string
+            required: true
       - name: credentials
         label: Qualifications & roles
         description: The letters after Kate's name under this heading are edited in Contact details & footer.
@@ -532,8 +441,8 @@ content:
             type: string
             required: true
       - name: engage
-        label: How clients engage Kate (box under the three cards)
-        description: The box directly under the Inspire → Align → Embed cards. Delete all the stages to hide it.
+        label: How clients engage Kate (note under the three cards)
+        description: The note directly under the Inspire → Align → Embed cards. Delete all the stages to hide it.
         type: object
         fields:
           - name: heading
@@ -554,9 +463,6 @@ content:
             fields:
               - name: label
                 label: Small label, for example Stage 1 · Inspire
-                type: string
-              - name: title
-                label: Title, for example The Why
                 type: string
               - name: format
                 label: Format, for example Online Leadership & Team Keynote
@@ -599,8 +505,8 @@ content:
             type: text
             required: true
           - name: cta
-            label: Enquiry link under the description
-            description: The words on the link to the contact form on the Services and Home pages. It opens the form with this service already chosen.
+            label: Enquiry link at the foot of the card
+            description: The words on the link to the contact form at the foot of this service's card, on the Services and Home pages. It opens the form with this service already chosen.
             type: string
             required: true
           - name: list_heading
@@ -612,48 +518,19 @@ content:
             type: string
             list:
               min: 1
-          - name: example
-            label: A concrete example (optional)
-            description: One or two sentences that show what the work looks like, in Kate's voice. Shown above the list.
-            type: text
           - name: proof
             label: Example in practice (optional)
-            description: Shown under this service on the Services page and on the Home page. It says who Kate worked with, what she did, and links to that client's testimonial. Leave "What Kate did" empty to hide it.
+            description: Shown inside this service's card on the Services page, above the enquiry link. Name the client in the sentence; the link opens that client's testimonial. Leave "What Kate did" empty to hide it.
             type: object
             fields:
-              - name: client
-                label: Client
-                description: The organisation, for example Tarmac.
-                type: string
               - name: did
                 label: What Kate did
-                description: One or two sentences, only what the client has said or you know to be true. Do not add results.
+                description: One or two sentences about Kate (she, not I), only what the client has said or you know to be true. Do not add results.
                 type: text
               - name: testimonial_name
                 label: Whose testimonial the link opens
                 description: The person's name exactly as it appears on the Testimonials page, for example Martin Riley.
                 type: string
-          - name: endorsement
-            label: A testimonial to show beside one item (optional)
-            description: Use the client's exact words.
-            type: object
-            fields:
-              - name: quote
-                label: What they said
-                type: text
-              - name: name
-                label: Name
-                type: string
-              - name: role
-                label: Job title and organisation
-                type: string
-              - name: beside
-                label: Show beside list item number
-                description: 1 is the first item in the list.
-                type: number
-                options:
-                  min: 1
-                  step: 1
       - name: cta
         component: bottom_box
       - name: seo
@@ -712,6 +589,13 @@ content:
                 label: YouTube or Vimeo link
                 component: web_address
                 required: true
+              - name: start
+                label: Start at (seconds, optional)
+                description: Skips the first seconds of the video. For example 4 starts it 4 seconds in.
+                type: number
+                options:
+                  min: 0
+                  step: 1
               - name: duration
                 label: Running time (optional)
                 description: For example 12:30. Only add it once you have checked the video.
@@ -789,9 +673,57 @@ content:
     fields:
       - name: hero
         component: page_top
+      - name: results
+        label: Results (the big numbers)
+        description: The big numbers straight under the page heading, four across. Each one counts up when it comes into view and links to its source.
+        type: object
+        fields:
+          - name: heading
+            label: Small green heading above the numbers
+            type: string
+            required: true
+          - name: stats
+            label: Numbers
+            description: Up to four. Say what each figure is and who published it; for a survey, say it is a survey.
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: '{number}{suffix} {label}'
+            fields:
+              - name: number
+                label: Number
+                description: It counts up when the page is shown.
+                type: number
+                required: true
+                options:
+                  min: 0
+                  step: any
+              - name: suffix
+                label: After the number
+                description: For example %, or leave empty.
+                type: string
+              - name: label
+                label: Text under the number
+                type: text
+                required: true
+              - name: detail
+                label: Period or who announced it (optional)
+                description: For example the date it was announced, or the years compared. Only add what the source says.
+                type: text
+              - name: source
+                label: Source
+                description: Who published the figure.
+                type: string
+              - name: url
+                label: Source web address (optional)
+                description: The number links here.
+                component: web_address
       - name: clips
-        label: Clips at the top of the page
-        description: TV clips and interviews, shown right under the heading. YouTube and Vimeo links play on the page. Any other link, such as a TV channel's website, is shown as a link. Delete them all to hide this section.
+        label: Clips (under the numbers)
+        description: TV clips and interviews, shown under the big numbers. YouTube and Vimeo links play on the page. Any other link, such as a TV channel's website, is shown as a link. Delete them all to hide this section.
         type: object
         fields:
           - name: kicker
@@ -823,6 +755,13 @@ content:
                 label: Web address of the clip
                 component: web_address
                 required: true
+              - name: start
+                label: Start at (seconds, optional)
+                description: Skips the first seconds of a YouTube or Vimeo clip. For example 4 starts the video 4 seconds in.
+                type: number
+                options:
+                  min: 0
+                  step: 1
               - name: duration
                 label: Running time (optional)
                 description: For example 3:10. Only add it once you have checked the clip.
@@ -831,123 +770,6 @@ content:
                 label: What the clip shows (optional)
                 description: One sentence. Shown under the video when it is playing.
                 type: text
-      - name: results
-        label: Results (the big numbers)
-        description: The vision, then the outcomes, then the fleet manager survey in its own section.
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the vision
-            type: string
-            required: true
-          - name: vision
-            label: The vision
-            type: text
-            required: true
-          - name: intro
-            label: Line under the vision (optional)
-            type: text
-          - name: heading
-            label: Small green heading above the numbers
-            type: string
-            required: true
-          - name: stats
-            label: Outcomes
-            description: One card for each outcome, for example safer lorries in London and European legislation. Up to four.
-            type: object
-            list:
-              min: 1
-              max: 4
-              collapsible:
-                collapsed: true
-                summary: '{number}{suffix} {tag}'
-            fields:
-              - name: tag
-                label: What this outcome belongs to
-                description: Shown as a label at the top of the card, for example Outcome of safer lorry design and rules.
-                type: string
-              - name: number
-                label: Number
-                description: It counts up when the page is shown.
-                type: number
-                required: true
-                options:
-                  min: 0
-                  step: any
-              - name: suffix
-                label: After the number
-                description: For example %, or leave empty.
-                type: string
-              - name: label
-                label: Text under the number
-                type: text
-                required: true
-              - name: detail
-                label: Period or who announced it (optional)
-                description: For example the date it was announced, or the years compared. Only add what the source says.
-                type: text
-              - name: source
-                label: Source
-                description: Who published the figure.
-                type: string
-              - name: url
-                label: Source web address (optional)
-                description: The number links here.
-                component: web_address
-          - name: survey
-            label: Fleet manager survey
-            description: Survey responses, kept apart from the outcomes above.
-            type: object
-            fields:
-              - name: kicker
-                label: Small green line above the heading
-                type: string
-                required: true
-              - name: heading
-                label: Heading
-                type: string
-                required: true
-              - name: intro
-                label: Text under the heading
-                type: text
-              - name: stats
-                label: Survey results
-                description: Up to four.
-                type: object
-                list:
-                  min: 1
-                  max: 4
-                  collapsible:
-                    collapsed: true
-                    summary: '{number}{suffix} {label}'
-                fields:
-                  - name: tag
-                    label: Label at the top of the card
-                    type: string
-                  - name: number
-                    label: Number
-                    type: number
-                    required: true
-                    options:
-                      min: 0
-                      step: any
-                  - name: suffix
-                    label: After the number
-                    type: string
-                  - name: label
-                    label: Text under the number
-                    type: text
-                    required: true
-                  - name: detail
-                    label: Who ran the survey, when, and how many people (optional)
-                    description: Only add what the source says.
-                    type: text
-                  - name: source
-                    label: Source
-                    type: string
-                  - name: url
-                    label: Source web address (optional)
-                    component: web_address
       - name: campaign
         label: See Me Save Me
         type: object
@@ -967,10 +789,11 @@ content:
             required: true
           - name: video_link
             label: Words on the video link (optional)
-            description: A link under the story to a video, such as Watch the 2010 European Parliament interview. Leave empty to hide it. Newer clips go at the top of the page (Clips at the top of the page).
+            description: A link under the story to a video, such as Watch the 2010 European Parliament interview. Leave empty to hide it. Newer clips go in Clips, under the big numbers.
             type: string
           - name: video_url
             label: Video web address (optional)
+            description: To skip the first seconds of a YouTube video, add ?t= and the seconds to the end, for example https://youtu.be/gIv47u4WzM4?t=4 starts it 4 seconds in.
             component: web_address
           - name: achievements_heading
             label: Heading above the ticked list
@@ -1012,6 +835,28 @@ content:
               - name: description
                 label: Description
                 type: text
+              - name: links
+                label: Press coverage (optional)
+                description: Articles about this award. Each is shown as a small link under the award and opens in a new tab.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - name: title
+                    label: Headline
+                    type: string
+                    required: true
+                  - name: source
+                    label: Where it was published
+                    description: For example New Civil Engineer.
+                    type: string
+                    required: true
+                  - name: url
+                    label: Web address
+                    component: web_address
+                    required: true
       - name: cta
         component: bottom_box
       - name: seo
@@ -1027,9 +872,25 @@ content:
     fields:
       - name: hero
         component: page_top
+      - name: listen
+        label: Listen (the BBC Radio 4 clip)
+        description: The words with the radio clip. The headphones photo plays the clip when clicked; the title and subtitle sit directly under it, above the play bar. The sound file and the photo stay as they are.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the photo (also the link in the On this page bar)
+            type: string
+            required: true
+          - name: title
+            label: Title (under the photo)
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (under the title)
+            type: text
       - name: featured_in
         label: As Featured In
-        description: The names at the top of the page, in grey capitals. A short form in brackets at the end, such as New Civil Engineer (NCE), goes on a small line underneath.
+        description: The names under the radio clip, in grey capitals. A short form in brackets at the end, such as New Civil Engineer (NCE), goes on a small line underneath.
         type: object
         fields:
           - name: heading
@@ -1095,22 +956,6 @@ content:
                 label: Web address
                 component: web_address
                 required: true
-      - name: listen
-        label: Listen (the BBC Radio 4 clip)
-        description: The words with the radio clip. The headphones photo plays the clip when clicked; the title and subtitle sit directly under it, above the play bar. The sound file and the photo stay as they are.
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the photo (also the link in the On this page bar)
-            type: string
-            required: true
-          - name: title
-            label: Title (under the photo)
-            type: string
-            required: true
-          - name: subtitle
-            label: Subtitle (under the title)
-            type: text
       - name: groups
         label: Sections
         description: Each section is a heading with a list of links. Use Add for a new section, and drag to reorder.

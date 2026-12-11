@@ -5,8 +5,6 @@
     "heading_green": "and lives.",
     "intro": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
     "button": "Book Kate to Speak",
-    "second_button": "Plan a workshop",
-    "third_button": "Discuss a project",
     "link": "Explore services",
     "badges": [
       "Telegraph / WES Top 50\nWomen in Engineering",
@@ -18,25 +16,6 @@
       "name": "Malcolm Wilson",
       "role": "Conference delegate"
     }
-  },
-  "trusted": {
-    "heading": "Trusted By & Delivered With",
-    "names": [
-      "Mace",
-      "Transport for London (TfL)",
-      "Metropolitan Police",
-      "HS2",
-      "Costain",
-      "Tarmac",
-      "Thames Tideway",
-      "Office of Rail and Road (ORR)",
-      "Institution of Civil Engineers (ICE)",
-      "Active Travel England",
-      "Durham University",
-      "Northumbria University",
-      "Mineral Products Association (MPA)",
-      "Major Projects Association (MPA)"
-    ]
   },
   "challenge": {
     "kicker": "The challenge",
@@ -60,7 +39,6 @@
   "framework": {
     "kicker": "A three-tier progressive framework for change",
     "heading": "How we work together",
-    "intro": "I help project teams spot risks and act on them when they design, buy and build.",
     "button": "See the full framework"
   },
   "meet": {
@@ -68,22 +46,6 @@
     "big_text": "A Chartered Civil Engineer (CEng, FICE) and Chartered Environmentalist (CEnv) whose credibility shaped EU law and industry standards (CEEQUAL, CLOCS).",
     "text": "From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change.",
     "link": "More about Kate"
-  },
-  "press": {
-    "heading": "As seen in",
-    "names": [
-      "The Telegraph",
-      "New Civil Engineer",
-      "Institution of Civil Engineers",
-      "House of Commons",
-      "London Assembly",
-      "ITV News",
-      "LBC 97.3FM"
-    ]
-  },
-  "proof": {
-    "kicker": "In practice",
-    "heading": "Inspire, Align and Embed in practice"
   },
   "testimonials": {
     "kicker": "What people say",
@@ -120,6 +82,25 @@
         "role": "SVP Climate Performance, Tarmac",
         "type": "speaking"
       }
+    ]
+  },
+  "trusted": {
+    "heading": "Trusted By & Delivered With",
+    "names": [
+      "Mace",
+      "Transport for London (TfL)",
+      "Metropolitan Police",
+      "HS2",
+      "Costain",
+      "Tarmac",
+      "Thames Tideway",
+      "Office of Rail and Road (ORR)",
+      "Institution of Civil Engineers (ICE)",
+      "Active Travel England",
+      "Durham University",
+      "Northumbria University",
+      "Mineral Products Association (MPA)",
+      "Major Projects Association (MPA)"
     ]
   },
   "cta": {

@@ -6,6 +6,11 @@
     "button": "Media enquiries",
     "link": "Podcasts & webinars"
   },
+  "listen": {
+    "kicker": "Listen",
+    "title": "BBC Radio 4 – World at One",
+    "subtitle": "Live interview with Mark Mardell on the government vote on HGV safety (recorded with less than an hour’s notice)"
+  },
   "featured_in": {
     "heading": "As Featured In",
     "names": [
@@ -55,11 +60,6 @@
         "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/engineers-deterring-active-travel-or-designing-out-road-risk"
       }
     ]
-  },
-  "listen": {
-    "kicker": "Listen",
-    "title": "BBC Radio 4 – World at One",
-    "subtitle": "Live interview with Mark Mardell on the government vote on HGV safety (recorded with less than an hour’s notice)"
   },
   "groups": [
     {
@@ -181,37 +181,6 @@
           "title": "Redressing the balance: women engineers",
           "source": "Building",
           "url": "https://www.building.co.uk/focus/redressing-the-balance-women-engineers/5085948.article"
-        }
-      ]
-    },
-    {
-      "heading": "Awards coverage",
-      "items": [
-        {
-          "title": "Top 50 Women in Engineering 2018",
-          "source": "The Telegraph / WES",
-          "url": "https://en.wikipedia.org/wiki/Top_50_Influential_Women_in_Engineering#2018_Winners_(Theme:_Returners_and_Transferrers)"
-        },
-        {
-          "title": "Announcing the Top 50 Women in Engineering (WE50) 2018",
-          "source": "P&CT",
-          "url": "https://www.pandct.com/news/announcing-the-top-50-women-in-engineering-we50-2018/"
-        },
-        {
-          "title": "Engineers honoured in Recognising Women in Engineering awards",
-          "source": "New Civil Engineer",
-          "url": "https://www.newcivilengineer.com/latest/engineers-honoured-recognising-women-engineering-awards-24-06-2019/"
-        },
-        {
-          "title": "Northumberland engineer scoops prestigious prize",
-          "source": "NE Connected",
-          "url": "https://neconnected.co.uk/northumberland-engineer-scoops-prestigious-prize/"
-        },
-        {
-          "title": "Kate is commended at glitzy ceremony",
-          "source": "Northumberland Gazette",
-          "note": "Northern Power Women awards",
-          "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851"
         }
       ]
     },

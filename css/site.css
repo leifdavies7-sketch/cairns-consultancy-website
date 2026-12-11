@@ -383,18 +383,6 @@ html.menu-open { overflow: hidden; }
 .feature-text p + p { margin-top: 1rem; }
 .feature-text .link-arrow { margin-top: 1.75rem; }
 
-/* ---------- As seen in ---------- */
-.press-inner { text-align: center; border-top: 1px solid var(--line); padding-block: clamp(3.5rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem); }
-.press .kicker { margin-bottom: 2.25rem; }
-.press-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 2rem; align-items: center; justify-items: center; max-width: 60rem; margin-inline: auto; }
-.press-grid li {
-  font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.35;
-  color: var(--muted); text-align: center; transition: color 0.25s;
-}
-.press-grid li:hover { color: var(--charcoal); }
-.press-grid img { height: 54px; width: auto; filter: grayscale(1) contrast(1.1); opacity: 0.6; mix-blend-mode: multiply; transition: opacity 0.25s, filter 0.25s; }
-.press-grid li:hover img { opacity: 1; filter: none; }
-
 /* ---------- Testimonials carousel ---------- */
 .testimonials { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
 .testimonials .section-head { margin-bottom: 0; }
@@ -507,10 +495,22 @@ html.menu-open { overflow: hidden; }
 .journey-service { margin-top: 0.55rem; font-size: 1.12rem; font-weight: 600; color: var(--white); line-height: 1.35; }
 .journey-desc { margin-top: 1rem; font-size: 0.98rem; color: rgba(255, 255, 255, 0.8); }
 .journey-list-head { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-light); }
-.journey-list { margin-top: 0.9rem; display: grid; gap: 0.6rem; }
+.journey-list { margin-top: 0.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .journey-list li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
 .journey-list li::before { content: "\2014"; color: var(--green-light); font-weight: 700; }
-.journey-card .link-arrow { margin-top: auto; padding-top: 1.9rem; }
+.journey-cta { margin-top: auto; padding-top: 1.9rem; align-self: start; justify-self: start; }   /* the enquiry link closes the card */
+.journey-card .proof { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); }
+.journey-card .proof-did { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+.journey-card .proof .link-arrow { margin-top: 0.75rem; font-size: 0.92rem; }
+.journey-card .journey-list-head, .journey-card .link-arrow { color: var(--green-on-dark); }   /* the card is a shade lighter than the section, so small lime text uses the lighter lime to stay above 4.5:1 */
+.journey-card .link-arrow:hover { color: var(--white); }
+@media (min-width: 961px) {
+  /* Side by side, each part of a card sits on the same line as the same part of its neighbours:
+     the list headings, the examples and the enquiry links line up across the three cards. */
+  .journey { row-gap: 0; }
+  .journey-card { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .journey-cta { grid-row: 8; }
+}
 
 /* ---------- Speaking page ---------- */
 .media-list { border-top: 1px solid var(--line-accent); }
@@ -622,9 +622,17 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 .awards-photo { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 28%; }
 .awards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .award { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1rem; padding: 1.9rem 0 2rem; border-top: 1px solid var(--line-accent); }
-.award svg { width: 24px; height: 24px; margin-top: 0.15rem; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.award > svg { width: 24px; height: 24px; margin-top: 0.15rem; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .award h3 { font-size: 1.25rem; }
 .award p { margin-top: 0.5rem; font-size: 0.98rem; }
+/* The press coverage of an award: small links under it, in the same pattern as the press list on the Media page */
+.award-links { margin-top: 1.1rem; display: grid; gap: 0.75rem; }
+.award-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "source go" "title go"; column-gap: 0.75rem; align-items: start; }
+.award-link-source { grid-area: source; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-ink); }
+.award-link-title { grid-area: title; margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.45; color: var(--charcoal); transition: color 0.2s; }
+.award-link svg { grid-area: go; width: 16px; height: 16px; margin-top: 0.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); transition: transform 0.3s var(--ease), color 0.2s; }
+.award-link:hover .award-link-title { color: var(--green-ink); }
+.award-link:hover svg { transform: translate(3px, -3px); color: var(--green-ink); }
 
 /* ---------- Contact page ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
@@ -689,7 +697,6 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   .feature, .split, .testimonials, .smsm, .contact-grid { grid-template-columns: 1fr; }
   .tc-more { grid-column: 1; margin-top: 0; }
   .feature-media { max-width: 30rem; }
-  .press-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
   .journey { grid-template-columns: 1fr; gap: 2.75rem; max-width: 38rem; }
   .journey-card:not(:last-child)::after { content: "\2193"; top: auto; right: auto; left: 50%; bottom: calc(-1.375rem - 17px); transform: translateX(-50%); }
@@ -718,8 +725,6 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
 
   .rows > li { grid-template-columns: 3rem minmax(0, 1fr); }
   .rows > li p { grid-column: 2; }
-  .press-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
-  .press-grid li { font-size: 0.78rem; letter-spacing: 0.12em; }
 
   .tc-controls { flex-wrap: wrap; }
   .awards { grid-template-columns: 1fr; }
@@ -761,63 +766,35 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
    A slightly lighter lime clears 4.5:1 everywhere; the brand lime stays for shapes, buttons and large type. */
 :root { --green-on-dark: #A2D45F; }
 main:focus { outline: none; }   /* focus lands here from the skip link; the page itself is not a control */
-.on-dark .kicker, .hero .kicker, .results-head, .example-label, .on-dark .list-label, .on-dark .proof-label { color: var(--green-on-dark); }
+.on-dark .kicker, .hero .kicker, .results-head, .on-dark .proof-label { color: var(--green-on-dark); }
 .tag { background: rgba(141, 198, 63, 0.1); color: var(--green-on-dark); }
-.route-label .arw { color: var(--green-ink); }
 /* Photo captions sit on photographs of any brightness: a deeper scrim keeps the white text readable */
 .strip figcaption { background: linear-gradient(to top, rgba(14, 18, 20, 0.92) 0%, rgba(14, 18, 20, 0.8) 45%, rgba(14, 18, 20, 0) 100%); color: var(--white); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
 
-/* ---------- Home hero: one button for each of the three offers ---------- */
-.btn--light { background: var(--white); color: var(--night); }
-.btn--light:hover { background: var(--paper); box-shadow: 0 12px 28px -12px rgba(255, 255, 255, 0.35); }
-.hero-actions--pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; max-width: 36rem; }
-.hero-actions--pair .link-arrow { grid-column: 1 / -1; justify-self: start; margin-top: 0.4rem; }
-.hero-actions--trio .link-arrow { grid-column: auto; align-self: center; margin-top: 0; }   /* three buttons fill three places in a two-column grid; the link takes the fourth */
-.on-dark .section-head p.mission { max-width: 40rem; margin-inline: auto; font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem); line-height: 1.5; color: var(--white); }
-
 /* ---------- An example for each service: what Kate did for a client, and a link to what they said ---------- */
-.proof { margin-top: clamp(2.75rem, 5vw, 4rem); }              /* on Services it shares the two columns of the section above it; the rule under the list above already separates them */
 .proof-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
-.proof-client { margin-top: 0.7rem; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--charcoal); }
-.on-dark .proof-client { color: var(--white); }
-.proof-did { max-width: 38rem; font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem); line-height: 1.5; color: var(--charcoal); text-wrap: pretty; }
-.on-dark .proof-did { color: rgba(255, 255, 255, 0.92); }
-.proof .link-arrow, .proof-card .link-arrow { margin-top: 1.25rem; }
-.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
-.proof-card { display: flex; flex-direction: column; padding-top: 1.75rem; border-top: 3px solid var(--green); }
-.proof-card .proof-did { margin-top: 1.1rem; font-size: 1.08rem; }
-.proof-card .link-arrow { margin-top: auto; padding-top: 1.5rem; }   /* pinned to the bottom, so the three links line up whatever the length of the text above */
+.proof-did { text-wrap: pretty; }
 
-/* ---------- Services: how clients engage Kate, a box under the three route cards ---------- */
-.engage { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem); background: var(--paper); }
+/* ---------- Services: how clients engage Kate, a quiet note under the three cards (on the dark section) ---------- */
+.engage { margin-top: clamp(2.5rem, 5vw, 3.75rem); padding-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid var(--line-dark); }
 .engage-head { max-width: 46rem; }
-.engage h3 { font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; }
-.engage-sub { display: block; }                                              /* the part after the colon starts a new line, so the phrase "Single Session" is never split */
-.engage-intro { margin-top: 0.9rem; font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+.engage h3 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.35; letter-spacing: -0.005em; color: var(--white); }
+.engage-sub { display: block; color: rgba(255, 255, 255, 0.78); }            /* the part after the colon starts a new line, so the phrase "Single Session" is never split */
+.engage-intro { margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
 .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
-.engage-head + .stages { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-.stage { padding-top: 1.5rem; border-top: 3px solid var(--green); }       /* the same top rule as the three examples on Home */
-.stage-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
-.stage-title { margin-top: 0.6rem; font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); line-height: 1.1; letter-spacing: -0.01em; }
-.stage-meta { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.engage-head + .stages { margin-top: clamp(1.5rem, 2.5vw, 2rem); }
+.stage-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-on-dark); }
+.stage-meta { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
 .stage-meta > span { display: block; }                                           /* the format and the length each take a line (child selector: the no-break spans inside them stay inline) */
-.stage-length { font-weight: 600; color: var(--charcoal); }
-.stage-text { max-width: 40rem; margin-top: 0.9rem; font-size: 1rem; line-height: 1.65; color: var(--text); }
+.stage-length { font-weight: 600; color: var(--white); }
+.stage-text { max-width: 40rem; margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.85); }
 
-/* ---------- About: why, vision, values, qualifications ---------- */
-.purpose { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.purpose-text { font-size: clamp(1.55rem, 1.1rem + 1.7vw, 2.4rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--charcoal); text-wrap: balance; }
-.purpose-vision { padding: clamp(1.75rem, 3.5vw, 2.75rem); background: linear-gradient(180deg, var(--dark) 0%, var(--night) 100%); border-top: 4px solid var(--green-light); }
-.purpose-vision .kicker { margin-bottom: 1rem; }
-.purpose-vision p { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.5; color: var(--white); }
-.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
-.values li { padding-top: 1.4rem; border-top: 1px solid var(--line-accent); }
-.values .num { display: block; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; color: var(--green-ink); font-variant-numeric: tabular-nums; }
-.values p { margin-top: 0.9rem; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--charcoal); text-wrap: balance; }
+/* ---------- About: qualifications and roles ---------- */
 .creds-sub { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; line-height: 1.4; text-transform: uppercase; color: var(--green-ink); }
 .creds-sub:not(:first-child) { margin-top: 2.75rem; }
 .quals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .quals li { background: var(--paper); border-top: 3px solid var(--green); }
+.bg-paper .quals li { background: var(--white); }      /* on the paper band the cards are white, so they still read as cards */
 .qual-body { display: flex; flex-direction: column; height: 100%; padding: 1.4rem 1.25rem 1.3rem; }
 a.qual-body { transition: background-color 0.25s var(--ease); }
 a.qual-body:hover { background: var(--white); box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.35); }
@@ -830,56 +807,7 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .qual-title { display: block; margin-top: 0.7rem; font-size: 0.98rem; line-height: 1.4; color: var(--charcoal); }
 .cred-title { display: block; }
 
-/* ---------- Services: the three services, then one section for each ---------- */
-.approach-head { max-width: 52rem; }
-.approach-head .intro { margin-top: 1.5rem; }
-.pillars-wrap { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
-.route-wrap { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-.route-label { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-.route-label .arw { margin-inline: 0.2em; }
-.route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.route a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: start; height: 100%; padding: 1.25rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--green); transition: background-color 0.25s, box-shadow 0.3s; }
-.route a:hover { background: var(--paper); box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.4); }
-.route-letter { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--green-pale); color: var(--green-ink); font-size: 1.1rem; font-weight: 700; }
-.route-name { display: block; font-size: 1.2rem; line-height: 1.25; color: var(--charcoal); }
-.route-text { padding-top: 0.5rem; }   /* the name's first line sits level with the middle of the letter, so every card reads from the same line even when a subheading wraps */
-.route-sub { display: block; margin-top: 0.25rem; font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
-.route svg { margin-top: 0.75rem; width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
-.route a:hover svg { transform: translateY(3px); }
-.list-label { margin-bottom: 1rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
-
-/* The heading block every pillar shares: name (h2), what it is, what it is for, one plain enquiry link */
-.cat-sub { margin-top: 0.7rem; font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); font-weight: 600; line-height: 1.35; color: var(--green-ink); text-wrap: balance; }
-.on-dark .cat-sub { color: var(--green-on-dark); }   /* the lighter green the kickers use on dark, which keeps this text above 4.5:1 over the glow behind it on phones */
-.cat-desc { margin-top: 1.1rem; }
-.cat-link { margin-top: 1.75rem; }
-.cat-head { max-width: 46rem; }
-.cat-head .cat-desc { color: rgba(255, 255, 255, 0.85); }
-.example { max-width: 46rem; margin-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.5rem); padding: 0.4rem 0 0.4rem 1.75rem; border-left: 3px solid var(--green-light); font-size: clamp(1.3rem, 1.05rem + 1vw, 1.9rem); line-height: 1.35; color: var(--white); text-wrap: balance; }
-.example-label { display: block; margin-bottom: 0.6rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.rows--scope > li { grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
-.rows--scope h3 { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem); }
-.scope-quote { padding-left: 1.5rem; border-left: 3px solid var(--green-light); }
-.scope-quote blockquote { font-size: 1.05rem; line-height: 1.6; font-style: italic; color: rgba(255, 255, 255, 0.92); }
-.scope-quote blockquote::before { content: "\201C"; }
-.scope-quote blockquote::after { content: "\201D"; }
-.scope-quote figcaption { margin-top: 0.9rem; font-size: 0.92rem; font-weight: 600; color: var(--white); }
-.scope-quote figcaption span { display: block; font-weight: 400; color: rgba(255, 255, 255, 0.72); }
-
-/* ---------- Impact: the vision, the outcomes, and the survey kept apart ---------- */
-.vision { max-width: 56rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.vision .kicker { margin-bottom: 1rem; }
-.vision-text { font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--charcoal); text-wrap: balance; }
-.vision-intro { margin-top: 1.25rem; color: var(--muted); }
-.stats--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.stats--duo .stat:nth-child(odd) { border-left: 0; }
-.stats--duo .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-.stats--duo .stat { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
-.stats--duo .stat:nth-child(odd) { padding-left: 0; }
-.stat-tag { align-self: flex-start; margin-bottom: 1.4rem; padding: 0.4rem 0.8rem; border-radius: 100px; background: var(--green-pale); color: var(--green-ink); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3; text-transform: uppercase; }
-.stat-tag--2 { background: var(--charcoal); color: var(--white); }
-.stats--survey .stat-tag { background: transparent; border: 1px solid var(--line-accent); color: var(--charcoal); }
-.stats--survey .stat:hover { background: var(--white); }
+/* ---------- Impact: the line under a figure (when it was announced, or who announced it) ---------- */
 .stat-detail { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
 
 /* ---------- Media: jump links and the three featured items ---------- */
@@ -921,16 +849,8 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 
 /* ---------- Improvement pass: tablets and phones ---------- */
 @media (max-width: 960px) {
-  .purpose { grid-template-columns: 1fr; }
-  .values { grid-template-columns: 1fr; }
-  .proofs { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem; }
-  .stages { grid-template-columns: 1fr; gap: 2rem; }
-  .proof { gap: 1.25rem; }                      /* stacked: the client and what Kate did for them read as one unit */
-  .route { grid-template-columns: 1fr; }
-  .rows--scope > li { grid-template-columns: 4.5rem minmax(0, 1fr); }
-  .rows--scope .scope-quote { grid-column: 2; margin-top: 0.5rem; }
+  .stages { grid-template-columns: 1fr; gap: 1.75rem; max-width: 38rem; }
   .featured { grid-template-columns: 1fr; max-width: 40rem; }
-  .stats--duo .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   .quals { grid-template-columns: 1fr; }
@@ -938,10 +858,6 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
   .qual-abbr { flex: 0 0 5.5rem; }
   .qual-title { margin-top: 0; flex: 1 1 10rem; }
   .qual-out { flex: 1 0 100%; margin-top: 0; padding-top: 0.6rem; padding-left: 6.5rem; }
-  .rows--scope > li { grid-template-columns: 3rem minmax(0, 1fr); }
-  .stats--duo { grid-template-columns: 1fr; }
-  .stats--duo .stat, .stats--duo .stat:nth-child(odd) { padding-inline: 0; border-left: 0; }
-  .stats--duo .stat + .stat { border-top: 1px solid var(--line); }
 }
 
 /* ---------- Clips that are not YouTube or Vimeo: listed as links under the player ---------- */

@@ -1,8 +1,8 @@
 {
   "hero": {
     "kicker": "What Kate offers",
-    "heading": "Three ways to work with Kate.",
-    "intro": "I help project teams spot risks and act on them when they design, buy and build.",
+    "heading": "A three-tier progressive framework for change.",
+    "intro": "Kate helps boards, project directors and supply chains bridge the gap between policy and practice.",
     "button": "Discuss what you need",
     "link": "How it works"
   },
@@ -20,24 +20,21 @@
     "stages": [
       {
         "label": "Stage 1 · Inspire",
-        "title": "The Why",
         "format": "Online Leadership & Team Keynote",
         "length": "60–75 mins",
-        "text": "Aligning your internal leaders and project teams on the human and commercial Why before workshop day."
+        "text": "Aligning your internal leaders and project teams on the human and commercial why before workshop day."
       },
       {
         "label": "Stage 2 · Align",
-        "title": "The What",
         "format": "In-Person Multi-Stakeholder Workshop",
         "length": "Half or Full Day",
-        "text": "Bringing procurement, project managers, external consultants, and local authorities into one room to define What real-world issues need solving across planning, Section 106, and site delivery."
+        "text": "Bringing procurement, project managers, external consultants, and local authorities into one room to define what real-world issues need solving across planning, Section 106, and site delivery."
       },
       {
         "label": "Stage 3 · Embed",
-        "title": "The How",
         "format": "Online Supply Chain Cascade Forum",
         "length": "60–90 mins",
-        "text": "Establishing How and to whom those shared objectives are communicated across 50–100+ key framework suppliers and subcontractors so standards stick on site."
+        "text": "Establishing how and to whom those shared objectives are communicated across 50–100+ key framework suppliers and subcontractors so standards stick on site."
       }
     ]
   },
@@ -58,7 +55,6 @@
         "How to Be Heard (Real Media Influence)"
       ],
       "proof": {
-        "client": "Tarmac",
         "did": "Kate spoke to Tarmac about how the construction sector can do more on sustainability, safety and diversity.",
         "testimonial_name": "Martin Riley"
       }
@@ -78,7 +74,6 @@
         "Multi-Stakeholder Supply Chain & Planning Alignment (CLOCS, CDM & Section 106)"
       ],
       "proof": {
-        "client": "MPS",
         "did": "Kate delivered awareness sessions with MPS’s team on several occasions, including one for 80 people from its key supplier framework.",
         "testimonial_name": "Emma Kent"
       }
@@ -97,17 +92,9 @@
         "Independent Peer Review & Gap Analysis",
         "Inclusive Masterplanning & Cultural Governance"
       ],
-      "example": "Preparing a tender? I can review your safety requirements and flag gaps before you issue it.",
       "proof": {
-        "client": "Ferrovial",
         "did": "Kate challenged Ferrovial’s team to raise the bar on its working practices.",
         "testimonial_name": "Grant Mobbs"
-      },
-      "endorsement": {
-        "quote": "Her knowledge is vast… Kate provided great challenge to the team in raising the bar on our working practices and is a visionary to where the industry needs to be.",
-        "name": "Grant Mobbs",
-        "role": "Strategy & BD Director, Ferrovial",
-        "beside": 3
       }
     }
   ],

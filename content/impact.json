@@ -6,29 +6,10 @@
     "button": "Get in touch",
     "link": "The See Me Save Me story"
   },
-  "clips": {
-    "kicker": "Watch",
-    "heading": "The change, in Kate’s words",
-    "intro": "Interviews about the campaign to change the law on HGV blind spots.",
-    "items": [
-      {
-        "title": "2010 European Parliament interview",
-        "url": "https://youtu.be/gIv47u4WzM4"
-      },
-      {
-        "title": "Video on LinkedIn",
-        "url": "https://www.linkedin.com/posts/jockboyle_vizionzero-activity-7323314647242059777-jNev"
-      }
-    ]
-  },
   "results": {
-    "kicker": "The vision",
-    "vision": "A future where people can travel safely, communities shape what gets built and the natural world can thrive.",
-    "intro": "These are some of the changes so far. Each figure links to its source.",
     "heading": "Results",
     "stats": [
       {
-        "tag": "Outcome of safer lorry design and rules",
         "number": 50,
         "suffix": "%",
         "label": "Reduction in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London",
@@ -37,39 +18,40 @@
         "url": "https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/"
       },
       {
-        "tag": "Outcome of European legislation",
         "number": 29,
         "label": "countries have adopted the EU blind-spot law Kate helped change",
         "detail": "Loughborough University press release, August 2023",
         "source": "Loughborough University",
         "url": "https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/"
+      },
+      {
+        "number": 90,
+        "suffix": "%",
+        "label": "of fleet managers say drivers feel safer than they did five years ago",
+        "detail": "Microlise research",
+        "source": "Motor Transport",
+        "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
+      },
+      {
+        "number": 83,
+        "suffix": "%",
+        "label": "of fleet managers said in-cab camera systems helped prevent a serious crash involving one of their drivers",
+        "detail": "Microlise research",
+        "source": "Motor Transport",
+        "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
       }
-    ],
-    "survey": {
-      "kicker": "Fleet manager survey",
-      "heading": "What fleet managers say",
-      "intro": "Survey responses from fleet managers, from Microlise research reported by Motor Transport. They show what managers say, not measured crash data.",
-      "stats": [
-        {
-          "tag": "Fleet manager survey response",
-          "number": 90,
-          "suffix": "%",
-          "label": "of fleet managers say drivers feel safer than they did five years ago",
-          "detail": "Microlise research",
-          "source": "Motor Transport",
-          "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
-        },
-        {
-          "tag": "Fleet manager survey response",
-          "number": 83,
-          "suffix": "%",
-          "label": "of fleet managers said in-cab camera systems helped prevent a serious crash involving one of their drivers",
-          "detail": "Microlise research",
-          "source": "Motor Transport",
-          "url": "https://motortransport.co.uk/industry-news/90-of-fleet-managers-say-technology-has-made-drivers-safer-microlise-research-reveals/90672.article?adredir=1"
-        }
-      ]
-    }
+    ]
+  },
+  "clips": {
+    "kicker": "Watch",
+    "heading": "The change, in Kate’s words",
+    "intro": "Interviews about the campaign to change the law on HGV blind spots.",
+    "items": [
+      {
+        "title": "2010 European Parliament interview",
+        "url": "https://youtu.be/gIv47u4WzM4"
+      }
+    ]
   },
   "campaign": {
     "kicker": "Campaign legacy",
@@ -93,15 +75,46 @@
     "items": [
       {
         "title": "Telegraph / WES — Top 50 Women in Engineering",
-        "description": "National recognition for exceptional contribution to the engineering profession — Returners & Transferrers category, 2018."
+        "description": "National recognition for exceptional contribution to the engineering profession — Returners & Transferrers category, 2018.",
+        "links": [
+          {
+            "title": "Top 50 Women in Engineering 2018",
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Top_50_Influential_Women_in_Engineering#2018_Winners_(Theme:_Returners_and_Transferrers)"
+          },
+          {
+            "title": "Announcing the Top 50 Women in Engineering (WE50) 2018",
+            "source": "P&CT",
+            "url": "https://www.pandct.com/news/announcing-the-top-50-women-in-engineering-we50-2018/"
+          }
+        ]
       },
       {
         "title": "Northern Power Woman — Person with a Purpose",
-        "description": "Awarded for outstanding impact combining engineering expertise with mission-driven campaigning."
+        "description": "Awarded for outstanding impact combining engineering expertise with mission-driven campaigning.",
+        "links": [
+          {
+            "title": "Kate is commended at glitzy ceremony",
+            "source": "Northumberland Gazette",
+            "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851"
+          }
+        ]
       },
       {
         "title": "New Civil Engineer — Above & Beyond Award",
-        "description": "Industry recognition for contributions that exceed the expectations of the engineering profession — and a cover story."
+        "description": "Industry recognition for contributions that exceed the expectations of the engineering profession — and a cover story.",
+        "links": [
+          {
+            "title": "Engineers honoured in Recognising Women in Engineering awards",
+            "source": "New Civil Engineer",
+            "url": "https://www.newcivilengineer.com/latest/engineers-honoured-recognising-women-engineering-awards-24-06-2019/"
+          },
+          {
+            "title": "Northumberland engineer scoops prestigious prize",
+            "source": "NE Connected",
+            "url": "https://neconnected.co.uk/northumberland-engineer-scoops-prestigious-prize/"
+          }
+        ]
       },
       {
         "title": "ICE 200 — Invisible Superhero",

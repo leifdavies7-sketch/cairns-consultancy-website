@@ -137,11 +137,6 @@ def slug(value):
     return re.sub(r"[^a-z0-9]+", "-", plain(value).lower()).strip("-")
 
 
-def stage_name(step):
-    """'01 · Awareness' -> 'Awareness'."""
-    return re.sub(r"^\s*\d+\s*[·.:–-]?\s*", "", plain(step))
-
-
 def _link_tag(match):
     """<a ...> from the editor -> <a href="...">; links to other websites open in a new tab."""
     found = re.search(r"""(?i)\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", match.group(0))
@@ -214,7 +209,6 @@ def svg(body, cls=""):
 ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>')
 ARROW_LEFT = svg('<path d="M19 12H5M11 18l-6-6 6-6"/>')
 ARROW_UR = svg('<path d="M7 17 17 7M8 7h9v9"/>')
-ARROW_DOWN = svg('<path d="M12 5v14M6 13l6 6 6-6"/>')
 CHEV = svg('<path d="m9 6 6 6-6 6"/>')
 CHECK = svg('<path d="M20 6 9 17l-5-5"/>')
 PAUSE = svg('<path d="M9 5v14M15 5v14"/>', "icon-pause")
@@ -393,15 +387,11 @@ def footer(b, home, float_cta=True):
 """
 
 
-def actions(hero, button_href, link_href, second_href=None, third_href=None):
-    """The button(s) and the arrow link under a page's main heading."""
+def actions(hero, button_href, link_href):
+    """The button and the arrow link under a page's main heading."""
     parts = []
     if plain(hero["button"]):
         parts.append(f'<a class="btn btn--accent" href="{button_href}">{t(hero["button"])} {ARROW}</a>')
-    if second_href and plain(hero["second_button"]):
-        parts.append(f'<a class="btn btn--light" href="{second_href}">{t(hero["second_button"])} {ARROW}</a>')
-    if third_href and plain(hero["third_button"]):
-        parts.append(f'<a class="btn btn--light" href="{third_href}">{t(hero["third_button"])} {ARROW}</a>')
     if plain(hero["link"]):
         parts.append(f'<a class="link-arrow" href="{link_href}">{t(hero["link"])} {ARROW}</a>')
     return "\n            ".join(parts)
@@ -499,15 +489,14 @@ def logo_grid(block, sid, bg):
 
 
 def proof_of(s):
-    """The example under a service ("In practice"): the client, what Kate did, and whose testimonial to link to.
-    Returns {} when "what Kate did" is left empty, so nothing is shown. It is written once on the Services
-    page and shown there and on Home."""
+    """The example inside a service's card ("In practice"): what Kate did, and whose testimonial to link to.
+    Returns {} when "what Kate did" is left empty, so nothing is shown."""
     pr = s["proof"]
     did = plain(pr["did"])
     if not did:
         return {}
     name = plain(pr["testimonial_name"])
-    return {"client": plain(pr["client"]), "did": did, "name": name,
+    return {"did": did, "name": name,
             "href": "testimonials#" + slug(name) if slug(name) else "testimonials"}
 
 
@@ -541,9 +530,8 @@ def home_page():
     b, home = "", "./"
     p = load("home")
     seo, hero, quote = p["seo"], p["hero"], p["hero"]["quote"]
-    challenge, framework, meet, press, tm = p["challenge"], p["framework"], p["meet"], p["press"], p["testimonials"]
+    challenge, framework, meet, tm = p["challenge"], p["framework"], p["meet"], p["testimonials"]
     trusted = logo_grid(p["trusted"], "trusted", "bg-white")
-    proof = p["proof"]
     share = plain(seo["share_description"]) or plain(seo["description"])
     redirect = """  <script>
     /* Links to the old one-page site (e.g. /#services) open the matching new page */
@@ -589,7 +577,7 @@ def home_page():
     offers = "\n".join(f"""          <article class="offer reveal d{i + 1}">
             <div class="offer-top"><span class="tag">{t(s['step'])}</span><span class="offer-icon">{SERVICE_ICONS.get(plain(s['slug']), MIC)}</span></div>
             <h3>{t(s['title'])}</h3>
-            <p class="meta">{t(s['service'])}</p>
+            <p class="meta">{keep_hyphenated(t(s['service']))}</p>
             <p class="desc">{keep_hyphenated(t(s['description']))}</p>
             <div class="offer-foot"><a class="link-arrow" href="contact?service={attr(s['slug'])}">{t(service_cta(s))} {ARROW}</a></div>
           </article>""" for i, s in enumerate(SERVICES))
@@ -597,45 +585,9 @@ def home_page():
     rows = "\n".join(f"""            <li class="reveal d{i + 1}">
               <span class="num">{i + 1:02d}</span>
               <h3>{t(step['word'])}{opt('span', step['detail'], ' class="sub"')}</h3>
-              <p>{t(service_label(SERVICES[i], ' · ')) if i < len(SERVICES) else ''}</p>
+              <p>{keep_hyphenated(t(service_label(SERVICES[i], ' · '))) if i < len(SERVICES) else ''}</p>
             </li>""" for i, step in enumerate(challenge["steps"]))
 
-    buttons = sum(1 for k in ("button", "second_button", "third_button") if plain(hero[k]))
-    pair = " hero-actions--pair" if buttons > 1 else ""
-    if buttons == 3:
-        pair += " hero-actions--trio"          # three buttons share two columns; the arrow link sits in the fourth place
-    names = "\n".join(f"            <li>{t(n)}</li>" for n in press["names"])
-    cards = []
-    for s_ in SERVICES:
-        pr = proof_of(s_)
-        if pr:
-            client = f'\n            <p class="proof-client">{t(pr["client"])}</p>' if pr["client"] else ""
-            cards.append(f"""          <article class="proof-card reveal d{len(cards) + 1}" data-service="{attr(s_['slug'])}">
-            <p class="proof-label">{t(s_['title'])}</p>{client}
-            <p class="proof-did">{t(pr['did'])}</p>
-            {proof_link(pr)}
-          </article>""")
-    examples = ""
-    if cards:
-        head_ = ""
-        if plain(proof["kicker"]) or plain(proof["heading"]):
-            head_ = f"""
-        <div class="section-head reveal">
-          {opt('p', proof['kicker'], ' class="kicker"')}
-          {opt('h2', proof['heading'], ' id="proof-title"')}
-        </div>"""
-        labelled = ' aria-labelledby="proof-title"' if plain(proof["heading"]) else ""
-        cards_html = "\n".join(cards)
-        examples = f"""
-    <!-- ═════════════ IN PRACTICE: ONE EXAMPLE FOR EACH SERVICE ═════════════ -->
-    <section class="section section--tight bg-white"{labelled}>
-      <div class="container">{head_}
-        <div class="proofs">
-{cards_html}
-        </div>
-      </div>
-    </section>
-"""
     items = tm["items"]
     slides = "\n\n".join(slide(i, item, len(items)) for i, item in enumerate(items))
 
@@ -649,8 +601,8 @@ def home_page():
           {roles(hero['kicker'], 'kicker hero-roles reveal')}
           <h1 id="page-title" class="reveal d1">{heading}</h1>
           <p class="lede reveal d2">{t(hero['intro'])}</p>
-          <div class="hero-actions{pair} reveal d3">
-            {actions(hero, "contact?service=inspire", "services", "contact?service=align", "contact?service=embed")}
+          <div class="hero-actions reveal d3">
+            {actions(hero, "contact?service=inspire", "services")}
           </div>
           <div class="hero-meta reveal d4">
             <p class="hero-creds"><strong>Kate Cairns</strong> {t(QUALS)}</p>{badges}
@@ -663,7 +615,7 @@ def home_page():
         </figure>
       </div>
     </section>
-{trusted}
+
     <!-- ═════════════ THE CHALLENGE ═════════════ -->
     <section class="section bg-paper" aria-labelledby="gap-title">
       <div class="container">
@@ -684,7 +636,6 @@ def home_page():
         <div class="section-head center reveal">
           <p class="kicker">{t(framework['kicker'])}</p>
           <h2 id="work-title">{t(framework['heading'])}</h2>
-          {opt('p', framework['intro'], ' class="mission"')}
           {PILLARS.replace('{center}', ' center')}
         </div>
         <div class="offerings">
@@ -697,7 +648,7 @@ def home_page():
     </section>
 
     <!-- ═════════════ MEET KATE ═════════════ -->
-    <section class="section section--flush-bottom bg-white" aria-labelledby="meet-title">
+    <section class="section bg-white" aria-labelledby="meet-title">
       <div class="container feature">
         <div class="feature-media reveal">
           <img src="images/web/kate-global-engineering-congress.webp" alt="Kate Cairns speaking at the Global Engineering Congress" width="1366" height="768" loading="lazy" style="--focus: 74% 50%">
@@ -711,20 +662,6 @@ def home_page():
       </div>
     </section>
 
-    <!-- ═════════════ AS SEEN IN ═════════════ -->
-    <section class="press bg-white" aria-labelledby="press-title">
-      <div class="container">
-        <div class="press-inner reveal">
-          <h2 class="kicker" id="press-title">{t(press['heading'])}</h2>
-          <ul class="press-grid">
-{names}
-            <li><img src="images/web/logo-clocs.webp" alt="CLOCS — Construction Logistics and Community Safety" title="CLOCS — Construction Logistics and Community Safety" width="240" height="240" loading="lazy"></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-{examples}
     <!-- ═════════════ TESTIMONIALS ═════════════ -->
     <section class="section bg-paper" id="testimonials" aria-labelledby="tc-title">
       <div class="container testimonials">
@@ -750,7 +687,7 @@ def home_page():
         <a class="link-arrow tc-more reveal" href="testimonials">Read all testimonials {ARROW}</a>
       </div>
     </section>
-"""
+{trusted}"""
     out += cta_band(p["cta"], "contact")
     out += footer(b, home)
     return out
@@ -762,8 +699,7 @@ def home_page():
 def about_page():
     b, home = "", "./"
     p = load("about")
-    seo, hero, purpose, campaign, story = p["seo"], p["hero"], p["purpose"], p["campaign"], p["story"]
-    values, creds = p["values"], p["credentials"]
+    seo, hero, story, creds = p["seo"], p["hero"], p["story"], p["credentials"]
     out = head(b, seo["title"], seo["description"])
     out += header(b, "about", home)
     out += page_hero(hero, actions(hero, "contact", "impact"),
@@ -788,70 +724,18 @@ def about_page():
                 f'{t(plain(c["link_text"]) or "Read the profile")} {ARROW_UR}{NEWTAB}</a>') if href else ""
         roles.append(f'              <li>{icon}<span><span class="cred-title">{t(c["title"])}</span>{note}{link}</span></li>')
     roles = "\n".join(roles)
-    value_items = "\n".join(
-        f'            <li class="reveal d{min(i + 1, 4)}"><span class="num">{i + 1:02d}</span><p>{t(v)}</p></li>'
-        for i, v in enumerate(values["items"]))
     quals_block = f"""
           <h3 class="creds-sub">Professional qualifications</h3>
           <ul class="quals">
 {quals}
           </ul>""" if quals else ""
     body = indent(first_paragraph_class(rich(story["body"]), "big-copy"), 10)
-    smsm = indent(rich(campaign["body"]), 10)
-    why_block = f"""
-        <div class="purpose-why reveal">
-          {opt('h2', purpose['why_label'], ' class="kicker" id="why-title"')}
-          <p class="purpose-text">{t(purpose['why'])}</p>
-        </div>""" if plain(purpose["why"]) else ""
-    vision_block = f"""
-        <div class="purpose-vision on-dark reveal d1">
-          {opt('h2', purpose['vision_label'], ' class="kicker" id="vision-title"')}
-          <p>{t(purpose['vision'])}</p>
-        </div>""" if plain(purpose["vision"]) else ""
-    why_label_attr = ' aria-labelledby="why-title"' if (why_block and plain(purpose["why_label"])) else ""
-    purpose_section = f"""
-    <!-- ═════════════ WHY AND VISION ═════════════ -->
-    <section class="section bg-white"{why_label_attr}>
-      <div class="container purpose">{why_block}{vision_block}
-      </div>
-    </section>
-""" if (why_block or vision_block) else ""
-    bridge = opt('p', campaign['bridge'])      # the step from the campaign to today's consultancy work, just above the link
-    campaign_link = (f'<a class="link-arrow" href="impact#see-me-save-me">{t(campaign["link"])} {ARROW}</a>'
-                     if plain(campaign["link"]) else "")
-    campaign_section = f"""
-    <!-- ═════════════ SEE ME SAVE ME ═════════════ -->
-    <section class="section bg-paper" id="campaign" aria-labelledby="campaign-title">
-      <div class="container split">
-        <div class="split-head reveal">
-          {opt('p', campaign['kicker'], ' class="kicker"')}
-          <h2 id="campaign-title">{t(campaign['heading'])}</h2>
-        </div>
-        <div class="prose reveal d1">
-          {smsm}
-          {bridge}
-          {campaign_link}
-        </div>
-      </div>
-    </section>
-""" if plain(campaign["body"]) else ""
-    values_section = f"""
-    <!-- ═════════════ VALUES ═════════════ -->
-    <section class="section bg-paper" aria-labelledby="values-title">
-      <div class="container">
-        <div class="section-head reveal">
-          {opt('p', values['kicker'], ' class="kicker"')}
-          <h2 id="values-title">{t(values['heading'])}</h2>
-        </div>
-        <ol class="values">
-{value_items}
-        </ol>
-      </div>
-    </section>
-""" if value_items else ""
-    out += purpose_section + campaign_section + f"""
-    <!-- ═════════════ BACKGROUND ═════════════ -->
-    <section class="section bg-white" aria-labelledby="story-title">
+    bridge = opt('p', story['bridge'])      # the step from the campaign to today's consultancy work, just above the link
+    story_link = (f'<a class="link-arrow" href="impact#see-me-save-me">{t(story["link"])} {ARROW}</a>'
+                  if plain(story["link"]) else "")
+    out += f"""
+    <!-- ═════════════ KATE'S STORY: BACKGROUND, SEE ME SAVE ME AND THE WORK TODAY ═════════════ -->
+    <section class="section bg-white" id="story" aria-labelledby="story-title">
       <div class="container split">
         <div class="split-head reveal">
           <p class="kicker">{t(story['kicker'])}</p>
@@ -859,6 +743,8 @@ def about_page():
         </div>
         <div class="prose reveal d1">
           {body}
+          {bridge}
+          {story_link}
         </div>
       </div>
       <div class="container">
@@ -868,9 +754,8 @@ def about_page():
       </div>
     </section>
 
-    {values_section}
     <!-- ═════════════ CREDENTIALS ═════════════ -->
-    <section class="section bg-white" aria-labelledby="creds-title">
+    <section class="section bg-paper" aria-labelledby="creds-title">
       <div class="container split">
         <div class="split-head reveal">
           <p class="kicker">{t(creds['kicker'])}</p>
@@ -900,42 +785,29 @@ def services_page():
     seo, hero, shift = p["seo"], p["hero"], p["shift"]
     out = head(b, seo["title"], seo["description"])
     out += header(b, "services", home)
-    out += page_hero(hero, actions(hero, "contact", "#approach"),
+    out += page_hero(hero, actions(hero, "contact", "#journey"),
                      ("kate-global-engineering-congress.webp", "Kate Cairns giving a keynote at the Global Engineering Congress", 1366, 768, "72% 40%"))
-    letters = "ABCDEFGH"
 
-    def route_item(i, s):
-        return (f'            <li><a href="#{attr(s["slug"])}"><span class="route-letter" aria-hidden="true">{letters[i]}</span>'
-                f'<span class="route-text"><span class="route-name">{t(s["title"])}</span> '      # the space keeps the name and its subheading apart in copied text
-                f'<span class="route-sub">{t(s["service"])}</span></span>{ARROW_DOWN}</a></li>')
-
-    def example_row(s):
-        """The example under a pillar: client and "In practice" on the left, what Kate did and the testimonial link on the right."""
+    def example(s):
+        """'In practice', inside the card: what Kate did for one client, and a link to that client's testimonial."""
         pr = proof_of(s)
         if not pr:
             return ""
-        client = f'\n            <p class="proof-client">{t(pr["client"])}</p>' if pr["client"] else ""
         return f"""
-        <div class="split proof reveal">
-          <div class="proof-head">
-            <p class="proof-label">In practice</p>{client}
-          </div>
-          <div class="proof-body">
-            <p class="proof-did">{t(pr['did'])}</p>
-            {proof_link(pr)}
-          </div>
-        </div>"""
+            <div class="proof">
+              <p class="proof-label">In practice</p>
+              <p class="proof-did">{t(pr['did'])}</p>
+              {proof_link(pr)}
+            </div>"""
 
-    def engage_box(e):
-        """The box under the three route cards: how clients engage Kate, as a single session or a phased rollout. Each stage has
-        its label, title, format, length and what happens in it. Nothing is drawn when no stage has any words."""
-        level = "h4" if plain(e["heading"]) else "h3"
-
+    def engage_note(e):
+        """The note under the three cards: how clients engage Kate, as a single session or a phased rollout. Each stage has
+        its label, format, length and what happens in it. Nothing is drawn when no stage has any words."""
         def txt(tag, value, attrs=""):
             return f"<{tag}{attrs}>{keep_hyphenated(keep_ranges(t(value)))}</{tag}>" if plain(value) else ""
         stages = []
         for st in e["stages"]:
-            if not any(plain(st[k]) for k in ("label", "title", "format", "length", "text")):
+            if not any(plain(st[k]) for k in ("label", "format", "length", "text")):
                 continue
             fmt = txt("span", st["format"], ' class="stage-format"')
             length = txt("span", st["length"], ' class="stage-length"')
@@ -943,126 +815,76 @@ def services_page():
             meta = f'\n                <p class="stage-meta">{fmt}{gap}{length}</p>' if fmt or length else ""
             stages.append(f"""
               <li class="stage">
-                {txt('p', st['label'], ' class="stage-label"')}
-                {txt(level, st['title'], ' class="stage-title"')}{meta}
+                {txt('p', st['label'], ' class="stage-label"')}{meta}
                 {txt('p', st['text'], ' class="stage-text"')}
               </li>""")
         if not stages:
             return ""
-        body = "".join(stages)
-        head = ""
+        head_ = ""
         if plain(e["heading"]) or plain(e["intro"]):
             title = keep_hyphenated(keep_ranges(t(e["heading"]))).replace(": ", ':<span class="engage-sub"> ', 1)     # "Title: subtitle" breaks after the colon
             title = f'<h3 id="engage-title">{title}{"</span>" if "engage-sub" in title else ""}</h3>' if plain(e["heading"]) else ""
-            head = f"""
+            head_ = f"""
           <div class="engage-head">
             {title}
             {txt('p', e['intro'], ' class="engage-intro"')}
           </div>"""
         name = ' aria-labelledby="engage-title"' if plain(e["heading"]) else ' aria-label="How clients engage Kate"'
         return f"""
-        <section class="engage reveal"{name}>{head}
-          <ol class="stages">{body}
+        <section class="engage reveal"{name}>{head_}
+          <ol class="stages">{"".join(stages)}
           </ol>
         </section>"""
 
-    def category(i, s):
+    cards = []
+    for i, s in enumerate(SERVICES):
+        lis = "\n".join(f"              <li>{t(it)}</li>" for it in s["items"])
         slug_ = attr(s["slug"])
-        kicker = f"{letters[i]} · {stage_name(s['step'])}"
-        end = s["endorsement"]
-        label = f'<p class="list-label">{t(s["list_heading"])}</p>'
-        banner = f"<!-- ═════════════ {plain(s['title']).upper()} ═════════════ -->"
-        items = s["items"]
-        # The same heading block for every pillar: name, what it is, what it is for, and one plain enquiry link.
-        head = f"""<p class="kicker">{t(kicker)}</p>
-          <h2 id="{slug_}-title">{t(s['title'])}</h2>
-          <p class="cat-sub" id="{slug_}-sub">{t(s['service'])}</p>
-          <p class="cat-desc">{keep_hyphenated(t(s['description']))}</p>
-          <a class="link-arrow cat-link" href="contact?service={slug_}">{t(service_cta(s))} {ARROW}</a>"""
-        if not (plain(s["example"]) or plain(end["quote"])):
-            bg = "bg-paper" if i % 2 == 0 else "bg-white"
-            rows = "\n".join(f'            <li><span class="num">{n + 1:02d}</span><h3>{t(it)}</h3></li>' for n, it in enumerate(items))
-            return f"""
-    {banner}
-    <section class="section {bg}" id="{slug_}" aria-labelledby="{slug_}-title {slug_}-sub">
-      <div class="container">
-        <div class="split">
-          <div class="split-head reveal">
-            {head}
-          </div>
-          <div class="reveal d1">
-            {label}
-            <ol class="rows rows--titles">
-{rows}
-            </ol>
-          </div>
-        </div>{example_row(s)}
-      </div>
-    </section>
-"""
-        # The service with a concrete example and a client endorsement (Embed) gets the full width
-        try:
-            beside = int(float(end["beside"]))
-        except (TypeError, ValueError):
-            beside = 0
-        if not 1 <= beside <= len(items):
-            beside = len(items)
-        rows = []
-        for n, it in enumerate(items):
-            quote, cls = "", ""
-            if plain(end["quote"]) and n + 1 == beside:
-                role = f"<span>{t(end['role'])}</span>" if plain(end["role"]) else ""
-                quote = f"""
-              <figure class="scope-quote">
-                <blockquote>{t(end['quote'])}</blockquote>
-                <figcaption>{t(end['name'])}{role}</figcaption>
-              </figure>"""
-                cls = ' class="has-quote"'
-            rows.append(f"""            <li{cls}><span class="num">{n + 1:02d}</span><h3>{t(it)}</h3>{quote}</li>""")
-        rows = "\n".join(rows)
-        example = f'<p class="example reveal"><span class="example-label">For example</span>{t(s["example"])}</p>' if plain(s["example"]) else ""
-        return f"""
-    {banner}
-    <section class="section bg-dark on-dark" id="{slug_}" aria-labelledby="{slug_}-title {slug_}-sub">
-      <div class="container">
-        <div class="cat-head reveal">
-          {head}
-        </div>
-        {example}
-        <div class="reveal">
-          {label}
-          <ol class="rows rows--scope">
-{rows}
-          </ol>
-        </div>{example_row(s)}
-      </div>
-    </section>
-"""
-
-    route = "\n".join(route_item(i, s) for i, s in enumerate(SERVICES))
-    engage = engage_box(p["engage"])
-    sections = "".join(category(i, s) for i, s in enumerate(SERVICES))
+        cards.append(f"""          <article class="journey-card reveal d{i + 1}" id="{slug_}" aria-labelledby="{slug_}-title">
+            <div class="journey-top">
+              <span class="journey-icon">{SERVICE_ICONS.get(plain(s['slug']), MIC)}</span>
+              <span class="journey-step">{t(s['step'])}</span>
+            </div>
+            <h3 class="journey-title" id="{slug_}-title">{t(s['title'])}</h3>
+            <p class="journey-service">{keep_hyphenated(t(s['service']))}</p>
+            <p class="journey-desc">{keep_hyphenated(t(s['description']))}</p>
+            <p class="journey-list-head">{t(s['list_heading'])}</p>
+            <ul class="journey-list">
+{lis}
+            </ul>{example(s)}
+            <a class="link-arrow journey-cta" href="contact?service={slug_}">{t(service_cta(s))} {ARROW}</a>
+          </article>""")
+    cards = "\n\n".join(cards)
     out += f"""
-    <!-- ═════════════ THE SHIFT AND THE THREE SERVICES ═════════════ -->
-    <section class="section bg-white" id="approach" aria-labelledby="shift-title">
+    <!-- ═════════════ THE SHIFT ═════════════ -->
+    <section class="section bg-white" aria-labelledby="shift-title">
       <div class="container">
-        <div class="approach-head">
+        <div class="measure">
           <p class="kicker reveal">{t(shift['kicker'])}</p>
           <h2 id="shift-title" class="reveal">{t(shift['heading'])}</h2>
           <p class="lede intro reveal">{t(shift['intro'])}</p>
-        </div>
-        <nav class="route-wrap reveal" aria-label="The three services">
-          <p class="route-label">{t(p['journey']['kicker'])}: Inspire <span class="arw" aria-hidden="true">→</span> Align <span class="arw" aria-hidden="true">→</span> Embed</p>
-          <ol class="route">
-{route}
-          </ol>
-        </nav>{engage}
-        <div class="pillars-wrap reveal">
+          <div class="reveal">
           {PILLARS.replace('{center}', '')}
+          </div>
         </div>
       </div>
     </section>
-{sections}"""
+
+    <!-- ═════════════ INSPIRE → ALIGN → EMBED ═════════════ -->
+    <section class="section bg-dark on-dark" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">{t(p['journey']['kicker'])}</p>
+          <h2 id="journey-title" class="one-line">Inspire <span class="arw" aria-hidden="true">→</span> Align <span class="arw" aria-hidden="true">→</span> Embed</h2>
+        </div>
+        <div class="journey">
+
+{cards}
+
+        </div>{engage_note(p["engage"])}
+      </div>
+    </section>
+"""
     out += logo_grid(load("home")["trusted"], "trusted", "bg-paper")      # one list, written on the Home page form
     out += cta_band(p["cta"], "contact", light=True)
     out += footer(b, home)
@@ -1077,11 +899,24 @@ def video_section(videos, section_id, bg):
     clips = [(c, video(c["url"])) for c in videos["items"]]
     others = [c for c in videos["items"] if not video(c["url"]) and web(c["url"])]
     clips = [(c, v) for c, v in clips if v]
-    def clip_src(v):
+    def start_of(c):
+        """Seconds to skip at the start of a clip: the "Start at" field, or else a time in the link itself
+        (YouTube's "Copy video URL at current time" adds ?t=90, ?t=90s or ?t=1m30s)."""
+        try:
+            n = int(float(plain(c["start"])))
+        except ValueError:
+            n = 0
+        if n <= 0:
+            m = re.search(r"[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?(?:&|$)", plain(c["url"]))
+            if m:
+                h, mi, se = (int(g) if g else 0 for g in m.groups())
+                n = h * 3600 + mi * 60 + se
+        return max(n, 0)
+    def clip_src(v, start=0):
         kind, vid = v
         if kind == "youtube":
-            return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1"
-        return f"https://player.vimeo.com/video/{vid}?autoplay=1&amp;dnt=1"
+            return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1" + (f"&amp;start={start}" if start else "")
+        return f"https://player.vimeo.com/video/{vid}?autoplay=1&amp;dnt=1" + (f"#t={start}s" if start else "")
     def clip_thumb(v):
         kind, vid = v
         return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if kind == "youtube" else ""
@@ -1102,7 +937,7 @@ def video_section(videos, section_id, bg):
     if clips:
         first, fv = clips[0]
         thumbs = "\n".join(
-            f"""            <li><button class="video-thumb{' is-active' if i == 0 else ''}" type="button" data-src="{clip_src(v)}" data-thumb="{clip_thumb(v)}" data-title="{attr(c['title'])}" data-duration="{attr(c['duration'])}" data-takeaway="{attr(c['takeaway'])}" aria-pressed="{'true' if i == 0 else 'false'}">{clip_img(v, c['title'])}<span class="video-thumb-title">{t(c['title'])}{thumb_time(c)}</span></button></li>"""
+            f"""            <li><button class="video-thumb{' is-active' if i == 0 else ''}" type="button" data-src="{clip_src(v, start_of(c))}" data-thumb="{clip_thumb(v)}" data-title="{attr(c['title'])}" data-duration="{attr(c['duration'])}" data-takeaway="{attr(c['takeaway'])}" aria-pressed="{'true' if i == 0 else 'false'}">{clip_img(v, c['title'])}<span class="video-thumb-title">{t(c['title'])}{thumb_time(c)}</span></button></li>"""
             for i, (c, v) in enumerate(clips))
         thumb_list = f"""
         <ul class="video-thumbs reveal d1" aria-label="Choose a video">
@@ -1114,7 +949,7 @@ def video_section(videos, section_id, bg):
         <div class="video-info" data-video-info aria-live="polite">{video_info(first)}</div>"""
         player = f"""
         <div class="video-stage reveal" data-video-stage>
-          <button class="video-poster" type="button" data-src="{clip_src(fv)}" data-title="{attr(first['title'])}" aria-label="Play video: {attr(first['title'])}">
+          <button class="video-poster" type="button" data-src="{clip_src(fv, start_of(first))}" data-title="{attr(first['title'])}" aria-label="Play video: {attr(first['title'])}">
             {clip_img(fv, first['title'], lazy=True)}
             <span class="video-play">{PLAY}</span>
           </button>
@@ -1225,34 +1060,27 @@ def impact_page():
         else:
             tag, close = f'div class="stat reveal d{i % 4 + 1}"', "div"
         return f"""          <{tag}>
-            {opt('span', s['tag'], f' class="stat-tag stat-tag--{i % 4 + 1}"')}
             <span class="stat-num" data-count="{attr(n)}" data-suffix="{attr(suffix)}">{t(n)}{t(suffix)}</span>
             <span class="stat-label">{t(s['label'])}</span>{opt('span', s['detail'], ' class="stat-detail"')}{source_line}
           </{close}>"""
     stats = "\n".join(stat_card(i, x) for i, x in enumerate(results["stats"]))
-    survey = results["survey"]
-    survey_stats = "\n".join(stat_card(i, x) for i, x in enumerate(survey["stats"]))
-    survey_html = f"""
-    <!-- ═════════════ FLEET MANAGER SURVEY ═════════════ -->
-    <section class="section bg-paper" aria-labelledby="survey-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">{t(survey['kicker'])}</p>
-          <h2 id="survey-title">{t(survey['heading'])}</h2>
-          {opt('p', survey['intro'])}
-        </div>
-        <div class="stats stats--duo stats--survey">
-{survey_stats}
-        </div>
-      </div>
-    </section>
-""" if survey_stats else ""
     res_html = "\n".join(f"                <li>{CHECK}<span>{t(r)}</span></li>" for r in campaign["achievements"])
+    def press_links(a):
+        """Articles about an award, as small links under it (they used to be a separate list on the Media page)."""
+        rows = []
+        for ln in a["links"]:
+            url = web(ln["url"])
+            if not (url and plain(ln["title"])):
+                continue
+            source = opt("span", ln["source"], ' class="award-link-source"')
+            rows.append(f'                <li><a class="award-link" href="{attr(url)}" target="_blank" rel="noopener">'
+                        f'{source}<span class="award-link-title">{t(ln["title"])}</span>{ARROW_UR}{NEWTAB}</a></li>')
+        return ('\n              <ul class="award-links">\n' + "\n".join(rows) + '\n              </ul>') if rows else ""
     aw_html = "\n".join(f"""          <div class="award reveal d{i % 2 + 1}">
             {AWARD}
             <div>
               <h3>{t(a['title'])}</h3>
-              {opt('p', a['description'])}
+              {opt('p', a['description'])}{press_links(a)}
             </div>
           </div>""" for i, a in enumerate(awards["items"]))
     body = indent(rich(campaign["body"]), 12)
@@ -1260,23 +1088,19 @@ def impact_page():
     interview_url = web(campaign["video_url"])
     interview = (f'\n            <a class="link-arrow link-arrow--out" href="{attr(interview_url)}" target="_blank" rel="noopener">'
                  f'{t(plain(campaign["video_link"]) or "Watch the interview")} {ARROW_UR}{NEWTAB}</a>') if interview_url else ""
-    out += video_section(p["clips"], "clips", "bg-paper")     # Kate's TV clips, right under the heading; nothing is shown until she adds some
     out += f"""
-    <!-- ═════════════ THE VISION AND THE RESULTS ═════════════ -->
+    <!-- ═════════════ RESULTS: THE FOUR NUMBERS, COUNTING UP ═════════════ -->
     <section class="section bg-white" aria-labelledby="results-title">
       <div class="container">
-        <div class="vision reveal">
-          <p class="kicker">{t(results['kicker'])}</p>
-          {opt('p', results['vision'], ' class="vision-text"')}
-          {opt('p', results['intro'], ' class="vision-intro"')}
-        </div>
         <h2 class="kicker reveal" id="results-title">{t(results['heading'])}</h2>
-        <div class="stats stats--duo">
+        <div class="stats">
 {stats}
         </div>
       </div>
     </section>
-{survey_html}
+"""
+    out += video_section(p["clips"], "clips", "bg-paper")     # Kate's TV clips, under the numbers; nothing is shown until she adds some
+    out += f"""
     <!-- ═════════════ SEE ME SAVE ME ═════════════ -->
     <section class="section bg-dark on-dark" id="see-me-save-me" aria-labelledby="smsm-title">
       <div class="container smsm">
@@ -1370,7 +1194,6 @@ def media_page():
     out += header(b, "media", home)
     out += page_hero(hero, actions(hero, "contact", "speaking#podcasts"),
                      ("kate-nce-cover.webp", "Kate Cairns on the cover of New Civil Engineer magazine", 1000, 1370, "50% 30%"))
-    out += logo_grid(p["featured_in"], "featured-in", "bg-white")
     has_clip = os.path.exists(os.path.join(ROOT, LISTEN_AUDIO)) and bool(plain(listen["title"]))
     cards = []
     for i, it in enumerate(feat["items"]):
@@ -1399,38 +1222,6 @@ def media_page():
             rows.append(f"""            <li><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-source">{t(m['source'])}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
         if rows:
             groups.append((g, group, "\n".join(rows)))
-    jump = ([f'            <li><a href="#featured">{t(feat["kicker"])}</a></li>'] if cards else []) + \
-           ([f'            <li><a href="#listen">{t(plain(listen["kicker"]) or "Listen")}</a></li>'] if has_clip else []) + \
-           [f'            <li><a href="#group-{g}">{t(group["heading"])}</a></li>' for g, group, _ in groups]
-    if len(jump) > 1:
-        jump = "\n".join(jump)
-        out += f"""
-    <!-- ═════════════ JUMP LINKS ═════════════ -->
-    <nav class="jump" aria-label="On this page">
-      <div class="container">
-        <ul>
-{jump}
-        </ul>
-      </div>
-    </nav>
-"""
-    if cards:
-        cards = "\n".join(cards)
-        out += f"""
-    <!-- ═════════════ FEATURED ═════════════ -->
-    <section class="section bg-white" id="featured" aria-labelledby="featured-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">{t(feat['kicker'])}</p>
-          <h2 id="featured-title">{t(feat['heading'])}</h2>
-          {opt('p', feat['intro'])}
-        </div>
-        <ul class="featured">
-{cards}
-        </ul>
-      </div>
-    </section>
-"""
     if has_clip:
         src, alt, w, h = LISTEN_PHOTO
         secs = int(LISTEN_SECONDS)
@@ -1463,8 +1254,41 @@ def media_page():
       </div>
     </section>
 """
+    out += logo_grid(p["featured_in"], "featured-in", "bg-white")
+    # "On this page" sits under the radio clip and the As Featured In list, and leads to the sections below it
+    jump = ([f'            <li><a href="#featured">{t(feat["kicker"])}</a></li>'] if cards else []) + \
+           [f'            <li><a href="#group-{g}">{t(group["heading"])}</a></li>' for g, group, _ in groups]
+    if len(jump) > 1:
+        jump = "\n".join(jump)
+        out += f"""
+    <!-- ═════════════ JUMP LINKS ═════════════ -->
+    <nav class="jump" aria-label="On this page">
+      <div class="container">
+        <ul>
+{jump}
+        </ul>
+      </div>
+    </nav>
+"""
+    if cards:
+        cards = "\n".join(cards)
+        out += f"""
+    <!-- ═════════════ FEATURED ═════════════ -->
+    <section class="section bg-white" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">{t(feat['kicker'])}</p>
+          <h2 id="featured-title">{t(feat['heading'])}</h2>
+          {opt('p', feat['intro'])}
+        </div>
+        <ul class="featured">
+{cards}
+        </ul>
+      </div>
+    </section>
+"""
     for n, (g, group, rows) in enumerate(groups):
-        bg = "bg-paper" if (n + has_clip) % 2 == 0 else "bg-white"   # after the paper Listen band, the groups start on white
+        bg = "bg-paper" if n % 2 == 0 else "bg-white"   # after the white Start here section, the groups start on paper
         photo, figure = MEDIA_PHOTOS.get(plain(group["photo"])), ""
         if photo:
             src, alt, w, h = photo
