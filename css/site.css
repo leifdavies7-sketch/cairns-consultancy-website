@@ -435,21 +435,30 @@ html.menu-open { overflow: hidden; }
 .cta-band--light h2 { color: var(--charcoal); }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; font-size: 0.95rem; }
-/* Four columns, each wide enough for what it holds: the tagline's first line, "Align — Bespoke Multi-Stakeholder Workshops", the longest link, the email address. Narrower than 1200px they become three columns under the logo. */
-.footer-grid { display: grid; grid-template-columns: minmax(19.5rem, 1.5fr) minmax(20.5rem, 1.5fr) minmax(9.5rem, 0.8fr) minmax(12.5rem, 1fr); gap: 2.5rem; }
-@media (max-width: 1200px) {
-  .footer-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
-  .footer-brand { grid-column: 1 / -1; }
-}
+.site-footer { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(2.25rem, 4vw, 3rem) 0 1.5rem; font-size: 0.95rem; }
+/* Kept short on every page (Kate, 11 December). From 1280px: four columns, the six pages in two short columns. Below
+   that the logo and tagline sit side by side above the links, and on phones short links share a line. Each link column
+   is as wide as its longest link, so "Align — Bespoke Multi-Stakeholder Workshops" and the email address stay whole. */
+.footer-grid { display: grid; grid-template-columns: minmax(19.5rem, 1fr) repeat(3, max-content); gap: 1.75rem 2rem; }
 .footer-brand img { height: 42px; width: auto; }
-.footer-tagline { margin-top: 1.1rem; max-width: 22rem; color: var(--muted); line-height: 1.6; }
-.footer-head { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 1.1rem; }
-.footer-col ul { display: grid; gap: 0.65rem; }
+.footer-tagline { margin-top: 0.9rem; max-width: 22rem; color: var(--muted); line-height: 1.6; }
+.footer-head { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 0.6rem; }
+.footer-col ul { display: grid; gap: 0.4rem; line-height: 1.45; }
 .footer-col li { text-wrap: balance; }
 .footer-col a { color: var(--text); transition: color 0.2s; overflow-wrap: anywhere; }
 .footer-col a:hover { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
-.footer-bottom { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 0.88rem; color: var(--muted); }
+.footer-explore ul { grid-template-columns: repeat(2, max-content); grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 1.75rem; }
+@media (max-width: 1279px) {
+  .footer-grid { grid-template-columns: repeat(3, max-content); justify-content: space-between; }
+  .footer-brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 2.5rem; contain: inline-size; }   /* a full-width row: its width must not stretch the link columns */
+  .footer-tagline { margin-top: 0; }
+}
+@media (max-width: 960px) {
+  .footer-grid { grid-template-columns: minmax(0, max-content) minmax(max-content, 1fr); column-gap: clamp(2rem, 6vw, 4rem); }
+  .footer-contact { grid-column: 1 / -1; contain: inline-size; }
+  .footer-contact ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; }
+}
+.footer-bottom { margin-top: clamp(1.4rem, 3vw, 2.25rem); padding-top: 1rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
 
 /* ---------- Checklists ---------- */
 .checklist { display: grid; gap: 0.95rem; }
@@ -744,8 +753,11 @@ a.press-item:hover .media-go { transform: translate(3px, -3px); color: var(--gre
   .video-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-play { width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; }
   .form-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-contact { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
+  .footer-brand { gap: 0.6rem 2rem; }
+  .footer-explore ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .footer-contact ul { column-gap: 1rem; }
+  .footer-bottom { font-size: 0.82rem; }
   .results { padding: 1.5rem; }
 }
 
@@ -812,22 +824,11 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 /* ---------- Impact: the line under a figure (when it was announced, or who announced it) ---------- */
 .stat-detail { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
 
-/* ---------- Media: jump links and the three featured items ---------- */
+/* ---------- Media: jump links ---------- */
 .jump { background: var(--paper); border-bottom: 1px solid var(--line); }
 .jump ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; padding-block: 0.9rem; }
 .jump a { display: inline-block; padding-block: 0.3rem; border-bottom: 2px solid transparent; font-size: 0.95rem; font-weight: 600; color: var(--charcoal); transition: color 0.2s, border-color 0.2s; }
 .jump a:hover { color: var(--green-ink); border-bottom-color: var(--green); }
-.featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
-.featured > li { display: flex; }
-.feature-card { display: flex; flex-direction: column; width: 100%; padding: 1.9rem 1.8rem 1.7rem; background: var(--paper); border-top: 3px solid var(--green); transition: background-color 0.25s, transform 0.3s var(--ease), box-shadow 0.3s; }
-.feature-card:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.4); }
-.feature-label { align-self: flex-start; padding: 0.35rem 0.75rem; border-radius: 100px; background: var(--green-pale); color: var(--green-ink); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-.feature-meta { margin-top: 1.25rem; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.5; text-transform: uppercase; color: var(--muted); }
-.feature-card h3 { margin-top: 0.6rem; font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.55rem); }
-.feature-summary { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.6; color: var(--text); }
-.feature-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 1.5rem; font-size: 0.98rem; font-weight: 600; color: var(--green-ink); }
-.feature-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
-.feature-card:hover .feature-link svg { transform: translate(3px, -3px); }
 
 .media-photo { margin-top: 2rem; max-width: 26rem; }
 .media-photo img { display: block; width: 100%; height: auto; }
@@ -852,7 +853,6 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 /* ---------- Improvement pass: tablets and phones ---------- */
 @media (max-width: 960px) {
   .stages { grid-template-columns: 1fr; gap: 1.75rem; max-width: 38rem; }
-  .featured { grid-template-columns: 1fr; max-width: 40rem; }
 }
 @media (max-width: 640px) {
   .quals { grid-template-columns: 1fr; }
@@ -924,7 +924,112 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .player-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--green); }
 .player-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--green); }
 .player-seek:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.player-seek:disabled { cursor: default; }
 @media (max-width: 640px) {
   .listen-body { padding: 1.2rem 1.15rem 1.25rem; }
   .player { gap: 0.55rem; }
 }
+/* Clips on the Impact page: the same card as the radio clip, wide enough for a video, with nothing over the picture
+   and the play bar under the title (Kate, 11 December). The video plays where the picture was. */
+.watch-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.watch-card { flex: 1 1 22rem; max-width: 40rem; margin-inline: 0; }
+.watch-photo { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--night); }
+.watch-photo img { width: 100%; height: 100%; object-fit: cover; }
+.watch-photo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.watch-card .player-time--end:empty { display: none; }   /* no running time until the video reports its length: the slider runs to the edge */
+.watch-cards + .video-links { margin-top: clamp(1.5rem, 3vw, 2rem); }
+.watch-photo .video-tile { aspect-ratio: auto; border: 0; }   /* a Vimeo clip: the dark tile fills the 16:9 frame */
+.watch-photo .video-tile svg { width: 2.6rem; height: 2.6rem; }
+
+/* ---------- Round 5: Home, Services, Speaking ---------- */
+/* (rules for Home, Services and Speaking go here) */
+.feature-text .feature-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1.75rem; }
+.feature-text .feature-links .link-arrow { margin-top: 0; }
+.media-tag { line-height: 1.5; overflow-wrap: anywhere; }
+/* end of Home, Services, Speaking */
+
+/* ---------- Round 5: About ---------- */
+/* (rules for About go here) */
+#story .split-head .watch-card { margin-top: clamp(1.75rem, 3vw, 2.5rem); max-width: 28rem; }
+#story .split-head .watch-card .listen-title { font-size: 1.05rem; }
+#story .watch-photo .video-tile { background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.07), transparent 60%), linear-gradient(135deg, var(--charcoal), var(--night)); }
+.creds-list small a.inline-link { color: var(--green-ink); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; font-weight: 500; }
+.creds-list small a.inline-link:hover, .creds-list small a.inline-link:focus-visible { text-decoration-thickness: 2px; }
+/* end of About */
+
+/* ---------- Round 5: Impact ---------- */
+/* (rules for Impact go here) */
+/* Pillars: three equal columns on the dark band, then the folded records list */
+.impact-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); align-items: stretch; }
+.impact-pillar { padding: clamp(1.5rem, 2.4vw, 2.2rem); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--green-light); }
+.pillar-icon svg { width: 34px; height: 34px; fill: none; stroke: var(--green-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.impact-pillar h3 { margin: 1rem 0 1rem; font-size: 1.3rem; line-height: 1.3; color: var(--white); }
+.pillar-intro { margin-bottom: 1.1rem; color: rgba(255, 255, 255, 0.92); font-weight: 600; }
+.impact-pillar .checklist li { font-size: 0.98rem; line-height: 1.55; }
+.impact-pillar .checklist strong { color: var(--white); }
+.records { margin-top: clamp(2rem, 4vw, 3rem); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18); }
+.records summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0.9rem 1.5rem; cursor: pointer; list-style: none; font-weight: 600; font-size: 1.05rem; color: var(--white); }
+.records summary::-webkit-details-marker { display: none; }
+.records summary:hover { background: rgba(255, 255, 255, 0.08); }
+.records summary:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; }
+.records-chevron { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--green-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.records[open] .records-chevron { transform: rotate(180deg); }
+.records .press-list { margin: 0 1.5rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.records .press-item { border-bottom-color: rgba(255, 255, 255, 0.14); }
+.records .press-source { color: var(--green-on-dark); }
+.records .press-title { color: rgba(255, 255, 255, 0.95); }
+.records .press-title small { color: rgba(255, 255, 255, 0.75); }
+.records .media-go { color: rgba(255, 255, 255, 0.75); }
+.records a.press-item:hover .press-title, .records a.press-item:hover .media-go { color: var(--green-light); }
+/* Awards: a small picture inside the card; the last of five cards sits across both columns so the grid is level */
+.award-photo { float: right; width: 6.5rem; margin: 0.35rem 0 0.5rem 1.25rem; }
+.award > div::after { content: ""; display: block; clear: both; }
+.award .award-links { clear: both; }
+.award-photo img { width: 100%; height: auto; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.5); }
+.award-photo figcaption { margin-top: 0.5rem; font-size: 0.78rem; line-height: 1.35; color: var(--text); }   /* body-text grey: the photo shadow falls behind this line, and the lighter grey dropped below 4.5:1 there */
+.awards .award:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .impact-pillars { grid-template-columns: 1fr; }
+  .records summary { padding-inline: 1.1rem; }
+  .records .press-list { margin-inline: 1.1rem; }
+}
+/* end of Impact */
+
+/* ---------- Round 5: Media ---------- */
+/* (rules for Media go here) */
+.press-meta { grid-area: source; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.press-list li[hidden] { display: none; }
+.jump { background: var(--white); border-bottom: 0; }   /* the bar is not a section; the outcomes box below it is white too, so it keeps the bar's line off */
+
+/* Watch: the film (with chapters) and the TV clips */
+.watch-cards--media { align-items: flex-start; }
+.watch-cards--media .watch-card { flex: 1 1 24rem; }
+.chapters { display: grid; gap: 0.5rem; margin-top: 1.1rem; }
+.chapters[hidden] { display: none; }
+.chapters button {
+  display: block; width: 100%; min-height: 44px; padding: 0.6rem 0.9rem; text-align: left; font-size: 0.95rem; line-height: 1.4;
+  color: var(--charcoal); background: var(--white); border: 1.5px solid var(--green); border-radius: 0.5rem; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.chapters button:hover { background: var(--green-pale); color: var(--green-ink); }
+.chapter-time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green-ink); }
+.watch-quote { margin: 1.25rem 0 0; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--green); font-size: 1.02rem; line-height: 1.55; font-style: italic; color: var(--charcoal); }
+.watch-credits { margin-top: 0.9rem; font-size: 0.93rem; line-height: 1.55; color: var(--muted); }
+
+/* The link box to the Impact page */
+.outcome-box { max-width: 46rem; margin-inline: auto; padding: clamp(1.75rem, 4vw, 2.75rem); background: var(--white); border: 1px solid var(--line-accent); border-top: 4px solid var(--green); box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.35); }
+.outcome-box h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.outcome-box p { margin-top: 0.9rem; max-width: 36rem; }
+.outcome-box .link-arrow { margin-top: 1.4rem; }
+
+/* The strand filter: pills like the testimonials, pressed = solid */
+.strand-filter { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+.strand-filter[hidden] { display: none; }
+.strand-filter button {
+  min-height: 44px; padding: 0.55rem 1.2rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green-ink); background: var(--green-pale); border: 2px solid var(--green-pale); border-radius: 100px; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.strand-filter button:hover { border-color: var(--green); }
+.strand-filter button[aria-pressed="true"] { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
+.strand-filter button:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
+.press-meta .tc-cat { font-size: 0.66rem; padding: 0.25rem 0.65rem; }
+/* end of Media */

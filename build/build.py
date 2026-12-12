@@ -236,7 +236,7 @@ CREDENTIAL_ICONS = {"star": STAR, "badge": BADGE, "leaf": LEAF, "people": USERS,
                     "building": BUILDING, "layers": LAYERS, "truck": TRUCK, "award": AWARD}
 TESTIMONIAL_TYPES = {"workshops": "Workshops", "advisory": "Advisory", "speaking": "Speaking", "campaigning": "Campaigning"}
 # Photos a Media group can show beside its heading (the "photo" choice in Pages CMS): file, alt text, width, height
-MEDIA_PHOTOS = {"lbc-radio": ("kate-lbc-radio.webp", "Kate Cairns being interviewed on LBC radio", 1024, 683)}
+
 # The radio clip on the Media page: the sound file, its length, and the headphones photo that plays it when clicked.
 # images/web/headphones-photo.webp is a light copy of images/headphones-photo.jpg.
 LISTEN_AUDIO = "audio/radio4.mp3"
@@ -355,7 +355,7 @@ def footer(b, home, float_cta=True):
 {service_links}
           </ul>
         </div>
-        <div class="footer-col">
+        <div class="footer-col footer-explore">
           <p class="footer-head">Explore</p>
           <ul>
             <li><a href="{b}about">About Kate</a></li>
@@ -370,8 +370,8 @@ def footer(b, home, float_cta=True):
           <p class="footer-head">Contact</p>
           <ul>
             <li><a href="mailto:{attr(EMAIL)}">{t(EMAIL)}</a></li>
-            <li><a href="https://www.cairnsconsultancy.com">www.cairnsconsultancy.com</a></li>
             <li><a href="{attr(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.cairnsconsultancy.com">www.cairnsconsultancy.com</a></li>
             <li><a href="{b}contact">Send an enquiry</a></li>
           </ul>
         </div>
@@ -531,6 +531,9 @@ def home_page():
     p = load("home")
     seo, hero, quote = p["seo"], p["hero"], p["hero"]["quote"]
     challenge, framework, meet, tm = p["challenge"], p["framework"], p["meet"], p["testimonials"]
+    impact_link = ""
+    if plain(meet["impact_link"]):
+        impact_link = f' <a class="link-arrow" href="impact">{t(meet["impact_link"])} {ARROW}</a>'
     trusted = logo_grid(p["trusted"], "trusted", "bg-white")
     share = plain(seo["share_description"]) or plain(seo["description"])
     redirect = """  <script>
@@ -657,7 +660,7 @@ def home_page():
           <h2 class="kicker" id="meet-title">{t(meet['heading'])}</h2>
           <p class="big-copy">{t(meet['big_text'])}</p>
           {opt('p', meet['text'])}
-          <a class="link-arrow" href="about">{t(meet['link'])} {ARROW}</a>
+          <p class="feature-links"><a class="link-arrow" href="about">{t(meet['link'])} {ARROW}</a>{impact_link}</p>
         </div>
       </div>
     </section>
@@ -696,6 +699,17 @@ def home_page():
 # ══════════════════════════════════════════════════════════════════════════════
 #  ABOUT
 # ══════════════════════════════════════════════════════════════════════════════
+def inline_link(c):
+    """A credential's note with the first occurrence of `inline_text` turned into a link to `inline_url` (same tab,
+    unless the address starts with http)."""
+    note, words, url = t(c["note"]), t(plain(c["inline_text"])), plain(c["inline_url"])
+    if not words or not url or words not in note:
+        return note
+    new = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    mark = NEWTAB if new else ""
+    return note.replace(words, f'<a class="inline-link" href="{attr(url)}"{new}>{words}{mark}</a>', 1)
+
+
 def about_page():
     b, home = "", "./"
     p = load("about")
@@ -717,7 +731,7 @@ def about_page():
     quals = "\n".join(qualification(q) for q in creds["qualifications"])
     roles = []
     for c in creds["items"]:
-        note = f' <small>{t(c["note"])}</small>' if plain(c["note"]) else ""     # the space keeps the title and note apart for screen readers and copy-and-paste
+        note = f' <small>{inline_link(c)}</small>' if plain(c["note"]) else ""     # the space keeps the title and note apart for screen readers and copy-and-paste
         icon = CREDENTIAL_ICONS.get(plain(c["icon"]), BADGE)
         href = web(c["link"])
         link = (f' <a class="link-arrow link-arrow--out cred-link" href="{attr(href)}" target="_blank" rel="noopener">'
@@ -733,13 +747,16 @@ def about_page():
     bridge = opt('p', story['bridge'])      # the step from the campaign to today's consultancy work, just above the link
     story_link = (f'<a class="link-arrow" href="impact#see-me-save-me">{t(story["link"])} {ARROW}</a>'
                   if plain(story["link"]) else "")
+    sv = story["video"]
+    sv_v = video(sv["url"]) if plain(sv["url"]) else None
+    story_video = ("\n" + watch_card(sv, sv_v, "story-video-title", reveal="reveal d1", noun="video")) if sv_v else ""
     out += f"""
     <!-- ═════════════ KATE'S STORY: BACKGROUND, SEE ME SAVE ME AND THE WORK TODAY ═════════════ -->
     <section class="section bg-white" id="story" aria-labelledby="story-title">
       <div class="container split">
         <div class="split-head reveal">
           <p class="kicker">{t(story['kicker'])}</p>
-          <h2 id="story-title">{t(story['heading'])}</h2>
+          <h2 id="story-title">{t(story['heading'])}</h2>{story_video}
         </div>
         <div class="prose reveal d1">
           {body}
@@ -782,7 +799,7 @@ def about_page():
 def services_page():
     b, home = "", "./"
     p = load("services")
-    seo, hero, shift = p["seo"], p["hero"], p["shift"]
+    seo, hero = p["seo"], p["hero"]
     out = head(b, seo["title"], seo["description"])
     out += header(b, "services", home)
     out += page_hero(hero, actions(hero, "contact", "#journey"),
@@ -861,20 +878,6 @@ def services_page():
           </article>""")
     cards = "\n\n".join(cards)
     out += f"""
-    <!-- ═════════════ THE SHIFT ═════════════ -->
-    <section class="section bg-white" aria-labelledby="shift-title">
-      <div class="container">
-        <div class="measure">
-          <p class="kicker reveal">{t(shift['kicker'])}</p>
-          <h2 id="shift-title" class="reveal">{t(shift['heading'])}</h2>
-          <p class="lede intro reveal">{t(shift['intro'])}</p>
-          <div class="reveal">
-          {PILLARS.replace('{center}', '')}
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ═════════════ INSPIRE → ALIGN → EMBED ═════════════ -->
     <section class="section bg-dark on-dark" id="journey" aria-labelledby="journey-title">
       <div class="container">
@@ -896,35 +899,43 @@ def services_page():
     return out
 
 
+def clip_start(c):
+    """Seconds to skip at the start of a clip: the "Start at" field, or else a time in the link itself
+    (YouTube's "Copy video URL at current time" adds ?t=90, ?t=90s or ?t=1m30s)."""
+    try:
+        n = int(float(plain(c["start"])))
+    except ValueError:
+        n = 0
+    if n <= 0:
+        m = re.search(r"[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?(?:&|$)", plain(c["url"]))
+        if m:
+            h, mi, se = (int(g) if g else 0 for g in m.groups())
+            n = h * 3600 + mi * 60 + se
+    return max(n, 0)
+
+
+def clip_src(v, start=0):
+    """The address that plays a clip on the page (YouTube's privacy-enhanced player, or Vimeo's), starting at once."""
+    kind, vid = v
+    if kind == "youtube":
+        return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1" + (f"&amp;start={start}" if start else "")
+    return f"https://player.vimeo.com/video/{vid}?autoplay=1&amp;dnt=1" + (f"#t={start}s" if start else "")
+
+
+def clip_thumb(v):
+    """YouTube's picture of a clip (Vimeo has none without asking its servers)."""
+    kind, vid = v
+    return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if kind == "youtube" else ""
+
+
 def video_section(videos, section_id, bg):
     """The video player: one large video, thumbnails to choose from, and the title, running time and takeaway
-    of the one playing. Used by the Speaking page and by the clips at the top of the Impact page. A link that is not
+    of the one playing. Used by the Speaking page (the Impact clips are cards: watch_section). A link that is not
     YouTube or Vimeo cannot be played here, so it is listed as a plain link instead of being dropped. Returns
     nothing when there is no usable link."""
     clips = [(c, video(c["url"])) for c in videos["items"]]
     others = [c for c in videos["items"] if not video(c["url"]) and web(c["url"])]
     clips = [(c, v) for c, v in clips if v]
-    def start_of(c):
-        """Seconds to skip at the start of a clip: the "Start at" field, or else a time in the link itself
-        (YouTube's "Copy video URL at current time" adds ?t=90, ?t=90s or ?t=1m30s)."""
-        try:
-            n = int(float(plain(c["start"])))
-        except ValueError:
-            n = 0
-        if n <= 0:
-            m = re.search(r"[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?(?:&|$)", plain(c["url"]))
-            if m:
-                h, mi, se = (int(g) if g else 0 for g in m.groups())
-                n = h * 3600 + mi * 60 + se
-        return max(n, 0)
-    def clip_src(v, start=0):
-        kind, vid = v
-        if kind == "youtube":
-            return f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1" + (f"&amp;start={start}" if start else "")
-        return f"https://player.vimeo.com/video/{vid}?autoplay=1&amp;dnt=1" + (f"#t={start}s" if start else "")
-    def clip_thumb(v):
-        kind, vid = v
-        return f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if kind == "youtube" else ""
     def thumb_time(c):
         return f' <span class="video-time"><span class="visually-hidden">Running time </span>{t(c["duration"])}</span>' if plain(c["duration"]) else ""
     def video_info(c):
@@ -942,7 +953,7 @@ def video_section(videos, section_id, bg):
     if clips:
         first, fv = clips[0]
         thumbs = "\n".join(
-            f"""            <li><button class="video-thumb{' is-active' if i == 0 else ''}" type="button" data-src="{clip_src(v, start_of(c))}" data-thumb="{clip_thumb(v)}" data-title="{attr(c['title'])}" data-duration="{attr(c['duration'])}" data-takeaway="{attr(c['takeaway'])}" aria-pressed="{'true' if i == 0 else 'false'}">{clip_img(v, c['title'])}<span class="video-thumb-title">{t(c['title'])}{thumb_time(c)}</span></button></li>"""
+            f"""            <li><button class="video-thumb{' is-active' if i == 0 else ''}" type="button" data-src="{clip_src(v, clip_start(c))}" data-thumb="{clip_thumb(v)}" data-title="{attr(c['title'])}" data-duration="{attr(c['duration'])}" data-takeaway="{attr(c['takeaway'])}" aria-pressed="{'true' if i == 0 else 'false'}">{clip_img(v, c['title'])}<span class="video-thumb-title">{t(c['title'])}{thumb_time(c)}</span></button></li>"""
             for i, (c, v) in enumerate(clips))
         thumb_list = f"""
         <ul class="video-thumbs reveal d1" aria-label="Choose a video">
@@ -954,7 +965,7 @@ def video_section(videos, section_id, bg):
         <div class="video-info" data-video-info aria-live="polite">{video_info(first)}</div>"""
         player = f"""
         <div class="video-stage reveal" data-video-stage>
-          <button class="video-poster" type="button" data-src="{clip_src(fv, start_of(first))}" data-title="{attr(first['title'])}" aria-label="Play video: {attr(first['title'])}">
+          <button class="video-poster" type="button" data-src="{clip_src(fv, clip_start(first))}" data-title="{attr(first['title'])}" aria-label="Play video: {attr(first['title'])}">
             {clip_img(fv, first['title'], lazy=True)}
             <span class="video-play">{PLAY}</span>
           </button>
@@ -975,6 +986,72 @@ def video_section(videos, section_id, bg):
           <h2 id="{section_id}-title">{t(videos['heading'])}</h2>
           {opt('p', videos['intro'])}
         </div>{player}{links}
+      </div>
+    </section>
+"""
+
+
+def watch_card(c, v, title_id, reveal="reveal d1", noun="interview", extra=""):
+    """One clip as a card in the Radio 4 format (see watch_section): the picture, the title under it and the slim play
+    bar, which js/site.js connects to the video. Vimeo gives no picture without asking its servers, so a dark tile
+    stands in. `noun` names the clip on the button ("Play the film"); `extra` goes under the bar (the Media film's
+    chapter buttons and caption)."""
+    kind, title = v[0], plain(c["title"])
+    src = clip_src(v, clip_start(c)) + ("&amp;playsinline=1&amp;enablejsapi=1" if kind == "youtube" else "")
+    thumb = clip_thumb(v)
+    pic = (f'\n            <img src="{thumb}" alt="" width="480" height="360" loading="lazy">' if thumb
+           else f'\n            <span class="video-tile" aria-hidden="true">{PLAY}</span>')
+    where = "YouTube" if kind == "youtube" else "Vimeo"
+    length = plain(c["duration"])
+    return f"""        <div class="listen-card watch-card {reveal}" data-watch data-kind="{kind}" data-noun="{attr(noun)}">
+          <a class="listen-photo watch-photo" href="{attr(web(c['url']))}" target="_blank" rel="noopener" data-src="{src}" data-title="{attr(title)}">{pic}
+            <span class="visually-hidden" data-hint>{t(c['title'])} on {where}{NEWTAB}</span>
+          </a>
+          <div class="listen-body">
+            <h3 class="listen-title" id="{title_id}">{t(c['title'])}</h3>
+            {opt('p', c['takeaway'], ' class="listen-sub"')}
+            <div class="player" hidden>
+              <button class="player-toggle" type="button" aria-describedby="{title_id}">{PLAY}{PAUSE}<span class="visually-hidden" data-label>Play the {t(noun)}</span></button>
+              <span class="player-time" data-current aria-hidden="true">0:00</span>
+              <input class="player-seek" type="range" min="0" max="0" step="1" value="0" disabled aria-label="Position in the {attr(noun)}" aria-valuetext="0:00">
+              <span class="player-time player-time--end" data-duration aria-hidden="true">{t(length)}</span>
+            </div>{extra}
+          </div>
+        </div>"""
+
+
+def watch_section(videos, section_id, bg):
+    """Clips as cards in the same format as the Radio 4 clip on the Media page (Kate, 11 December): the picture with
+    nothing on it, the title under it, and the same slim bar to play, pause and skip, which plays the video in the card
+    and follows it (js/site.js). Without JavaScript the picture is a link to the video. A link that is not YouTube or
+    Vimeo is listed as a plain link. Returns nothing when there is no usable link."""
+    items = [(c, video(c["url"])) for c in videos["items"]]
+    others = [c for c, v in items if not v and web(c["url"])]
+    clips = [(c, v) for c, v in items if v]
+    if not clips and not others:
+        return ""
+    cards = [watch_card(c, v, f"{section_id}-{i}-title", f"reveal d{min(i, 4)}") for i, (c, v) in enumerate(clips, 1)]
+    links = ""
+    if others:
+        rows = "\n".join(f"""            <li><a class="link-arrow link-arrow--out" href="{attr(web(c['url']))}" target="_blank" rel="noopener">{t(c['title'])} {ARROW_UR}{NEWTAB}</a></li>""" for c in others)
+        links = f"""
+        <ul class="video-links reveal">
+{rows}
+        </ul>"""
+    body = "\n".join(cards)
+    cards_html = f"""
+        <div class="watch-cards">
+{body}
+        </div>""" if cards else ""
+    return f"""
+    <!-- ═════════════ VIDEOS, AS CARDS LIKE THE RADIO CLIP ═════════════ -->
+    <section class="section {bg} {section_id}" id="{section_id}" aria-labelledby="{section_id}-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">{t(videos['kicker'])}</p>
+          <h2 id="{section_id}-title">{t(videos['heading'])}</h2>
+          {opt('p', videos['intro'])}
+        </div>{cards_html}{links}
       </div>
     </section>
 """
@@ -1050,13 +1127,18 @@ def speaking_page():
 # ══════════════════════════════════════════════════════════════════════════════
 #  IMPACT
 # ══════════════════════════════════════════════════════════════════════════════
+# Pictures an award card can show (the "photo" choice in Pages CMS): file, alt text, width, height
+AWARD_PHOTOS = {"nce-cover": ("kate-nce-cover.webp", "Kate Cairns on the cover of New Civil Engineer magazine", 1000, 1370)}
+PILLAR_ICONS = {"hardhat": HARDHAT, "leaf": LEAF, "handshake": HANDSHAKE}
+
+
 def impact_page():
     b, home = "", "./"
     p = load("impact")
-    seo, hero, results, campaign, awards = p["seo"], p["hero"], p["results"], p["campaign"], p["awards"]
+    seo, hero, results, pillars, records, awards = p["seo"], p["hero"], p["results"], p["pillars"], p["records"], p["awards"]
     out = head(b, seo["title"], seo["description"])
     out += header(b, "impact", home)
-    out += page_hero(hero, actions(hero, "contact", "#see-me-save-me"),
+    out += page_hero(hero, actions(hero, "contact", "#pillars"),
                      ("kate-hgv.webp", "Kate Cairns showing the blind spot on a lorry", 1800, 1200, "38% 50%"))
     def stat_card(i, s):
         n, suffix, source, url = num(s["number"]), plain(s["suffix"]), plain(s["source"]), web(s["url"])
@@ -1073,7 +1155,6 @@ def impact_page():
             <span class="stat-label">{t(s['label'])}</span>{opt('span', s['detail'], ' class="stat-detail"')}{source_line}
           </{close}>"""
     stats = "\n".join(stat_card(i, x) for i, x in enumerate(results["stats"]))
-    res_html = "\n".join(f"                <li>{CHECK}<span>{t(r)}</span></li>" for r in campaign["achievements"])
     def press_links(a):
         """Articles about an award, as small links under it (they used to be a separate list on the Media page)."""
         rows = []
@@ -1085,18 +1166,56 @@ def impact_page():
             rows.append(f'                <li><a class="award-link" href="{attr(url)}" target="_blank" rel="noopener">'
                         f'{source}<span class="award-link-title">{t(ln["title"])}</span>{ARROW_UR}{NEWTAB}</a></li>')
         return ('\n              <ul class="award-links">\n' + "\n".join(rows) + '\n              </ul>') if rows else ""
-    aw_html = "\n".join(f"""          <div class="award reveal d{i % 2 + 1}">
+    def award_card(i, a):
+        photo, figure = AWARD_PHOTOS.get(plain(a["photo"])), ""
+        if photo:
+            src, alt, w, h = photo
+            figure = f"""
+              <figure class="award-photo">
+                <img src="images/web/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">
+                {opt('figcaption', a['photo_caption'])}
+              </figure>"""
+        return f"""          <div class="award reveal d{i % 2 + 1}">
             {AWARD}
             <div>
-              <h3>{t(a['title'])}</h3>
+              <h3>{t(a['title'])}</h3>{figure}
               {opt('p', a['description'])}{press_links(a)}
             </div>
-          </div>""" for i, a in enumerate(awards["items"]))
-    body = indent(rich(campaign["body"]), 12)
-    # The 2010 European Parliament interview: a plain link under the story, in the same style as the site's other arrow links
-    interview_url = web(campaign["video_url"])
-    interview = (f'\n            <a class="link-arrow link-arrow--out" href="{attr(interview_url)}" target="_blank" rel="noopener">'
-                 f'{t(plain(campaign["video_link"]) or "Watch the interview")} {ARROW_UR}{NEWTAB}</a>') if interview_url else ""
+          </div>"""
+    aw_html = "\n".join(award_card(i, a) for i, a in enumerate(awards["items"]))
+    def pillar(i, it):
+        pts = []
+        for pt in it["points"]:
+            if not plain(pt["text"]):
+                continue
+            label = f'<strong>{t(pt["label"])}</strong> ' if plain(pt["label"]) else ""
+            pts.append(f"                  <li>{CHECK}<span>{label}{t(pt['text'])}</span></li>")
+        pid = ' id="see-me-save-me"' if i == 0 else ""
+        return f"""          <div class="impact-pillar reveal d{i % 3 + 1}"{pid}>
+            <span class="pillar-icon">{PILLAR_ICONS.get(plain(it['icon']), HARDHAT)}</span>
+            <h3>{t(it['title'])}</h3>
+            {opt('p', it['intro'], ' class="pillar-intro"')}
+            <ul class="checklist">
+{chr(10).join(pts)}
+            </ul>
+          </div>"""
+    pillar_html = "\n".join(pillar(i, x) for i, x in enumerate(pillars["items"]))
+    rec_rows = []
+    for m in records["items"]:
+        url = web(m["url"])
+        if not (url and plain(m["title"])):
+            continue
+        note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
+        rec_rows.append(f"""              <li><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-source">{t(m['source'])}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
+    records_html = ""
+    if rec_rows:
+        records_html = f"""
+        <details class="records reveal" id="records">
+          <summary>{t(records['label'])} ({len(rec_rows)})<svg class="records-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul class="press-list">
+{chr(10).join(rec_rows)}
+          </ul>
+        </details>"""
     out += f"""
     <!-- ═════════════ RESULTS: THE FOUR NUMBERS, COUNTING UP ═════════════ -->
     <section class="section bg-white" aria-labelledby="results-title">
@@ -1108,28 +1227,18 @@ def impact_page():
       </div>
     </section>
 """
-    out += video_section(p["clips"], "clips", "bg-paper")     # Kate's TV clips, under the numbers; nothing is shown until she adds some
+    out += watch_section(p["clips"], "clips", "bg-paper")     # Kate's clips, under the numbers, as cards like the radio clip; nothing shows until she adds some
     out += f"""
-    <!-- ═════════════ SEE ME SAVE ME ═════════════ -->
-    <section class="section bg-dark on-dark" id="see-me-save-me" aria-labelledby="smsm-title">
-      <div class="container smsm">
-        <div class="reveal">
-          <p class="kicker">{t(campaign['kicker'])}</p>
-          <h2 id="smsm-title">{t(campaign['heading'])}</h2>
-          <div class="prose" style="margin-top: 1.75rem">
-            {body}{interview}
-          </div>
-          <div class="results">
-            <p class="results-head">{t(campaign['achievements_heading'])}</p>
-            <ul class="checklist">
-{res_html}
-            </ul>
-          </div>
+    <!-- ═════════════ THREE PILLARS ═════════════ -->
+    <section class="section bg-dark on-dark" id="pillars" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">{t(pillars['kicker'])}</p>
+          <h2 id="pillars-title">{t(pillars['heading'])}</h2>
         </div>
-        <figure class="framed reveal d2">
-          <div class="framed-media"><img src="images/web/kate-nce-cover.webp" alt="Kate Cairns on the cover of New Civil Engineer magazine" width="1000" height="1370" loading="lazy"></div>
-          {opt('figcaption', campaign['caption'])}
-        </figure>
+        <div class="impact-pillars">
+{pillar_html}
+        </div>{records_html}
       </div>
     </section>
 
@@ -1195,42 +1304,86 @@ def testimonials_page():
 # ══════════════════════════════════════════════════════════════════════════════
 #  MEDIA
 # ══════════════════════════════════════════════════════════════════════════════
+STRAND_NAMES = {"sustainability": "Sustainability", "safety": "Safety", "inclusivity": "Inclusivity"}
+
+
+def clock(seconds):
+    """Seconds -> m:ss (382 -> 6:22)."""
+    try:
+        n = max(int(float(plain(seconds))), 0)
+    except ValueError:
+        n = 0
+    return f"{n // 60}:{n % 60:02d}"
+
+
+def media_rows(items, with_strand=False):
+    """The links of an article or profile list, each a row in the press-list format."""
+    rows = []
+    for m in items:
+        url = web(m["url"])
+        if not url:
+            continue
+        note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
+        strand = plain(m["strand"]).lower() if with_strand else ""
+        pill = f'<span class="tc-cat">{t(STRAND_NAMES[strand])}</span>' if strand in STRAND_NAMES else ""
+        li = f' data-strand="{strand}"' if strand in STRAND_NAMES else ""
+        rows.append(f"""            <li{li}><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-meta"><span class="press-source">{t(m['source'])}</span>{pill}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
+    return "\n".join(rows)
+
+
+def media_watch(w):
+    """The Watch section under the radio clip: the ICE film (with chapter buttons, quote and credits) and the TV clips,
+    each as a card in the Radio 4 format."""
+    cards = []
+    film = w["film"]
+    v = video(film["url"])
+    if v:
+        chapters = ""
+        for ch in film["chapters"]:
+            secs = clip_start(ch)
+            chapters += f"""
+              <button type="button" data-seek="{secs}"><span class="chapter-time">{clock(secs)}</span> {t(ch['title'])}</button>"""
+        if chapters:
+            chapters = f"""
+            <div class="chapters" role="group" aria-label="Chapters in the film" hidden>{chapters}
+            </div>"""
+        extra = chapters + (f"""
+            <blockquote class="watch-quote"><p>{t(film['quote'])}</p></blockquote>""" if plain(film["quote"]) else "") + opt("p", film["credits"], ' class="watch-credits"')
+        cards.append(watch_card(film, v, "watch-film-title", "reveal d1", "film", extra))
+    for i, c in enumerate(w["clips"], 1):
+        cv = video(c["url"])
+        if cv:
+            cards.append(watch_card(c, cv, f"watch-clip-{i}-title", f"reveal d{min(i + 1, 4)}", "video"))
+    if not cards:
+        return ""
+    body = "\n".join(cards)
+    return f"""
+    <!-- ═════════════ WATCH: THE FILM AND TV CLIPS ═════════════ -->
+    <section class="section bg-white watch" id="watch" aria-labelledby="watch-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="kicker">{t(w['kicker'])}</p>
+          <h2 id="watch-title">{t(w['heading'])}</h2>
+        </div>
+        <div class="watch-cards watch-cards--media">
+{body}
+        </div>
+      </div>
+    </section>
+"""
+
+
 def media_page():
     b, home = "", "./"
     p = load("media")
-    seo, hero, feat, listen = p["seo"], p["hero"], p["featured"], p["listen"]
+    seo, hero, listen = p["seo"], p["hero"], p["listen"]
     out = head(b, seo["title"], seo["description"])
     out += header(b, "media", home)
     out += page_hero(hero, actions(hero, "contact", "speaking#podcasts"),
-                     ("kate-nce-cover.webp", "Kate Cairns on the cover of New Civil Engineer magazine", 1000, 1370, "50% 30%"))
+                     ("kate-lbc-radio.webp", "Kate Cairns being interviewed on LBC radio", 1024, 683, "65% 30%"))
     has_clip = os.path.exists(os.path.join(ROOT, LISTEN_AUDIO)) and bool(plain(listen["title"]))
-    cards = []
-    for i, it in enumerate(feat["items"]):
-        url = web(it["url"])
-        if not url:
-            continue
-        meta = " · ".join(x for x in (plain(it["source"]), plain(it["date"])) if x)
-        link_text = plain(it["link_text"]) or "Read more"
-        cards.append(f"""          <li class="reveal d{i % 4 + 1}">
-            <a class="feature-card" href="{attr(url)}" target="_blank" rel="noopener">
-              <span class="feature-label">{t(it['label'])}</span>
-              <span class="feature-meta">{t(meta)}</span>
-              <h3>{t(it['title'])}</h3>
-              <span class="feature-summary">{t(it['summary'])}</span>
-              <span class="feature-link">{t(link_text)} {ARROW_UR}{NEWTAB}</span>
-            </a>
-          </li>""")
-    groups = []
-    for g, group in enumerate(p["groups"]):
-        rows = []
-        for m in group["items"]:
-            url = web(m["url"])
-            if not url:
-                continue
-            note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
-            rows.append(f"""            <li><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-source">{t(m['source'])}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
-        if rows:
-            groups.append((g, group, "\n".join(rows)))
+    articles, profiles, outcomes = p["articles"], p["profiles"], p["outcomes"]
+    article_rows, profile_rows = media_rows(articles["items"], True), media_rows(profiles["items"])
     if has_clip:
         src, alt, w, h = LISTEN_PHOTO
         secs = int(LISTEN_SECONDS)
@@ -1263,13 +1416,12 @@ def media_page():
       </div>
     </section>
 """
-    out += logo_grid(p["featured_in"], "featured-in", "bg-white")
-    # "On this page" sits under the radio clip and the As Featured In list, and leads to the sections below it
-    jump = ([f'            <li><a href="#featured">{t(feat["kicker"])}</a></li>'] if cards else []) + \
-           [f'            <li><a href="#group-{g}">{t(group["heading"])}</a></li>' for g, group, _ in groups]
-    if len(jump) > 1:
-        jump = "\n".join(jump)
-        out += f"""
+    out += media_watch(p["watch"])
+    out += logo_grid(p["featured_in"], "featured-in", "bg-paper")
+    # "On this page" sits under the As Featured In list and leads to the sections below it
+    jump = [("outcomes", outcomes["heading"]), ("articles", articles["heading"]), ("profiles", profiles["heading"])]
+    jump = "\n".join(f'            <li><a href="#{i}">{t(h)}</a></li>' for i, h in jump)
+    out += f"""
     <!-- ═════════════ JUMP LINKS ═════════════ -->
     <nav class="jump" aria-label="On this page">
       <div class="container">
@@ -1278,44 +1430,52 @@ def media_page():
         </ul>
       </div>
     </nav>
-"""
-    if cards:
-        cards = "\n".join(cards)
-        out += f"""
-    <!-- ═════════════ FEATURED ═════════════ -->
-    <section class="section bg-white" id="featured" aria-labelledby="featured-title">
+
+    <!-- ═════════════ LINK TO THE OUTCOMES ON THE IMPACT PAGE ═════════════ -->
+    <section class="section bg-white" id="outcomes" aria-labelledby="outcomes-title">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">{t(feat['kicker'])}</p>
-          <h2 id="featured-title">{t(feat['heading'])}</h2>
-          {opt('p', feat['intro'])}
+        <div class="outcome-box reveal">
+          <h2 id="outcomes-title">{t(outcomes['heading'])}</h2>
+          {opt('p', outcomes['text'])}
+          <a class="link-arrow" href="impact#pillars">{t(outcomes['link'])} {ARROW}</a>
         </div>
-        <ul class="featured">
-{cards}
-        </ul>
       </div>
     </section>
 """
-    for n, (g, group, rows) in enumerate(groups):
-        bg = "bg-paper" if n % 2 == 0 else "bg-white"   # after the white Start here section, the groups start on paper
-        photo, figure = MEDIA_PHOTOS.get(plain(group["photo"])), ""
-        if photo:
-            src, alt, w, h = photo
-            figure = f"""
-          <figure class="media-photo">
-            <img src="images/web/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">
-            {opt('figcaption', group['photo_caption'])}
-          </figure>"""
+    if article_rows:
         out += f"""
-    <!-- ═════════════ {plain(group['heading']).upper()} ═════════════ -->
-    <section class="section {bg}" id="group-{g}" aria-labelledby="media-{g}">
+    <!-- ═════════════ ARTICLES, WITH THE STRAND FILTER ═════════════ -->
+    <section class="section bg-paper" id="articles" aria-labelledby="articles-title">
       <div class="container split">
         <div class="split-head reveal">
-          <h2 id="media-{g}">{t(group['heading'])}</h2>
-          {opt('p', group['intro'])}{figure}
+          <h2 id="articles-title">{t(articles['heading'])}</h2>
+          {opt('p', articles['intro'])}
+        </div>
+        <div class="reveal d1">
+          <div class="strand-filter" role="group" aria-label="Filter articles by strand" hidden>
+            <button type="button" data-strand-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-strand-filter="sustainability" aria-pressed="false">Sustainability</button>
+            <button type="button" data-strand-filter="safety" aria-pressed="false">Safety</button>
+            <button type="button" data-strand-filter="inclusivity" aria-pressed="false">Inclusivity</button>
+          </div>
+          <ul class="press-list">
+{article_rows}
+          </ul>
+        </div>
+      </div>
+    </section>
+"""
+    if profile_rows:
+        out += f"""
+    <!-- ═════════════ PROFILES & INTERVIEWS ═════════════ -->
+    <section class="section bg-white" id="profiles" aria-labelledby="profiles-title">
+      <div class="container split">
+        <div class="split-head reveal">
+          <h2 id="profiles-title">{t(profiles['heading'])}</h2>
+          {opt('p', profiles['intro'])}
         </div>
         <ul class="press-list reveal d1">
-{rows}
+{profile_rows}
         </ul>
       </div>
     </section>

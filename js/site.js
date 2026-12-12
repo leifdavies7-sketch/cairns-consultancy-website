@@ -116,6 +116,14 @@
     wide.addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
+  /* ── A link to a closed accordion (e.g. impact#records) opens it, so the visitor lands on its contents ── */
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS' && !el.open) el.open = true;
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+
   /* ── Reveal on scroll ── */
   var reveals = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
@@ -323,6 +331,154 @@
     ['play', 'pause', 'ended'].forEach(function (type) { audio.addEventListener(type, sync); });
     sync();
     show(0);
+  });
+
+  /* ── Watch (Impact): clips as cards in the same format as the radio clip. The picture, or the button under the
+        title, starts the video where the picture was. After that the bar follows the video and works it, through
+        the messages YouTube's player sends and accepts when it is embedded with enablejsapi=1 (the same ones its
+        IFrame API uses, so nothing is loaded from YouTube until a video is played). If the player never answers,
+        the bar steps aside and YouTube's own controls are used. Without this script the picture is a link. ── */
+  document.querySelectorAll('[data-watch]').forEach(function (card) {
+    var photo = card.querySelector('.watch-photo'), bar = card.querySelector('.player');
+    if (!photo || !bar || !photo.dataset.src) return;
+    var btn = bar.querySelector('.player-toggle'), label = btn.querySelector('[data-label]'), seek = bar.querySelector('.player-seek'),
+        now = bar.querySelector('[data-current]'), end = bar.querySelector('[data-duration]'),
+        youtube = card.dataset.kind === 'youtube', noun = card.dataset.noun || 'interview', frame = null, origin = '', heard = false, asking = null, ticker = null,
+        state = null, want = null, wantAt = 0, dur = 0, base = 0, baseAt = 0, dragging = false;
+    function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    /* After a click the bar shows the new state at once; the player confirms a moment later. If it has not
+       confirmed after 4 seconds (a phone that will not start a video by itself), the bar shows what it last said. */
+    function playing() {
+      if (want && heard && Date.now() - wantAt > 4000) want = null;
+      if (want) return want === 'play';
+      return state === 1 || state === 3;           // 1 playing, 3 loading; 2 paused, 0 ended, -1 and 5 not started
+    }
+    function position() { var t = base + (state === 1 ? (Date.now() - baseAt) / 1000 : 0); return dur ? Math.min(t, dur) : t; }
+    function show() {
+      if (dragging) return;
+      var t = position();
+      seek.value = t;
+      seek.style.setProperty('--p', (dur ? Math.min(100, t / dur * 100) : 0) + '%');
+      now.textContent = clock(t);
+      seek.setAttribute('aria-valuetext', dur ? clock(t) + ' of ' + clock(dur) : clock(t));
+    }
+    function sync() {
+      var on = playing();
+      card.classList.toggle('is-playing', on);
+      label.textContent = (on ? 'Pause the ' : 'Play the ') + noun;
+      if (on && !ticker) ticker = setInterval(sync, 250);
+      else if (!on && ticker) { clearInterval(ticker); ticker = null; }
+      show();
+    }
+    function post(msg) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify(msg), origin); }
+    function command(func, args) { post({ event: 'command', func: func, args: args || [], id: 1, channel: 'widget' }); }
+    function report(s) {
+      base = position(); baseAt = Date.now();
+      state = s;
+      if (s === 0 && dur) base = dur;
+      if ((want === 'play' && (s === 1 || s === 3)) || (want === 'pause' && s !== 1 && s !== 3)) want = null;
+      sync();
+    }
+    function start() {
+      var src = photo.dataset.src, tries = 0;
+      if (youtube) { origin = new URL(src, location.href).origin; src += '&origin=' + encodeURIComponent(location.origin); }
+      frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = photo.dataset.title || 'Video';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      frame.allowFullscreen = true;
+      photo.textContent = '';
+      photo.removeAttribute('aria-hidden');
+      photo.appendChild(frame);
+      want = 'play'; wantAt = Date.now();
+      if (!youtube) { bar.hidden = true; return; }   // Vimeo: its own controls take over
+      var hello = function () { post({ event: 'listening', id: 1, channel: 'widget' }); };
+      asking = setInterval(function () { if (heard || ++tries > 75) clearInterval(asking); else hello(); }, 400);
+      frame.addEventListener('load', hello);
+      setTimeout(function () { if (!heard) { bar.hidden = true; want = null; sync(); } }, 8000);   // steps aside, and stops its clock
+      sync();
+    }
+    function toggle(e) {
+      if (e) e.preventDefault();
+      if (!frame) { start(); return; }
+      if (playing()) { want = 'pause'; command('pauseVideo'); } else { want = 'play'; command('playVideo'); }
+      wantAt = Date.now();
+      sync();
+    }
+    window.addEventListener('message', function (e) {
+      if (!frame || e.source !== frame.contentWindow) return;
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+      if (!d || typeof d !== 'object') return;
+      if (!heard) { heard = true; bar.hidden = false; }
+      var info = d.info;
+      if (d.event === 'onStateChange' && typeof info === 'number') { report(info); return; }
+      if (!info || typeof info !== 'object') return;
+      if (typeof info.duration === 'number' && info.duration > 0 && info.duration !== dur) {
+        dur = info.duration; seek.max = dur; seek.disabled = false; end.textContent = clock(dur);
+      }
+      if (typeof info.currentTime === 'number') { base = info.currentTime; baseAt = Date.now(); }
+      if (typeof info.playerState === 'number') report(info.playerState); else sync();
+    });
+    photo.removeAttribute('href');
+    photo.removeAttribute('target');
+    photo.removeAttribute('rel');
+    photo.setAttribute('aria-hidden', 'true');       // the button under the title is the control; the picture is a larger place to click
+    var hint = photo.querySelector('[data-hint]');
+    if (hint) hint.parentNode.removeChild(hint);
+    photo.addEventListener('click', function (e) { e.preventDefault(); if (!frame) start(); });
+    btn.addEventListener('click', toggle);
+    seek.addEventListener('input', function () {
+      dragging = true;
+      var v = +seek.value;
+      now.textContent = clock(v);
+      seek.style.setProperty('--p', (dur ? Math.min(100, v / dur * 100) : 0) + '%');
+    });
+    seek.addEventListener('change', function () { dragging = false; base = +seek.value; baseAt = Date.now(); command('seekTo', [base, true]); show(); });
+    seek.addEventListener('blur', function () { dragging = false; });
+    /* Chapter buttons (the Media film): before the film has started they start it in the card at that second; after the
+       player has answered they seek and play; if it was started but never answered, the frame is loaded again at that second. */
+    var chapters = card.querySelector('.chapters');
+    function srcAt(sec) {
+      var u = photo.dataset.src;
+      return /([?&])start=\d+/.test(u) ? u.replace(/([?&])start=\d+/, '$1start=' + sec) : u + (u.indexOf('?') < 0 ? '?' : '&') + 'start=' + sec;
+    }
+    function jump(sec) {
+      if (!frame) { photo.dataset.src = srcAt(sec); start(); return; }
+      if (heard) {
+        base = sec; baseAt = Date.now(); want = 'play'; wantAt = Date.now();
+        command('seekTo', [sec, true]); command('playVideo');
+        sync();
+        return;
+      }
+      var src = srcAt(sec);
+      if (youtube) src += '&origin=' + encodeURIComponent(location.origin);
+      base = sec; baseAt = Date.now(); want = 'play'; wantAt = Date.now();
+      frame.src = src;
+      sync();
+    }
+    if (chapters) {
+      chapters.querySelectorAll('button[data-seek]').forEach(function (b) {
+        b.addEventListener('click', function () { jump(+b.dataset.seek || 0); });
+      });
+      chapters.hidden = false;
+    }
+    bar.hidden = false;
+    card.classList.add('has-player');
+    sync();
+  });
+
+  /* ── Media: filter the articles by strand (All, Sustainability, Safety, Inclusivity). ?strand=inclusivity chooses one on arrival. ── */
+  document.querySelectorAll('.strand-filter').forEach(function (group) {
+    var buttons = group.querySelectorAll('button[data-strand-filter]'), items = document.querySelectorAll('#articles li[data-strand]');
+    function choose(strand) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.strandFilter === strand ? 'true' : 'false'); });
+      items.forEach(function (li) { li.hidden = strand !== 'all' && li.dataset.strand !== strand; });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { choose(b.dataset.strandFilter); }); });
+    var m = /[?&]strand=([a-z]+)/i.exec(location.search), want = m ? m[1].toLowerCase() : 'all';
+    choose(Array.prototype.some.call(buttons, function (b) { return b.dataset.strandFilter === want; }) ? want : 'all');
+    group.hidden = false;
   });
 
   /* ── Current year in the footer ── */

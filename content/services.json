@@ -6,11 +6,6 @@
     "button": "Discuss what you need",
     "link": "How it works"
   },
-  "shift": {
-    "kicker": "The progressive shift",
-    "heading": "Awareness. Acceptance. Action.",
-    "intro": "Each service supports one stage of a three-stage shift: Awareness (exposing our blind spots), Acceptance (of our part) and Action (to make change)."
-  },
   "journey": {
     "kicker": "How we work together"
   },
@@ -42,9 +37,9 @@
     {
       "slug": "inspire",
       "title": "Inspire",
-      "step": "01 · Awareness",
+      "step": "01",
       "service": "Keynote Speaking",
-      "description": "High-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.",
+      "description": "Spark awareness of leadership blind spots through high-impact, evidence-led, deeply human keynotes combining lived experience with engineering credibility for conferences, leadership days, and safety stand-downs.",
       "cta": "Book Kate to Speak",
       "list_heading": "Signature topics",
       "items": [
@@ -60,9 +55,9 @@
     {
       "slug": "align",
       "title": "Align",
-      "step": "02 · Acceptance",
+      "step": "02",
       "service": "Bespoke Multi-Stakeholder Workshops",
-      "description": "Designed for teams ready to move beyond tick-box compliance and conventional training. Kate facilitates high-trust sessions bringing clients, contractors, consultants, and local authorities into one room—aligning responsibility with real-world site, procurement, and planning obligations.",
+      "description": "Build acceptance and shared responsibility by bringing clients, contractors, consultants, and local authorities into one room—aligning responsibility with real-world site, procurement, and planning obligations. Designed for teams ready to move beyond tick-box compliance and conventional training.",
       "cta": "Enquire About a Workshop",
       "list_heading": "Core programmes",
       "items": [
@@ -78,9 +73,9 @@
     {
       "slug": "embed",
       "title": "Embed",
-      "step": "03 · Action",
+      "step": "03",
       "service": "Advisory, Tender & Bid Support",
-      "description": "Strategic bid support, procurement clauses, gap analysis & inclusive masterplanning for major infrastructure.",
+      "description": "Drive practical action through strategic bid support, procurement clauses, gap analysis, and inclusive masterplanning for major infrastructure.",
       "cta": "Request Advisory / Peer Review",
       "list_heading": "Advisory scope",
       "items": [

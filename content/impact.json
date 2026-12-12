@@ -2,9 +2,9 @@
   "hero": {
     "kicker": "Proof of impact",
     "heading": "Change at scale.",
-    "intro": "Real outcomes — from legislation to lives saved.",
+    "intro": "Kate works at the interface of sustainability, safety and inclusivity, breaking down the silos between them. Preventable deaths under construction vehicles are the antithesis of social value in infrastructure procurement.",
     "button": "Get in touch",
-    "link": "The See Me Save Me story"
+    "link": "The three pillars"
   },
   "results": {
     "heading": "Results",
@@ -48,34 +48,145 @@
     "intro": "Interviews about the campaign to change the law on HGV blind spots.",
     "items": [
       {
-        "title": "2010 European Parliament interview",
+        "title": "Watch the 2010 European Parliament interview",
         "url": "https://youtu.be/gIv47u4WzM4"
       }
     ]
   },
-  "campaign": {
-    "kicker": "Campaign legacy",
-    "heading": "See Me Save Me",
-    "body": "<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate — a civil engineer with the technical knowledge to understand exactly what had happened and why — refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. It worked. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard — contributing to a <em>50% reduction</em> in HGV-related deaths and serious injuries in the capital.</p>\n<p>This campaign is the origin of Kate's expertise — and why she speaks about safety not from a textbook, but from experience.</p>",
-    "video_link": "Watch the 2010 European Parliament interview",
-    "video_url": "https://youtu.be/gIv47u4WzM4",
-    "achievements_heading": "What the campaign achieved",
-    "achievements": [
-      "EU law changed — mandatory blind-spot safety technology on HGVs across Europe",
-      "London's Direct Vision Standard introduced — the world's first scheme of its kind",
-      "A 50% fall in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London, following safer lorry design and rules",
-      "Raised at the London Assembly and cited in Parliamentary reports",
-      "Instigated and helped lead two world-first industry standards: CLOCS (Construction Logistics and Community Safety) and CEEQUAL"
-    ],
-    "caption": "Kate on the cover of New Civil Engineer."
+  "pillars": {
+    "kicker": "Outcomes",
+    "heading": "Three intersecting pillars",
+    "items": [
+      {
+        "title": "Safety & Transport Policy (See Me Save Me & CLOCS)",
+        "icon": "hardhat",
+        "intro": "The See Me Save Me campaign built a 15-year coalition that:",
+        "points": [
+          {
+            "label": "",
+            "text": "Overhauled EU blind-spot law, now adopted in 29 countries"
+          },
+          {
+            "label": "",
+            "text": "Launched London’s Direct Vision Standard — the world’s first scheme of its kind — followed by a 50% fall in deaths and serious injuries of pedestrians, cyclists and motorcyclists in collisions with HGVs in London"
+          },
+          {
+            "label": "",
+            "text": "Instigated CLOCS (Construction Logistics and Community Safety), a world-first industry standard"
+          },
+          {
+            "label": "",
+            "text": "Raised at the London Assembly and cited in Parliamentary reports"
+          }
+        ]
+      },
+      {
+        "title": "Sustainability & Infrastructure Standards",
+        "icon": "leaf",
+        "intro": "",
+        "points": [
+          {
+            "label": "",
+            "text": "Instigated and helped develop CEEQUAL (now BREEAM Infrastructure), the world’s first sustainability assessment standard for civil engineering, serving on its board for 8 years."
+          }
+        ]
+      },
+      {
+        "title": "Inclusivity & Sector Governance (EDI)",
+        "icon": "handshake",
+        "intro": "",
+        "points": [
+          {
+            "label": "",
+            "text": "Campaigned for workplace equity as Chair of the ICE Fairness, Inclusion & Respect (FIR) Panel, leading landmark sector-wide racism and sexism surveys and developing practical anti-racism toolkits."
+          },
+          {
+            "label": "Institutional Governance Reform (ICE):",
+            "text": "Holding three concurrent elected roles—Chair of the FIR Panel, Nomination Committee member, and national Council Member—Kate spent four years navigating institutional committees to rewrite the ICE President’s terms of reference and co-lead a governance review of presidential nominations, serving during the historic milestone when the Institution appointed its first Asian President and only third woman in 200 years."
+          }
+        ]
+      }
+    ]
+  },
+  "records": {
+    "label": "View official parliamentary, EU & press records",
+    "items": [
+      {
+        "title": "Quoted in the House of Commons Transport Committee report on cycling safety",
+        "source": "UK Parliament",
+        "note": "Page 20: the Committee quotes Kate’s written evidence in its deliberations",
+        "url": "https://publications.parliament.uk/pa/cm201415/cmselect/cmtran/286/286.pdf"
+      },
+      {
+        "title": "See Me Save Me campaign: question to the Mayor",
+        "source": "London Assembly",
+        "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/see-me-save-me-campaign"
+      },
+      {
+        "title": "Vital piece in the jigsaw of lorry blind-spot reduction legislation falls into place",
+        "source": "European Cyclists’ Federation",
+        "note": "How Kate helped change EU law",
+        "url": "https://www.ecf.com/en/news/vital-piece-in-the-jigsaw-of-lorry-blind-spot-reduction-legislation-falls-into-place/"
+      },
+      {
+        "title": "Research leads to Europe-wide safety changes",
+        "source": "Loughborough University",
+        "url": "https://www.lboro.ac.uk/media-centre/press-releases/2023/august/research-leads-to-europe-wide-safety-changes/"
+      },
+      {
+        "title": "Northumberland campaigner helps change the law",
+        "source": "Chronicle Live",
+        "url": "https://www.chroniclelive.co.uk/news/north-east-news/northumberland-campaigner-helps-change-law-27753288"
+      },
+      {
+        "title": "Family support adoption of new safety standards",
+        "source": "Northumberland Gazette",
+        "url": "https://www.northumberlandgazette.co.uk/news/family-support-adoption-of-new-safety-standards-404340"
+      },
+      {
+        "title": "HGV safety and accident prevention",
+        "source": "New Civil Engineer",
+        "note": "Kate quoted in the trade press",
+        "url": "https://www.newcivilengineer.com/archive/safety-hgv-accident-prevention-09-10-2018/"
+      },
+      {
+        "title": "The evolution of CLOCS",
+        "source": "Standards Compliance Magazine",
+        "note": "Page 15",
+        "url": "https://issuu.com/cvmp/docs/standards_compliance_magazine_issue_no_3?fr=sM2EwMzgzNzY1NTc"
+      },
+      {
+        "title": "Vulnerable road user deaths and serious injuries with HGVs fall 50% under the Mayor’s lorry safety scheme",
+        "source": "Wired-Gov",
+        "url": "https://www.wired-gov.net/wg/news.nsf/articles/Vulnerable+Road+Users+deaths+and+serious+injuries+in+collisions+with+HGVs+fall+50+per+cent+under+Mayors+lorry+safety+scheme+17112025160500?open"
+      },
+      {
+        "title": "Fewer deaths since the crackdown on HGVs",
+        "source": "Yahoo News",
+        "url": "https://uk.news.yahoo.com/fewer-deaths-since-crackdown-hgv-160055825.html"
+      },
+      {
+        "title": "HGV safety scheme protecting vulnerable road users in London",
+        "source": "Road Safety GB",
+        "url": "https://roadsafetygb.org.uk/news/hgv-safety-scheme-protecting-vulnerable-road-users-in-london/"
+      },
+      {
+        "title": "Mandating vehicle safety technologies in GB type approval",
+        "source": "GOV.UK",
+        "note": "UK Government consultation on the EU measures Kate campaigned for",
+        "url": "https://www.gov.uk/government/consultations/mandating-vehicle-safety-technologies-in-gb-type-approval"
+      }
+    ]
   },
   "awards": {
     "kicker": "Recognition",
     "heading": "Awards & honours",
     "items": [
       {
-        "title": "Telegraph / WES — Top 50 Women in Engineering",
+        "title": "Telegraph / WES — Top 50 Women in Engineering (2018)",
         "description": "National recognition for exceptional contribution to the engineering profession — Returners & Transferrers category, 2018.",
+        "photo": "",
+        "photo_caption": "",
         "links": [
           {
             "title": "Top 50 Women in Engineering 2018",
@@ -90,8 +201,10 @@
         ]
       },
       {
-        "title": "Northern Power Woman — Person with a Purpose",
+        "title": "Northern Power Woman — Person with a Purpose (2015)",
         "description": "Awarded for outstanding impact combining engineering expertise with mission-driven campaigning.",
+        "photo": "",
+        "photo_caption": "",
         "links": [
           {
             "title": "Kate is commended at glitzy ceremony",
@@ -101,8 +214,10 @@
         ]
       },
       {
-        "title": "New Civil Engineer — Above & Beyond Award",
+        "title": "New Civil Engineer — Above & Beyond Award (2019)",
         "description": "Industry recognition for contributions that exceed the expectations of the engineering profession — and a cover story.",
+        "photo": "nce-cover",
+        "photo_caption": "Kate on the cover of New Civil Engineer.",
         "links": [
           {
             "title": "Engineers honoured in Recognising Women in Engineering awards",
@@ -117,8 +232,24 @@
         ]
       },
       {
-        "title": "ICE 200 — Invisible Superhero",
-        "description": "Recognised during the Institution of Civil Engineers' 200th anniversary."
+        "title": "ICE President’s Gift (2024)",
+        "description": "Awarded at the ICE Robert Stephenson Awards recognising special contribution to the ICE, chairing the FIR Committee, and creating two world-first standards in sustainability and safety.",
+        "photo": "",
+        "photo_caption": "",
+        "links": [
+          {
+            "title": "ICE Robert Stephenson Award winners 2024",
+            "source": "Institution of Civil Engineers",
+            "url": "https://www.ice.org.uk/news-views-insights/latest-news/ice-robert-stephenson-award-winners-2024"
+          }
+        ]
+      },
+      {
+        "title": "ICE 200 — Invisible Superhero (2018)",
+        "description": "Recognised during the Institution of Civil Engineers’ 200th anniversary. Voted most popular in the North East, alongside Isambard Kingdom Brunel.",
+        "photo": "",
+        "photo_caption": "",
+        "links": []
       }
     ]
   },
@@ -129,6 +260,6 @@
   },
   "seo": {
     "title": "Impact — See Me Save Me, Awards & Results · Kate Cairns",
-    "description": "Real outcomes: the See Me Save Me campaign changed EU law on HGV blind spots, and Kate's work has been recognised with national awards."
+    "description": "Kate’s impact on safety, sustainability and inclusivity: EU blind-spot law, London’s Direct Vision Standard, CLOCS, CEEQUAL, ICE governance reform and awards."
   }
 }

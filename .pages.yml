@@ -203,6 +203,9 @@ content:
             label: Link to the About page
             type: string
             required: true
+          - name: impact_link
+            label: Link to the Impact page (leave empty to hide it)
+            type: string
       - name: testimonials
         label: Testimonials
         type: object
@@ -323,6 +326,18 @@ content:
             description: Opens the full See Me Save Me story on the Impact page.
             type: string
             required: true
+          - name: video
+            label: Video beside the story (optional)
+            description: A YouTube or Vimeo link shown beside Kate's story.
+            type: object
+            fields:
+              - name: title
+                label: Title of the video
+                type: string
+              - name: url
+                label: Video link
+                description: A YouTube or Vimeo link shown beside Kate's story.
+                component: web_address
       - name: credentials
         label: Qualifications & roles
         description: The letters after Kate's name under this heading are edited in Contact details & footer.
@@ -402,6 +417,14 @@ content:
                     - { value: layers, label: Layers }
                     - { value: truck, label: Lorry }
                     - { value: award, label: Award medal }
+              - name: inline_text
+                label: Words in the smaller text to turn into a link (optional)
+                description: Copy the exact words from the smaller text above, for example Chair of the Fairness, Inclusion & Respect (FIR) Panel. Only the first match is linked.
+                type: string
+              - name: inline_url
+                label: Where those words link to (optional)
+                description: A page on this site, for example media?strand=inclusivity#articles, or a full web address, which opens in a new tab.
+                type: string
       - name: cta
         component: bottom_box
       - name: seo
@@ -417,22 +440,6 @@ content:
     fields:
       - name: hero
         component: page_top
-      - name: shift
-        label: The progressive shift
-        type: object
-        fields:
-          - name: kicker
-            label: Small green line above the heading
-            type: string
-            required: true
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: intro
-            label: Text
-            type: text
-            required: true
       - name: journey
         label: Inspire → Align → Embed heading
         type: object
@@ -731,7 +738,7 @@ content:
                 component: web_address
       - name: clips
         label: Clips (under the numbers)
-        description: TV clips and interviews, shown under the big numbers. YouTube and Vimeo links play on the page. Any other link, such as a TV channel's website, is shown as a link. Delete them all to hide this section.
+        description: TV clips and interviews, shown under the big numbers. YouTube and Vimeo links play on the page, each in a card like the Radio 4 clip on the Media page. Any other link, such as a TV channel's website, is shown as a link. Delete them all to hide this section.
         type: object
         fields:
           - name: kicker
@@ -747,7 +754,7 @@ content:
             type: text
           - name: items
             label: Clips
-            description: The first one shows large; the rest appear underneath to choose from. Use Add to put in a new one, and drag to reorder.
+            description: Each clip is a card with its picture, its title underneath and a play bar under that. Use Add to put in a new one, and drag to reorder.
             type: object
             list:
               collapsible:
@@ -756,7 +763,7 @@ content:
             fields:
               - name: title
                 label: Title
-                description: Say where it was filmed or shown and what it is about, for example BBC News — Kate on the new blind-spot law. Only name a programme once you have checked the clip.
+                description: Shown under the picture, for example Watch the 2010 European Parliament interview. Only name a programme once you have checked the clip.
                 type: string
                 required: true
               - name: url
@@ -772,14 +779,15 @@ content:
                   step: 1
               - name: duration
                 label: Running time (optional)
-                description: For example 3:10. Only add it once you have checked the clip.
+                description: For example 3:10, shown at the end of the play bar until the video loads. Only add it once you have checked the clip.
                 type: string
               - name: takeaway
                 label: What the clip shows (optional)
-                description: One sentence. Shown under the video when it is playing.
+                description: One sentence, shown under the title.
                 type: text
-      - name: campaign
-        label: See Me Save Me
+      - name: pillars
+        label: Three pillars
+        description: Three equal columns under the clips, each with an icon, a heading and a short list of outcomes. The first (Safety) is where other pages link to See Me Save Me.
         type: object
         fields:
           - name: kicker
@@ -790,31 +798,80 @@ content:
             label: Heading
             type: string
             required: true
-          - name: body
-            label: Story
-            description: Use B to make words bold. Words in italics are shown in green.
-            component: formatted_text
-            required: true
-          - name: video_link
-            label: Words on the video link (optional)
-            description: A link under the story to a video, such as Watch the 2010 European Parliament interview. Leave empty to hide it. Newer clips go in Clips, under the big numbers.
-            type: string
-          - name: video_url
-            label: Video web address (optional)
-            description: To skip the first seconds of a YouTube video, add ?t= and the seconds to the end, for example https://youtu.be/gIv47u4WzM4?t=4 starts it 4 seconds in.
-            component: web_address
-          - name: achievements_heading
-            label: Heading above the ticked list
-            type: string
-            required: true
-          - name: achievements
-            label: Ticked list
-            type: text
+          - name: items
+            label: Pillars
+            type: object
             list:
               min: 1
-          - name: caption
-            label: Caption under the magazine cover
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Pillar heading
+                type: string
+                required: true
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values:
+                    - { value: hardhat, label: Hard hat (safety) }
+                    - { value: leaf, label: Leaf (sustainability) }
+                    - { value: handshake, label: Handshake (inclusivity) }
+              - name: intro
+                label: Line above the list (optional)
+                type: text
+              - name: points
+                label: Points
+                description: Each point is a tick in the list. Use Add to put in a new one, and drag to reorder.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{text}'
+                fields:
+                  - name: label
+                    label: Bold words at the start (optional)
+                    type: string
+                  - name: text
+                    label: Point
+                    type: text
+                    required: true
+      - name: records
+        label: Official records (the folding list under the pillars)
+        description: The parliamentary, EU and press records, folded away until a visitor clicks. The number after the label is counted for you.
+        type: object
+        fields:
+          - name: label
+            label: Words on the fold-out bar (the number is added)
             type: string
+            required: true
+          - name: items
+            label: Records
+            description: Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{source}: {title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: source
+                label: Who published it
+                type: string
+                required: true
+              - name: note
+                label: Small note (optional)
+                type: text
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
       - name: awards
         label: Awards & honours
         type: object
@@ -843,6 +900,16 @@ content:
               - name: description
                 label: Description
                 type: text
+              - name: photo
+                label: Photo (optional)
+                description: Pick a photo to show small inside this award, or leave empty for none.
+                type: select
+                options:
+                  values:
+                    - { value: nce-cover, label: Kate on the cover of New Civil Engineer }
+              - name: photo_caption
+                label: Caption under the photo (optional)
+                type: string
               - name: links
                 label: Press coverage (optional)
                 description: Articles about this award. Each is shown as a small link under the award and opens in a new tab.
@@ -896,6 +963,84 @@ content:
           - name: subtitle
             label: Subtitle (under the title)
             type: text
+      - name: watch
+        label: Watch (TV and film)
+        description: The film and TV clips under the radio clip. YouTube and Vimeo links play on the page, in a card like the Radio 4 clip.
+        type: object
+        fields:
+          - name: kicker
+            label: Small green line above the heading
+            type: string
+            required: true
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: film
+            label: The film
+            description: The film with chapter buttons, Kate's quote and the credits under it.
+            type: object
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: url
+                label: YouTube link
+                component: web_address
+                required: true
+              - name: start
+                label: Start at (seconds)
+                description: For example 382 starts the film at 6:22.
+                type: number
+                options:
+                  min: 0
+                  step: 1
+              - name: chapters
+                label: Chapter buttons
+                description: Each button jumps to that point in the film. Use Add for a new one, and drag to reorder.
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - name: title
+                    label: Title
+                    description: The time is added in front by the website.
+                    type: string
+                    required: true
+                  - name: start
+                    label: Starts at (seconds)
+                    description: For example 1085 is 18:05.
+                    type: number
+                    required: true
+                    options:
+                      min: 0
+                      step: 1
+              - name: quote
+                label: Kate's quote (optional)
+                type: text
+              - name: credits
+                label: Credits (optional)
+                type: text
+          - name: clips
+            label: TV clips
+            description: YouTube or Vimeo links, each in a card. Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: url
+                label: YouTube or Vimeo link
+                component: web_address
+                required: true
       - name: featured_in
         label: As Featured In
         description: The names under the radio clip, in grey capitals. A short form in brackets at the end, such as New Civil Engineer (NCE), goes on a small line underneath.
@@ -909,69 +1054,26 @@ content:
             label: Outlets
             type: string
             list: true
-      - name: featured
-        label: Featured (the three large cards)
-        description: Three standout items shown as large cards above the rest of the coverage.
+      - name: outcomes
+        label: Link to the Impact page
+        description: The box after the As Featured In list.
         type: object
         fields:
-          - name: kicker
-            label: Small green line above the heading
-            type: string
-            required: true
           - name: heading
             label: Heading
             type: string
             required: true
-          - name: intro
-            label: Text under the heading
+          - name: text
+            label: Text
             type: text
-          - name: items
-            label: Featured items
-            type: object
-            list:
-              min: 1
-              max: 3
-              collapsible:
-                collapsed: true
-                summary: '{label}: {title}'
-            fields:
-              - name: label
-                label: Label on the card
-                description: For example In Parliament, Interview, Article by Kate.
-                type: string
-                required: true
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: source
-                label: Publication or organisation
-                type: string
-                required: true
-              - name: date
-                label: Date (optional)
-                description: Only if you have checked it, for example 18 July 2014.
-                type: string
-              - name: summary
-                label: Why it matters (one sentence)
-                type: text
-                required: true
-              - name: link_text
-                label: Words on the link
-                description: For example Read the report.
-                type: string
-              - name: url
-                label: Web address
-                component: web_address
-                required: true
-      - name: groups
-        label: Sections
-        description: Each section is a heading with a list of links. Use Add for a new section, and drag to reorder.
+          - name: link
+            label: Link words (goes to the Impact page)
+            type: string
+            required: true
+      - name: articles
+        label: Written work (articles and papers)
+        description: The list with the strand buttons above it.
         type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{heading}'
         fields:
           - name: heading
             label: Heading
@@ -980,16 +1082,53 @@ content:
           - name: intro
             label: Text under the heading (optional)
             type: text
-          - name: photo
-            label: Photo under the heading (optional)
-            description: Pick the photo to show under this section's heading, or leave empty for none.
-            type: select
-            options:
-              values:
-                - { value: lbc-radio, label: Kate being interviewed on LBC radio }
-          - name: photo_caption
-            label: Caption under the photo (optional)
+          - name: items
+            label: Links
+            description: Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: source
+                label: Where it was published
+                description: Shown small above the title, such as New Civil Engineer.
+                type: string
+                required: true
+              - name: strand
+                label: Strand
+                description: Which strand the article belongs to. The buttons above the list show only the articles of the strand chosen.
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: sustainability, label: Sustainability }
+                    - { value: safety, label: Safety }
+                    - { value: inclusivity, label: Inclusivity }
+              - name: note
+                label: Smaller text under the title (optional)
+                type: string
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
+      - name: profiles
+        label: Profiles & interviews
+        description: A list of links.
+        type: object
+        fields:
+          - name: heading
+            label: Heading
             type: string
+            required: true
+          - name: intro
+            label: Text under the heading (optional)
+            type: text
           - name: items
             label: Links
             description: Use Add to put in a new one, and drag to reorder.
