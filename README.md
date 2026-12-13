@@ -39,3 +39,7 @@ Kate's edits go straight to `main`. Before you merge a branch into `main`, merge
 ```bash
 git fetch origin && git merge origin/main
 ```
+
+## See Me Save Me
+
+`see-me-save-me/` is the separate campaign site for See Me Save Me, live at `/see-me-save-me`. It is one hand-written page (`see-me-save-me/index.html`) with its own pictures and audio, copied into `dist/` as it is. It does not use `content/` or Pages CMS, so to change its words, edit `index.html` directly. Its picture and audio paths start with `/see-me-save-me/` because the site strips trailing slashes from URLs.

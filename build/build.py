@@ -26,7 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "dist")
-STATIC = ["css", "js", "fonts", "images", "audio"]
+STATIC = ["css", "js", "fonts", "images", "audio", "see-me-save-me"]
 MARKER = ".built-by-build-py"
 OG_IMAGE = "https://cairns-consultancy-website.vercel.app/images/web/og-image.jpg"
 
