@@ -866,19 +866,22 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .video-links { display: grid; gap: 0.85rem; margin-top: 1.5rem; }
 
 /* ---------- Logo grids: Trusted By & Delivered With (Home, Services), As Featured In (Media) ----------
-   Names in grey capitals at 75% opacity. The build sets --cols, --cols-lg and --cols-md on the list
-   so the rows come out even (14 names: 7 + 7 on wide screens, 5 + 5 + 4 on laptops, 4 a row on tablets). */
+   Logos in black and white at 75% opacity, each in its own colours under the pointer; organisations with no logo yet
+   follow as names in grey capitals (.logo-names). The build sets --cols, --cols-lg, --cols-md and --cols-sm on each list
+   so the rows come out even, and sizes each logo (width and height) so none outweighs the others. */
 .logos { padding-block: clamp(3rem, 5.5vw, 4.5rem); text-align: center; }
 .logos .kicker { margin-bottom: clamp(1.75rem, 3vw, 2.25rem); }
 .logo-grid { --per-row: var(--cols, 6); display: flex; flex-wrap: wrap; justify-content: center; row-gap: clamp(1.6rem, 2.6vw, 2.1rem); max-width: 70rem; margin-inline: auto; }
 .logo-grid > li { flex: 0 0 calc(100% / var(--per-row)); display: flex; align-items: center; justify-content: center; padding-inline: 0.7rem; }
 .logo-word { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.13em; line-height: 1.45; text-transform: uppercase; text-wrap: balance; color: var(--night); opacity: 0.75; }
 .logo-abbr { display: block; margin-top: 0.25rem; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: none; }
-.logo-grid img { filter: grayscale(1); opacity: 0.75; max-height: 2.75rem; width: auto; max-width: 100%; }
+.logo-grid img { display: block; max-width: 100%; height: auto; filter: grayscale(1); opacity: 0.75; transition: filter 0.35s var(--ease), opacity 0.35s var(--ease); }
+@media (hover: hover) { .logo-grid > li:hover img { filter: none; opacity: 1; } }
+.logo-names { margin-top: clamp(2rem, 3.5vw, 2.75rem); }
 @media (max-width: 1200px) { .logo-grid { --per-row: var(--cols-lg, 5); } }
 @media (max-width: 960px) { .logo-grid { --per-row: var(--cols-md, 4); } }
 @media (max-width: 640px) {
-  .logo-grid { --per-row: 2; row-gap: 1.5rem; }
+  .logo-grid { --per-row: var(--cols-sm, 2); row-gap: 1.5rem; }
   .logo-grid > li { padding-inline: 0.4rem; }
   .logo-word { font-size: 0.74rem; letter-spacing: 0.1em; }
 }

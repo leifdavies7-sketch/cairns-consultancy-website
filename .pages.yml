@@ -254,7 +254,7 @@ content:
                     - { value: campaigning, label: Campaigning }
       - name: trusted
         label: Trusted By & Delivered With
-        description: The names near the bottom of the page, just above the closing call to action. The same list is shown above the closing call to action on the Services page. They appear in grey capitals. A short form in brackets at the end, such as Transport for London (TfL), goes on a small line underneath.
+        description: The organisations near the bottom of the page, just above the closing call to action; the same list shows on the Services page. Each organisation with a logo shows as its logo in black and white (keep its name exactly as it is, or the logo will not match). Organisations without a logo show as names in grey capitals after the logos; to add a logo, send it to Leif. A short form in brackets at the end, such as Transport for London (TfL), goes on a small line under the name.
         type: object
         fields:
           - name: heading
@@ -1043,7 +1043,7 @@ content:
                 required: true
       - name: featured_in
         label: As Featured In
-        description: The names under the radio clip, in grey capitals. A short form in brackets at the end, such as New Civil Engineer (NCE), goes on a small line underneath.
+        description: The outlets under the radio and video clips. Each outlet with a logo shows as its logo in black and white (keep its name exactly as it is, or the logo will not match). Outlets without a logo show as names in grey capitals after the logos; to add a logo, send it to Leif. A short form in brackets at the end, such as New Civil Engineer (NCE), goes on a small line under the name.
         type: object
         fields:
           - name: heading

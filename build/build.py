@@ -22,6 +22,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -463,25 +464,73 @@ def balanced(n, most):
     return -(-n // rows)
 
 
+def per_row(n, most):
+    """Entries a row in a logo wall: as balanced(), but one fewer when that would leave one entry alone on the last row
+    (17 by 4 -> 3 a row, 10 by 3 -> 2 a row)."""
+    c = balanced(n, most)
+    if n > c > 2 and n % c == 1:
+        c -= 1
+    return c
+
+
+LOGO_DIR = os.path.join(ROOT, "images", "logos")
+
+
+def logo_slug(name):
+    """The file name an organisation's logo goes by: "Transport for London (TfL)" -> transport-for-london-tfl."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", " and ")).strip("-")
+
+
+def logo_file(name):
+    """(address, width, height) of an organisation's logo in images/logos/, or None when it has no logo yet.
+    Each logo is saved at twice the size it shows at, so the size comes from the file's PNG header;
+    one added at another size is shrunk to fit its cell (at most 160 x 58)."""
+    path = os.path.join(LOGO_DIR, logo_slug(name) + ".png")
+    if not os.path.isfile(path):
+        return None
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    w, h = (v / 2 for v in struct.unpack(">II", head[16:24]))
+    scale = min(1, 160 / w, 58 / h)
+    return f"images/logos/{logo_slug(name)}.png", round(w * scale), round(h * scale)
+
+
 def logo_grid(block, sid, bg):
-    """Organisation names in grey ("Trusted By & Delivered With", "As Featured In"), in even rows:
-    up to 7 a row on wide screens, 5 on laptops, 4 on tablets and 2 on phones; a shorter last row is centred."""
+    """A wall of organisations ("Trusted By & Delivered With", "As Featured In"): their logos in black and white, each in
+    its own colours under the pointer, then any organisation with no logo yet as its name in grey capitals.
+    Each list comes out in even rows: up to 7 a row on wide screens, 5 on laptops, 4 on tablets, 3 logos or 2 names on phones;
+    a shorter last row is centred."""
     names = [n for n in (plain(x) for x in block["names"]) if n]
     if not names:
         return ""
     title = plain(block["heading"])
     heading = f'\n          <h2 class="kicker" id="{sid}-title">{t(title)}</h2>' if title else ""
     label = f' aria-labelledby="{sid}-title"' if title else ' aria-label="Organisations"'
-    items = "\n".join(f"            <li>{logo_word(n)}</li>" for n in names)
-    cols = f"--cols: {balanced(len(names), 7)}; --cols-lg: {balanced(len(names), 5)}; --cols-md: {balanced(len(names), 4)}"
+    found = [(n, logo_file(n)) for n in names]
+    logos = [(n, f) for n, f in found if f]
+    words = [n for n, f in found if not f]
+
+    def cols(n, phone):
+        c = f"--cols: {per_row(n, 7)}; --cols-lg: {per_row(n, 5)}; --cols-md: {per_row(n, 4)}"
+        return c + (f"; --cols-sm: {per_row(n, 3)}" if phone else "")
+
+    lists = []
+    if logos:
+        items = "\n".join(f'            <li><img src="{src}" alt="{attr(n)}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>'
+                          for n, (src, w, h) in logos)
+        lists.append(f'          <ul class="logo-grid" style="{cols(len(logos), True)}">\n{items}\n          </ul>')
+    if words:
+        items = "\n".join(f"            <li>{logo_word(n)}</li>" for n in words)
+        lists.append(f'          <ul class="logo-grid logo-names" style="{cols(len(words), False)}">\n{items}\n          </ul>')
+    body = "\n".join(lists)
     return f"""
     <!-- ═════════════ {(title or 'Organisations').upper()} ═════════════ -->
     <section class="logos {bg}" id="{sid}"{label}>
       <div class="container">
         <div class="logos-inner reveal">{heading}
-          <ul class="logo-grid" style="{cols}">
-{items}
-          </ul>
+{body}
         </div>
       </div>
     </section>
