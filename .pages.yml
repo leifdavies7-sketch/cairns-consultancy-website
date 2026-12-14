@@ -1102,7 +1102,7 @@ content:
                 required: true
               - name: strand
                 label: Strand
-                description: Which strand the article belongs to. The buttons above the list show only the articles of the strand chosen.
+                description: Which strand the article belongs to. It shows as a small icon before where it was published, a leaf for Sustainability, a hard hat for Safety or a handshake for Inclusivity. The buttons above the list show each icon with its name, and show only the articles of the strand chosen.
                 type: select
                 required: true
                 options:

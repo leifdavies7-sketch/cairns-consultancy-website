@@ -1354,6 +1354,9 @@ def testimonials_page():
 #  MEDIA
 # ══════════════════════════════════════════════════════════════════════════════
 STRAND_NAMES = {"sustainability": "Sustainability", "safety": "Safety", "inclusivity": "Inclusivity"}
+# Each strand's icon, the same as its pillar on the Impact page. An article shows only the icon; the filter buttons
+# above the list show icon and word, so they explain the icons.
+STRAND_ICONS = {"sustainability": LEAF, "safety": HARDHAT, "inclusivity": HANDSHAKE}
 
 
 def clock(seconds):
@@ -1374,9 +1377,10 @@ def media_rows(items, with_strand=False):
             continue
         note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
         strand = plain(m["strand"]).lower() if with_strand else ""
-        pill = f'<span class="tc-cat">{t(STRAND_NAMES[strand])}</span>' if strand in STRAND_NAMES else ""
+        icon = (f'<span class="strand-icon" title="{attr(STRAND_NAMES[strand])}">{STRAND_ICONS[strand]}'
+                f'<span class="visually-hidden">{t(STRAND_NAMES[strand])}, </span></span>') if strand in STRAND_NAMES else ""
         li = f' data-strand="{strand}"' if strand in STRAND_NAMES else ""
-        rows.append(f"""            <li{li}><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-meta"><span class="press-source">{t(m['source'])}</span>{pill}</span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
+        rows.append(f"""            <li{li}><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-meta">{icon}<span class="press-source">{t(m['source'])}</span></span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
     return "\n".join(rows)
 
 
@@ -1491,6 +1495,8 @@ def media_page():
       </div>
     </section>
 """
+    strand_buttons = "\n".join(f'            <button type="button" data-strand-filter="{k}" aria-pressed="false">{STRAND_ICONS[k]}{v}</button>'
+                               for k, v in STRAND_NAMES.items())
     if article_rows:
         out += f"""
     <!-- ═════════════ ARTICLES, WITH THE STRAND FILTER ═════════════ -->
@@ -1503,9 +1509,7 @@ def media_page():
         <div class="reveal d1">
           <div class="strand-filter" role="group" aria-label="Filter articles by strand" hidden>
             <button type="button" data-strand-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-strand-filter="sustainability" aria-pressed="false">Sustainability</button>
-            <button type="button" data-strand-filter="safety" aria-pressed="false">Safety</button>
-            <button type="button" data-strand-filter="inclusivity" aria-pressed="false">Inclusivity</button>
+{strand_buttons}
           </div>
           <ul class="press-list">
 {article_rows}

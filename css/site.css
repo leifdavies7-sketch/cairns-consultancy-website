@@ -1000,7 +1000,7 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 
 /* ---------- Round 5: Media ---------- */
 /* (rules for Media go here) */
-.press-meta { grid-area: source; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.press-meta { grid-area: source; display: flex; align-items: center; gap: 0.7rem; }
 .press-list li[hidden] { display: none; }
 .jump { background: var(--white); border-bottom: 0; }   /* the bar is not a section; the outcomes box below it is white too, so it keeps the bar's line off */
 
@@ -1034,5 +1034,11 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .strand-filter button:hover { border-color: var(--green); }
 .strand-filter button[aria-pressed="true"] { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
 .strand-filter button:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 3px; }
-.press-meta .tc-cat { font-size: 0.66rem; padding: 0.25rem 0.65rem; }
+/* Subjects as icons (leaf, hard hat, handshake, as on Impact): the buttons show icon and word, so they explain
+   the icons; each article shows just the icon, in a small pale circle before where it was published */
+.strand-filter button { display: inline-flex; align-items: center; gap: 0.5rem; }
+.strand-filter svg, .strand-icon svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.strand-filter svg { width: 18px; height: 18px; }
+.strand-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: var(--green-ink); background: var(--green-pale); }
+.strand-icon svg { width: 15px; height: 15px; }
 /* end of Media */
