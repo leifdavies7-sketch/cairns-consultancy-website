@@ -986,6 +986,8 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .records a.press-item:hover .press-title, .records a.press-item:hover .media-go { color: var(--green-light); }
 /* Awards: a small picture inside the card; the last of five cards sits across both columns so the grid is level */
 .award-photo { float: right; width: 6.5rem; margin: 0.35rem 0 0.5rem 1.25rem; }
+.award-photo--wide { float: none; width: 100%; margin: 1.25rem 0 0.5rem; }
+.award-photo--wide img { width: 100%; height: auto; }
 .award > div::after { content: ""; display: block; clear: both; }
 .award .award-links { clear: both; }
 .award-photo img { width: 100%; height: auto; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.5); }

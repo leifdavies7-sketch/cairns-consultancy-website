@@ -907,6 +907,7 @@ content:
                 options:
                   values:
                     - { value: nce-cover, label: Kate on the cover of New Civil Engineer }
+                    - { value: superhero-panel, label: Invisible Superheroes panel (large, opens full size) }
               - name: photo_caption
                 label: Caption under the photo (optional)
                 type: string

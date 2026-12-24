@@ -49,7 +49,8 @@
     "items": [
       {
         "title": "Watch the 2010 European Parliament interview",
-        "url": "https://youtu.be/gIv47u4WzM4"
+        "url": "https://youtu.be/gIv47u4WzM4",
+        "start": 2
       }
     ]
   },
@@ -235,7 +236,7 @@
       {
         "title": "ICE 200 — Invisible Superhero (2018)",
         "description": "Recognised during the Institution of Civil Engineers’ 200th anniversary. Voted most popular in the North East, alongside Isambard Kingdom Brunel.",
-        "photo": "",
+        "photo": "superhero-panel",
         "photo_caption": "",
         "links": []
       },
