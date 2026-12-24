@@ -852,7 +852,7 @@ def services_page():
     out = head(b, seo["title"], seo["description"])
     out += header(b, "services", home)
     out += page_hero(hero, actions(hero, "contact", "#journey"),
-                     ("kate-global-engineering-congress.webp", "Kate Cairns giving a keynote at the Global Engineering Congress", 1366, 768, "72% 40%"))
+                     ("kate-tarmac-future-leaders.webp", "Kate Cairns speaking at a Tarmac Future Leaders event", 1179, 880, "66% 45%"))
 
     def example(s):
         """'In practice', inside the card: what Kate did for one client, and a link to that client's testimonial."""
