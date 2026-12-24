@@ -837,6 +837,22 @@ def about_page():
       </div>
     </section>
 """
+    profiles = p["profiles"]
+    profile_rows = media_rows(profiles["items"])
+    out += f"""
+    <!-- ═════════════ PROFILES & INTERVIEWS ═════════════ -->
+    <section class="section bg-white" id="profiles" aria-labelledby="profiles-title">
+      <div class="container split">
+        <div class="split-head reveal">
+          <h2 id="profiles-title">{t(profiles['heading'])}</h2>
+          {opt('p', profiles['intro'])}
+        </div>
+        <ul class="press-list reveal d1">
+{profile_rows}
+        </ul>
+      </div>
+    </section>
+"""
     out += cta_band(p["cta"], "contact")
     out += footer(b, home)
     return out
@@ -1465,8 +1481,8 @@ def media_page():
     out += page_hero(hero, actions(hero, "contact", "speaking#podcasts"),
                      ("kate-lbc-radio.webp", "Kate Cairns being interviewed on LBC radio", 1024, 683, "65% 30%"))
     has_clip = os.path.exists(os.path.join(ROOT, LISTEN_AUDIO)) and bool(plain(listen["title"]))
-    articles, profiles, outcomes = p["articles"], p["profiles"], p["outcomes"]
-    article_rows, profile_rows = media_rows(articles["items"], True), media_rows(profiles["items"])
+    articles, outcomes = p["articles"], p["outcomes"]
+    article_rows = media_rows(articles["items"], True)
     if has_clip:
         src, alt, w, h = LISTEN_PHOTO
         secs = int(LISTEN_SECONDS)
@@ -1500,9 +1516,8 @@ def media_page():
     </section>
 """
     out += media_watch(p["watch"])
-    out += logo_grid(p["featured_in"], "featured-in", "bg-paper")
     # "On this page" sits under the As Featured In list and leads to the sections below it
-    jump = [("outcomes", outcomes["heading"]), ("articles", articles["heading"]), ("profiles", profiles["heading"])]
+    jump = [("outcomes", outcomes["heading"]), ("articles", articles["heading"])]
     jump = "\n".join(f'            <li><a href="#{i}">{t(h)}</a></li>' for i, h in jump)
     out += f"""
     <!-- ═════════════ JUMP LINKS ═════════════ -->
@@ -1514,16 +1529,6 @@ def media_page():
       </div>
     </nav>
 
-    <!-- ═════════════ LINK TO THE OUTCOMES ON THE IMPACT PAGE ═════════════ -->
-    <section class="section bg-white" id="outcomes" aria-labelledby="outcomes-title">
-      <div class="container">
-        <div class="outcome-box reveal">
-          <h2 id="outcomes-title">{t(outcomes['heading'])}</h2>
-          {opt('p', outcomes['text'])}
-          <a class="link-arrow" href="impact#pillars">{t(outcomes['link'])} {ARROW}</a>
-        </div>
-      </div>
-    </section>
 """
     strand_buttons = "\n".join(f'            <button type="button" data-strand-filter="{k}" aria-pressed="false">{STRAND_ICONS[k]}{v}</button>'
                                for k, v in STRAND_NAMES.items())
@@ -1533,6 +1538,7 @@ def media_page():
     <section class="section bg-paper" id="articles" aria-labelledby="articles-title">
       <div class="container split">
         <div class="split-head reveal">
+          {opt('p', articles.get('kicker', ''), ' class="kicker"')}
           <h2 id="articles-title">{t(articles['heading'])}</h2>
           {opt('p', articles['intro'])}
         </div>
@@ -1548,21 +1554,19 @@ def media_page():
       </div>
     </section>
 """
-    if profile_rows:
-        out += f"""
-    <!-- ═════════════ PROFILES & INTERVIEWS ═════════════ -->
-    <section class="section bg-white" id="profiles" aria-labelledby="profiles-title">
-      <div class="container split">
-        <div class="split-head reveal">
-          <h2 id="profiles-title">{t(profiles['heading'])}</h2>
-          {opt('p', profiles['intro'])}
+    out += f"""
+    <!-- ═════════════ LINK TO THE OUTCOMES ON THE IMPACT PAGE ═════════════ -->
+    <section class="section bg-white" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="container">
+        <div class="outcome-box reveal">
+          <h2 id="outcomes-title">{t(outcomes['heading'])}</h2>
+          {opt('p', outcomes['text'])}
+          <a class="link-arrow" href="impact#pillars">{t(outcomes['link'])} {ARROW}</a>
         </div>
-        <ul class="press-list reveal d1">
-{profile_rows}
-        </ul>
       </div>
     </section>
 """
+    out += logo_grid(p["featured_in"], "featured-in", "bg-paper")
     out += cta_band(p["cta"], "contact")
     out += footer(b, home)
     return out

@@ -425,6 +425,43 @@ content:
                 label: Where those words link to (optional)
                 description: A page on this site, for example media?strand=inclusivity#articles, or a full web address, which opens in a new tab.
                 type: string
+      - name: profiles
+        label: Profiles & interviews
+        description: A list of links.
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: intro
+            label: Text under the heading (optional)
+            type: text
+          - name: items
+            label: Links
+            description: Use Add to put in a new one, and drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: source
+                label: Where it was published
+                description: Shown small above the title, such as New Civil Engineer.
+                type: string
+                required: true
+              - name: note
+                label: Smaller text under the title (optional)
+                type: string
+              - name: url
+                label: Web address
+                component: web_address
+                required: true
       - name: cta
         component: bottom_box
       - name: seo
@@ -1080,6 +1117,9 @@ content:
         description: The list with the strand buttons above it.
         type: object
         fields:
+          - name: kicker
+            label: Small label above the heading (optional)
+            type: string
           - name: heading
             label: Heading
             type: string
@@ -1115,43 +1155,6 @@ content:
                     - { value: sustainability, label: Sustainability }
                     - { value: safety, label: Safety }
                     - { value: inclusivity, label: Inclusivity }
-              - name: note
-                label: Smaller text under the title (optional)
-                type: string
-              - name: url
-                label: Web address
-                component: web_address
-                required: true
-      - name: profiles
-        label: Profiles & interviews
-        description: A list of links.
-        type: object
-        fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: intro
-            label: Text under the heading (optional)
-            type: text
-          - name: items
-            label: Links
-            description: Use Add to put in a new one, and drag to reorder.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{title}'
-            fields:
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: source
-                label: Where it was published
-                description: Shown small above the title, such as New Civil Engineer.
-                type: string
-                required: true
               - name: note
                 label: Smaller text under the title (optional)
                 type: string

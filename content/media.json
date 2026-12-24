@@ -75,7 +75,7 @@
     "link": "Proof of Impact"
   },
   "articles": {
-    "heading": "Authored Technical Proceedings, Editorials & Articles",
+    "heading": "Articles & publications",
     "intro": "Articles and peer-reviewed papers by Kate on road risk, active travel, sustainability and inclusion.",
     "items": [
       {
@@ -146,38 +146,8 @@
         "strand": "inclusivity",
         "url": "https://www.building.co.uk/focus/redressing-the-balance-women-engineers/5085948.article"
       }
-    ]
-  },
-  "profiles": {
-    "heading": "Profiles & interviews",
-    "intro": "",
-    "items": [
-      {
-        "title": "An interview with Kate Cairns",
-        "source": "CLOCS",
-        "url": "https://clocs.org.uk/an-interview-with-kate-cairns/"
-      },
-      {
-        "title": "International Women’s Day: an interview with Kate Cairns",
-        "source": "CLOCS Australia",
-        "url": "https://clocs-a.org.au/international-womens-day-an-interview-with-kate-cairns/"
-      },
-      {
-        "title": "Meet the engineers: Kate Cairns",
-        "source": "Institution of Civil Engineers",
-        "url": "https://www.ice.org.uk/what-is-civil-engineering/meet-the-engineers/kate-cairns"
-      },
-      {
-        "title": "CEnv profile: Kate Cairns",
-        "source": "Society for the Environment",
-        "url": "https://socenv.org.uk/resource/cenv-profile-kate-cairns/"
-      },
-      {
-        "title": "European speaker profile",
-        "source": "Brussels Binder",
-        "url": "https://experts.brusselsbinder.org/user/ktc0072/"
-      }
-    ]
+    ],
+    "kicker": "Read"
   },
   "cta": {
     "heading": "Media enquiries.",
