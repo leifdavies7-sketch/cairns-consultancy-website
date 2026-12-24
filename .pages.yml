@@ -910,6 +910,10 @@ content:
               - name: photo_caption
                 label: Caption under the photo (optional)
                 type: string
+              - name: quote
+                label: Highlighted quote (optional)
+                description: A short passage shown in a highlighted block under the description.
+                type: string
               - name: links
                 label: Press coverage (optional)
                 description: Articles about this award. Each is shown as a small link under the award and opens in a new tab.

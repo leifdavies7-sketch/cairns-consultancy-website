@@ -1224,11 +1224,13 @@ def impact_page():
                 <img src="images/web/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">
                 {opt('figcaption', a['photo_caption'])}
               </figure>"""
+        quote_html = (f"""
+              <blockquote class="watch-quote"><p>{t(a['quote'])}</p></blockquote>""" if plain(a.get("quote", "")) else "")
         return f"""          <div class="award reveal d{i % 2 + 1}">
             {AWARD}
             <div>
               <h3>{t(a['title'])}</h3>{figure}
-              {opt('p', a['description'])}{press_links(a)}
+              {opt('p', a['description'])}{quote_html}{press_links(a)}
             </div>
           </div>"""
     aw_html = "\n".join(award_card(i, a) for i, a in enumerate(awards["items"]))
