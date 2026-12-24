@@ -1291,6 +1291,21 @@ def impact_page():
       </div>
     </section>
 
+    <!-- ═════════════ SUPERHERO POSTER ═════════════ -->
+    <section class="section bg-white" aria-labelledby="poster-title">
+      <div class="container feature">
+        <div class="feature-media reveal">
+          <img src="images/web/kate-invisible-superhero-enviro.webp" alt="Illustrated poster: Kate Cairns as ENVIRO in the Invisible Superheroes series, standing in a city street in a blue suit with the ICE badge, under the line 'How engineers transform lives and shape the world around us'" width="986" height="1450" loading="lazy" style="aspect-ratio: 986 / 1450; object-fit: contain">
+        </div>
+        <div class="feature-text reveal d1">
+          <h2 class="kicker" id="poster-title">Invisible Superheroes</h2>
+          <p class="big-copy">Kate Cairns is ENVIRO.</p>
+          <p>How engineers transform lives and shape the world around us.</p>
+          <p>Kate is a Chartered Civil Engineer, Chartered Environmentalist and ICE Fellow, and a professional speaker. With over 20 years in construction, including as Environmental Adviser on Heathrow Terminal 5, she works on sustainability, safety and fairness, inclusion and respect (FIR).</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ═════════════ AWARDS ═════════════ -->
     <section class="section bg-white" id="awards" aria-labelledby="awards-title">
       <div class="container">
