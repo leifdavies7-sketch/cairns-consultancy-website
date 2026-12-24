@@ -1291,6 +1291,21 @@ def impact_page():
       </div>
     </section>
 
+    <!-- ═════════════ AWARDS ═════════════ -->
+    <section class="section bg-white" id="awards" aria-labelledby="awards-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">{t(awards['kicker'])}</p>
+          <h2 id="awards-title">{t(awards['heading'])}</h2>
+        </div>
+        <img class="awards-photo reveal" src="images/web/kate-princess-anne.webp" alt="Kate Cairns in conversation with HRH Princess Anne" width="2000" height="1333" loading="lazy">
+        <div class="awards">
+{aw_html}
+        </div>
+      </div>
+    </section>
+"""
+    out += """
     <!-- ═════════════ SUPERHERO POSTER ═════════════ -->
     <section class="section bg-white" aria-labelledby="poster-title">
       <div class="container feature">
@@ -1302,20 +1317,6 @@ def impact_page():
           <p class="big-copy">Kate Cairns is ENVIRO.</p>
           <p>How engineers transform lives and shape the world around us.</p>
           <p>Kate is a Chartered Civil Engineer, Chartered Environmentalist and ICE Fellow, and a professional speaker. With over 20 years in construction, including as Environmental Adviser on Heathrow Terminal 5, she works on sustainability, safety and fairness, inclusion and respect (FIR).</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═════════════ AWARDS ═════════════ -->
-    <section class="section bg-white" id="awards" aria-labelledby="awards-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">{t(awards['kicker'])}</p>
-          <h2 id="awards-title">{t(awards['heading'])}</h2>
-        </div>
-        <img class="awards-photo reveal" src="images/web/kate-princess-anne.webp" alt="Kate Cairns in conversation with HRH Princess Anne" width="2000" height="1333" loading="lazy">
-        <div class="awards">
-{aw_html}
         </div>
       </div>
     </section>

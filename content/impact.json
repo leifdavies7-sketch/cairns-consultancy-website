@@ -183,33 +183,15 @@
     "heading": "Awards & honours",
     "items": [
       {
-        "title": "Telegraph / WES — Top 50 Women in Engineering (2018)",
-        "description": "National recognition for exceptional contribution to the engineering profession — Returners & Transferrers category, 2018.",
+        "title": "ICE President’s Gift (2024)",
+        "description": "Awarded at the ICE Robert Stephenson Awards recognising special contribution to the ICE, chairing the FIR Committee, and creating two world-first standards in sustainability and safety.",
         "photo": "",
         "photo_caption": "",
         "links": [
           {
-            "title": "Top 50 Women in Engineering 2018",
-            "source": "Wikipedia",
-            "url": "https://en.wikipedia.org/wiki/Top_50_Influential_Women_in_Engineering#2018_Winners_(Theme:_Returners_and_Transferrers)"
-          },
-          {
-            "title": "Announcing the Top 50 Women in Engineering (WE50) 2018",
-            "source": "P&CT",
-            "url": "https://www.pandct.com/news/announcing-the-top-50-women-in-engineering-we50-2018/"
-          }
-        ]
-      },
-      {
-        "title": "Northern Power Woman — Person with a Purpose (2015)",
-        "description": "Awarded for outstanding impact combining engineering expertise with mission-driven campaigning.",
-        "photo": "",
-        "photo_caption": "",
-        "links": [
-          {
-            "title": "Kate is commended at glitzy ceremony",
-            "source": "Northumberland Gazette",
-            "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851"
+            "title": "ICE Robert Stephenson Award winners 2024",
+            "source": "Institution of Civil Engineers",
+            "url": "https://www.ice.org.uk/news-views-insights/latest-news/ice-robert-stephenson-award-winners-2024"
           }
         ]
       },
@@ -232,15 +214,20 @@
         ]
       },
       {
-        "title": "ICE President’s Gift (2024)",
-        "description": "Awarded at the ICE Robert Stephenson Awards recognising special contribution to the ICE, chairing the FIR Committee, and creating two world-first standards in sustainability and safety.",
+        "title": "Telegraph / WES — Top 50 Women in Engineering (2018)",
+        "description": "National recognition for exceptional contribution to the engineering profession — Returners & Transferrers category, 2018.",
         "photo": "",
         "photo_caption": "",
         "links": [
           {
-            "title": "ICE Robert Stephenson Award winners 2024",
-            "source": "Institution of Civil Engineers",
-            "url": "https://www.ice.org.uk/news-views-insights/latest-news/ice-robert-stephenson-award-winners-2024"
+            "title": "Top 50 Women in Engineering 2018",
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Top_50_Influential_Women_in_Engineering#2018_Winners_(Theme:_Returners_and_Transferrers)"
+          },
+          {
+            "title": "Announcing the Top 50 Women in Engineering (WE50) 2018",
+            "source": "P&CT",
+            "url": "https://www.pandct.com/news/announcing-the-top-50-women-in-engineering-we50-2018/"
           }
         ]
       },
@@ -250,6 +237,19 @@
         "photo": "",
         "photo_caption": "",
         "links": []
+      },
+      {
+        "title": "Northern Power Woman — Person with a Purpose (2015)",
+        "description": "Awarded for outstanding impact combining engineering expertise with mission-driven campaigning.",
+        "photo": "",
+        "photo_caption": "",
+        "links": [
+          {
+            "title": "Kate is commended at glitzy ceremony",
+            "source": "Northumberland Gazette",
+            "url": "https://www.northumberlandgazette.co.uk/news/kate-is-commended-at-glitzy-ceremony-406851"
+          }
+        ]
       }
     ]
   },
