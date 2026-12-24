@@ -1422,8 +1422,17 @@ def media_watch(w):
         cv = video(c["url"])
         if cv:
             cards.append(watch_card(c, cv, f"watch-clip-{i}-title", f"reveal d{min(i + 1, 4)}", "video"))
-    if not cards:
+    # TV clips that are not YouTube or Vimeo (e.g. a file link) are listed as plain links under the cards
+    others = [c for c in w["clips"] if not video(c["url"]) and web(c["url"])]
+    if not cards and not others:
         return ""
+    links = ""
+    if others:
+        rows = "\n".join(f"""            <li><a class="link-arrow link-arrow--out" href="{attr(web(c['url']))}" target="_blank" rel="noopener">{t(c['title'])} {ARROW_UR}{NEWTAB}</a></li>""" for c in others)
+        links = f"""
+        <ul class="video-links reveal">
+{rows}
+        </ul>"""
     body = "\n".join(cards)
     return f"""
     <!-- ═════════════ WATCH: THE FILM AND TV CLIPS ═════════════ -->
@@ -1435,7 +1444,7 @@ def media_watch(w):
         </div>
         <div class="watch-cards watch-cards--media">
 {body}
-        </div>
+        </div>{links}
       </div>
     </section>
 """
