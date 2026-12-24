@@ -1234,6 +1234,15 @@ def impact_page():
               </figure>"""
         quote_html = (f"""
               <blockquote class="watch-quote"><p>{t(a['quote'])}</p></blockquote>""" if plain(a.get("quote", "")) else "")
+        if plain(a["photo"]) == "superhero-panel":
+            # the panel's award: the description reads first, then the panel
+            return f"""          <div class="award reveal d{i % 2 + 1}">
+            {AWARD}
+            <div>
+              <h3>{t(a['title'])}</h3>
+              {opt('p', a['description'])}{figure}{quote_html}{press_links(a)}
+            </div>
+          </div>"""
         return f"""          <div class="award reveal d{i % 2 + 1}">
             {AWARD}
             <div>
