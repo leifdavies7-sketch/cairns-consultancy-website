@@ -1295,7 +1295,7 @@ def impact_page():
     <section class="section bg-white" aria-labelledby="poster-title">
       <div class="container feature">
         <div class="feature-media reveal">
-          <img src="images/web/kate-invisible-superhero-enviro.webp" alt="Illustrated poster: Kate Cairns as ENVIRO in the Invisible Superheroes series, standing in a city street in a blue suit with the ICE badge, under the line 'How engineers transform lives and shape the world around us'" width="986" height="1450" loading="lazy" style="aspect-ratio: 986 / 1450; object-fit: contain">
+          <img src="images/web/kate-superhero-panel-full.webp" alt="Kate Cairns as ENVIRO: the full Invisible Superheroes panel, with the ICE 200 badge, showing Kate in a blue suit standing in a city street" width="1000" height="2666" loading="lazy" style="aspect-ratio: 1000 / 2666; object-fit: contain">
         </div>
         <div class="feature-text reveal d1">
           <h2 class="kicker" id="poster-title">Invisible Superheroes</h2>
