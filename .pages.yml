@@ -1158,10 +1158,13 @@ content:
               - name: note
                 label: Smaller text under the title (optional)
                 type: string
+              - name: image
+                label: Screenshot to show on the page (optional)
+                description: A picture under the title, for example a page of a newspaper. Use a path such as images/docs/file.webp. Leave the web address empty when you use this.
+                type: string
               - name: url
                 label: Web address
                 component: web_address
-                required: true
       - name: cta
         component: bottom_box
       - name: seo

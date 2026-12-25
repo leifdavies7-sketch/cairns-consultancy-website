@@ -1408,13 +1408,18 @@ def media_rows(items, with_strand=False):
     rows = []
     for m in items:
         url = web(m["url"])
-        if not url:
+        shot = plain(m.get("image", ""))
+        if not url and not shot:
             continue
         note = f"<small>{t(m['note'])}</small>" if plain(m["note"]) else ""
         strand = plain(m["strand"]).lower() if with_strand else ""
         icon = (f'<span class="strand-icon" title="{attr(STRAND_NAMES[strand])}">{STRAND_ICONS[strand]}'
                 f'<span class="visually-hidden">{t(STRAND_NAMES[strand])}, </span></span>') if strand in STRAND_NAMES else ""
         li = f' data-strand="{strand}"' if strand in STRAND_NAMES else ""
+        if not url:
+            # no link: the title and a picture of the page, shown in place
+            rows.append(f"""            <li{li} class="press-shot-row"><div class="press-item"><span class="press-meta">{icon}<span class="press-source">{t(m['source'])}</span></span><span class="press-title">{t(m['title'])}{note}</span></div><figure class="press-shot"><img src="{attr(shot)}" alt="{attr('Page from ' + plain(m['source']) + ': ' + plain(m['title']))}" loading="lazy" width="1188" height="2576"></figure></li>""")
+            continue
         rows.append(f"""            <li{li}><a class="press-item" href="{attr(url)}" target="_blank" rel="noopener"><span class="press-meta">{icon}<span class="press-source">{t(m['source'])}</span></span><span class="press-title">{t(m['title'])}{note}</span><span class="media-go">{ARROW_UR}{NEWTAB}</span></a></li>""")
     return "\n".join(rows)
 

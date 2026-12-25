@@ -1044,3 +1044,8 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .strand-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: var(--green-ink); background: var(--green-pale); }
 .strand-icon svg { width: 15px; height: 15px; }
 /* end of Media */
+
+/* A page picture shown in an article row (no link): full width, a thin frame. */
+.press-shot-row { display: block; }
+.press-shot { margin: 0.75rem 0 1.5rem; }
+.press-shot img { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid rgba(0, 0, 0, 0.12); }
