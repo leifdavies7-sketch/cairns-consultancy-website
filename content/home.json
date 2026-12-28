@@ -51,7 +51,7 @@
   "testimonials": {
     "kicker": "What people say",
     "heading": "In their own words",
-    "intro": "From workshop rooms to conference stages — clients, delegates and peers on what it's like to work with Kate.",
+    "intro": "From workshop rooms to conference stages: clients, delegates and peers on what it's like to work with Kate.",
     "items": [
       {
         "quote": "Kate assisted us with our engagement strategy — she met and spoke with several members of our team from business leaders to managers. Her work is truly amazing; she was able to engage our staff and suppliers by identifying the issues and help us focus on the key areas we needed to address.",
@@ -110,11 +110,11 @@
   },
   "cta": {
     "heading": "Ready to work together?",
-    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain, Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
-    "title": "Kate Cairns — Keynote Speaker · Facilitator · Consultant",
+    "title": "Kate Cairns | Keynote Speaker, Facilitator, Consultant",
     "description": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams.",
     "share_description": "Independent advice, bespoke workshops and keynote talks on safety, sustainability and inclusion for engineering, construction and logistics teams."
   }

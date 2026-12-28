@@ -339,7 +339,7 @@ def header(b, current, home):
 
 
 def footer(b, home, float_cta=True):
-    service_links = "\n".join(f'            <li><a href="{b}services#{attr(s["slug"])}">{keep_hyphenated(t(service_label(s, " — ")))}</a></li>' for s in SERVICES)
+    service_links = "\n".join(f'            <li><a href="{b}services#{attr(s["slug"])}">{keep_hyphenated(t(service_label(s, ": ")))}</a></li>' for s in SERVICES)
     cta = f'\n  <aside aria-label="Quick booking"><a class="float-cta" href="{b}contact">Book Kate</a></aside>\n' if float_cta else "\n"
     return f"""
   <!-- ═════════════ FOOTER ═════════════ -->
@@ -378,8 +378,8 @@ def footer(b, home, float_cta=True):
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> Kate Cairns, trading as Cairns Consultancy. All rights reserved. · <a href="{b}privacy">Privacy notice</a></p>
-        <p>Kate Cairns · {t(QUALS)}</p>
+        <p>&copy; <span data-year>2026</span> Kate Cairns, trading as Cairns Consultancy. All rights reserved. <a href="{b}privacy">Privacy notice</a></p>
+        <p>Kate Cairns, {t(QUALS)}</p>
       </div>
     </div>
   </footer>
@@ -597,7 +597,7 @@ def home_page():
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Kate Cairns",
-        "honorificSuffix": QUALS.replace(" · ", " "),
+        "honorificSuffix": QUALS.replace(",", ""),
         "jobTitle": "Keynote Speaker, Facilitator and Consultant",
         "description": share,
         "worksFor": {"@type": "Organization", "name": "Cairns Consultancy", "url": "https://www.cairnsconsultancy.com", "email": EMAIL},
@@ -637,7 +637,7 @@ def home_page():
     rows = "\n".join(f"""            <li class="reveal d{i + 1}">
               <span class="num">{i + 1:02d}</span>
               <h3>{t(step['word'])}{opt('span', step['detail'], ' class="sub"')}</h3>
-              <p>{keep_hyphenated(t(service_label(SERVICES[i], ' · '))) if i < len(SERVICES) else ''}</p>
+              <p>{keep_hyphenated(t(service_label(SERVICES[i], ': '))) if i < len(SERVICES) else ''}</p>
             </li>""" for i, step in enumerate(challenge["steps"]))
 
     items = tm["items"]
@@ -947,7 +947,7 @@ def services_page():
       <div class="container">
         <div class="section-head center reveal">
           <p class="kicker">{t(p['journey']['kicker'])}</p>
-          <h2 id="journey-title" class="one-line">Inspire <span class="arw" aria-hidden="true">→</span> Align <span class="arw" aria-hidden="true">→</span> Embed</h2>
+          <h2 id="journey-title" class="one-line">Inspire, Align, Embed</h2>
         </div>
         <div class="journey">
 
@@ -1150,7 +1150,7 @@ def speaking_page():
     <section class="section bg-white" id="topics" aria-labelledby="topics-title">
       <div class="container split">
         <div class="split-head reveal">
-          <p class="kicker">{t(service_label(inspire, ' · '))}</p>
+          <p class="kicker">{t(service_label(inspire, ': '))}</p>
           <h2 id="topics-title">{t(p['topics']['heading'])}</h2>
           <p>{t(inspire['description'])}</p>
         </div>
@@ -1586,7 +1586,7 @@ def contact_page():
     out = head(b, seo["title"], seo["description"])
     out += header(b, "contact", home)
     note = f'\n          <p class="hero-note reveal d2">{t(p["note"])}</p>' if plain(p["note"]) else ""
-    options = "\n".join(f'                <option data-service="{attr(s["slug"])}">{t(service_label(s, " — "))}</option>' for s in SERVICES)
+    options = "\n".join(f'                <option data-service="{attr(s["slug"])}">{t(service_label(s, ": "))}</option>' for s in SERVICES)
     guidance = plain(form["message_guidance"])
     hint = f'\n              <p class="field-hint" id="f-msg-hint">{t(guidance)}</p>' if guidance else ""
     described = ' aria-describedby="f-msg-hint"' if guidance else ""
@@ -1638,7 +1638,7 @@ def contact_page():
             </div>
             <div class="field field--full">
               <label for="f-msg">Tell me more <span class="optional">(optional)</span></label>{hint}
-              <textarea id="f-msg" name="message"{described} placeholder="Briefly describe what you're working on — project, event date, audience…"></textarea>
+              <textarea id="f-msg" name="message"{described} placeholder="Briefly describe what you're working on (project, event date, audience)"></textarea>
             </div>
             <div class="field--full form-actions">
               <button type="submit" class="btn btn--primary">{t(form['button'])}</button>
@@ -1705,7 +1705,7 @@ def privacy_page():
 # ══════════════════════════════════════════════════════════════════════════════
 def not_found_page():
     b, home = "/", "/"
-    out = head(b, "Page not found · Cairns Consultancy", "Sorry, that page can't be found.",
+    out = head(b, "Page not found | Cairns Consultancy", "Sorry, that page can't be found.",
                extra='  <meta name="robots" content="noindex">\n')
     out += header(b, "404", home)
     out += f"""
@@ -1715,7 +1715,7 @@ def not_found_page():
         <div class="hero-text measure-left">
           <p class="kicker">Page not found</p>
           <h1 id="page-title">Sorry, that page can't be found.</h1>
-          <p class="lede">It may have moved when the site was reorganised. Everything is still here — try one of these:</p>
+          <p class="lede">It may have moved when the site was reorganised. Everything is still here. Try one of these:</p>
           <div class="hero-actions">
             <a class="btn btn--accent" href="/contact">Contact Kate</a>
             <a class="link-arrow" href="/">Go to the home page {ARROW}</a>

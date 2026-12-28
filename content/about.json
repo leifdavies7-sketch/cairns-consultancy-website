@@ -9,7 +9,7 @@
   "story": {
     "kicker": "Background",
     "heading": "Kate's story",
-    "body": "<p>Kate Cairns grew up on the wild Northumberland coastline — a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>\n<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate, a civil engineer with the technical knowledge to understand what had happened and why, refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard.</p>\n<p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change. She also served a three-year term as a Royal Academy of Engineering Visiting Professor at Durham University, bridging industry practice with engineering education.</p>",
+    "body": "<p>Kate Cairns grew up on the wild Northumberland coastline, a childhood steeped in nature that gave her a profound respect for the environment and a determination to protect it. That conviction has driven a 20-year career at the frontline of engineering, safety and social change.</p>\n<p>In 2009, Kate's sister Eilidh was killed by an HGV with a blind spot the driver couldn't see past. Kate, a civil engineer with the technical knowledge to understand what had happened and why, refused to accept it was inevitable.</p>\n<p>She founded the See Me Save Me campaign to change the law. EU regulations on HGV blind-spot technology were overhauled, and London introduced the Direct Vision Standard.</p>\n<p>From changing EU law on HGV blind spots to championing active travel and women in engineering, Kate translates deep technical expertise into practical, lasting change. She also served a three-year term as a Royal Academy of Engineering Visiting Professor at Durham University, bridging industry practice with engineering education.</p>",
     "bridge": "Today, through Cairns Consultancy, Kate works directly with boards, bid teams, and multi-stakeholder supply chains to bridge the gap between policy on paper and operational reality on site.",
     "link": "Read about See Me Save Me",
     "video": {
@@ -43,7 +43,7 @@
     "items": [
       {
         "title": "Concurrent Elected Leadership at ICE (2 Terms)",
-        "note": "Twice-elected national General Member of ICE Council (as an independent sole practitioner), concurrently serving as elected Chair of the Fairness, Inclusion & Respect (FIR) Panel and Nomination Committee member—using all three governance levers to drive constitutional reform.",
+        "note": "Twice-elected national General Member of ICE Council (as an independent sole practitioner), concurrently serving as elected Chair of the Fairness, Inclusion & Respect (FIR) Panel and Nomination Committee member, using all three governance levers to drive constitutional reform.",
         "icon": "people",
         "inline_text": "Chair of the Fairness, Inclusion & Respect (FIR) Panel",
         "inline_url": "media?strand=inclusivity#articles"
@@ -63,7 +63,7 @@
       },
       {
         "title": "CLOCS",
-        "note": "She instigated and helped lead CLOCS — the UK’s construction logistics and community safety standard — and continues to advise the sector as a CLOCS Ambassador and Delivery Partner.",
+        "note": "She instigated and helped lead CLOCS, the UK’s construction logistics and community safety standard, and continues to advise the sector as a CLOCS Ambassador and Delivery Partner.",
         "link": "https://clocs.org.uk/an-interview-with-kate-cairns/",
         "link_text": "CLOCS interview",
         "icon": "truck"
@@ -103,11 +103,11 @@
   },
   "cta": {
     "heading": "Ready to work together?",
-    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain — Kate responds to every enquiry personally.",
+    "text": "Whether you need a speaker for your next event, a consultant for a major project, or a bespoke workshop for your leadership and supply chain, Kate responds to every enquiry personally.",
     "button": "Get in touch"
   },
   "seo": {
-    "title": "About Kate Cairns · Cairns Consultancy",
+    "title": "About Kate Cairns | Cairns Consultancy",
     "description": "Kate Cairns helps engineering and construction teams tackle risks beyond the site gates. A Chartered Civil Engineer (CEng, FICE) and Environmentalist (CEnv)."
   }
 }

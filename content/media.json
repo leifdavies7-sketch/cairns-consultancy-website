@@ -2,20 +2,20 @@
   "hero": {
     "kicker": "Media",
     "heading": "In the news, in print, on record.",
-    "intro": "Coverage of Kate’s campaigning and expertise — from Parliament and the European Union to the trade press.",
+    "intro": "Coverage of Kate’s campaigning and expertise, from Parliament and the European Union to the trade press.",
     "button": "Media enquiries",
     "link": "Podcasts & webinars"
   },
   "listen": {
     "kicker": "Listen",
-    "title": "BBC Radio 4 – World at One",
+    "title": "BBC Radio 4: World at One",
     "subtitle": "Live interview with Mark Mardell on the government vote on HGV safety (recorded with less than an hour’s notice)"
   },
   "watch": {
     "kicker": "Watch",
     "heading": "Broadcast & video",
     "film": {
-      "title": "Institution of Civil Engineers (ICE) — Presidential Address Film (2023)",
+      "title": "Institution of Civil Engineers (ICE): Presidential Address Film (2023)",
       "url": "https://www.youtube.com/watch?v=nFUr1fIl68w",
       "start": 396,
       "chapters": [
@@ -37,11 +37,11 @@
         "url": "https://vimeo.com/3594614"
       },
       {
-        "title": "ITV News report — November 2017",
+        "title": "ITV News report, November 2017",
         "url": "https://www.dropbox.com/scl/fi/slsvifqbjsy9djox051fr/ITV-NEWS-15Nov17.mp4?rlkey=8bf54220i8g91xlv6e5g2yyzg&dl=0"
       },
       {
-        "title": "ITV News interview — October 2023",
+        "title": "ITV News interview, October 2023",
         "url": "https://www.dropbox.com/scl/fi/8v8ji4q3ikwsdnbpstuzv/ITV-NEWS-5Oct23.mp4?rlkey=5qn7ksw50ynvsmdgr0tru86xs&dl=0"
       }
     ]
@@ -80,7 +80,7 @@
     "items": [
       {
         "title": "Engineers: deterring active travel or designing out road risk?",
-        "source": "ICE — Inside Infrastructure",
+        "source": "ICE Inside Infrastructure",
         "strand": "safety",
         "note": "Kate sets out new ICE guidance on designing out work-related road risk, to support Vision Zero and net zero",
         "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/engineers-deterring-active-travel-or-designing-out-road-risk"
@@ -109,44 +109,44 @@
       },
       {
         "title": "Editorial, part 1 of 2",
-        "source": "ICE Proceedings — Engineering Sustainability",
+        "source": "ICE Proceedings: Engineering Sustainability",
         "strand": "sustainability",
         "note": "Kate was the editor for both parts, on sustainability and active travel: she wrote the editorials and reviewed and signed off the papers",
         "url": "https://www.emerald.com/jensu/article/169/2/47/429257/Editorial"
       },
       {
         "title": "Editorial, part 2 of 2",
-        "source": "ICE Proceedings — Engineering Sustainability",
+        "source": "ICE Proceedings: Engineering Sustainability",
         "strand": "sustainability",
         "url": "https://www.emerald.com/jensu/article/169/3/85/426004/Editorial"
       },
       {
         "title": "Civil engineers urged to facilitate active travel",
-        "source": "ICE Proceedings — Civil Engineering",
+        "source": "ICE Proceedings: Civil Engineering",
         "strand": "sustainability",
         "url": "https://www.emerald.com/jcien/article-abstract/169/4/149/393779/Civil-engineers-urged-to-facilitate-active-travel"
       },
       {
-        "title": "Briefing: Active travel — a review of ICE",
-        "source": "ICE Proceedings — Transport",
+        "title": "Briefing: Active travel, a review of ICE",
+        "source": "ICE Proceedings: Transport",
         "strand": "sustainability",
         "url": "https://www.emerald.com/jtran/article-abstract/170/1/3/441849/Briefing-Active-travel-a-review-of-ICE"
       },
       {
         "title": "Psychological factors to motivate sustainable behaviour",
-        "source": "ICE Proceedings — Urban Design and Planning",
+        "source": "ICE Proceedings: Urban Design and Planning",
         "strand": "sustainability",
         "url": "https://www.emerald.com/jurdp/article-abstract/167/4/165/412499/Psychological-factors-to-motivate-sustainable"
       },
       {
         "title": "Why we need to talk about race",
-        "source": "ICE — Inside Infrastructure",
+        "source": "ICE Inside Infrastructure",
         "strand": "inclusivity",
         "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/why-we-need-to-talk-about-race"
       },
       {
         "title": "The sector needs to work together to address sexual harassment",
-        "source": "ICE — Inside Infrastructure",
+        "source": "ICE Inside Infrastructure",
         "strand": "inclusivity",
         "url": "https://www.ice.org.uk/news-views-insights/inside-infrastructure/sector-needs-to-work-together-to-address-sexual-harassment"
       },
@@ -170,7 +170,7 @@
     "button": "Contact Kate"
   },
   "seo": {
-    "title": "Media & Publications · Kate Cairns",
+    "title": "Media & Publications | Kate Cairns",
     "description": "Press coverage, publications, awards and interviews: Kate Cairns on lorry safety, EU law, active travel, sustainability and inclusion in engineering."
   }
 }

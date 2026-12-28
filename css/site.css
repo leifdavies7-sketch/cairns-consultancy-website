@@ -489,15 +489,6 @@ html.menu-open { overflow: hidden; }
   padding: 2.25rem 1.9rem 2.25rem;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
-.journey-card:not(:last-child)::after {
-  content: "\2192"; position: absolute; z-index: 2;
-  top: 2.6rem; right: calc(-1rem - 17px);
-  width: 34px; height: 34px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--green-light); color: var(--night);
-  font-size: 1.05rem; font-weight: 700; line-height: 1;
-  box-shadow: 0 0 0 6px var(--dark);
-}
 .journey-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
 .journey-icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(141, 198, 63, 0.12); border: 1px solid rgba(141, 198, 63, 0.38); flex-shrink: 0; }
 .journey-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--green-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -508,7 +499,7 @@ html.menu-open { overflow: hidden; }
 .journey-list-head { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-light); }
 .journey-list { margin-top: 0.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .journey-list li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
-.journey-list li::before { content: "\2014"; color: var(--green-light); font-weight: 700; }
+.journey-list li::before { content: ""; width: 6px; height: 6px; margin-top: 0.55em; background: var(--green-light); }
 .journey-cta { margin-top: 1.9rem; min-width: 0; padding: 0.95rem 1rem; white-space: normal; line-height: 1.2; }   /* the booking box closes the card, the card's full width, so the three match; on one line as tall as every other box */
 .journey-card .proof { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); }
 .journey-card .proof-did { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
@@ -842,8 +833,7 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 .video-info { max-width: 46rem; margin-top: 1.25rem; }
 .video-info-title { font-size: 1.2rem; line-height: 1.4; color: var(--charcoal); }
 .video-info-takeaway { margin-top: 0.4rem; }
-.video-time { font-size: 0.85em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.video-time::before { content: "· "; }
+.video-time { margin-left: 0.5em; font-size: 0.85em; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- Contact: guidance above the message, and the sending status ---------- */
 .field-hint { font-size: 0.92rem; line-height: 1.5; color: var(--charcoal); }

@@ -2,7 +2,7 @@
   "hero": {
     "kicker": "Keynote speaker",
     "heading": "Kate in action.",
-    "intro": "From global engineering congresses to national conferences — authority, passion and precision on every stage.",
+    "intro": "From global engineering congresses to national conferences: authority, passion and precision on every stage.",
     "button": "Book Kate to Speak",
     "link": "Signature topics"
   },
@@ -22,7 +22,7 @@
     "intro": "Clips from Kate’s keynotes and talks.",
     "items": [
       {
-        "title": "European Parliament, Strasbourg — Campaigning to Eliminate HGV Blind Spots",
+        "title": "European Parliament, Strasbourg: Campaigning to Eliminate HGV Blind Spots",
         "url": "https://www.youtube.com/watch?v=DFrzMlqPDSw"
       },
       {
@@ -37,12 +37,12 @@
     "intro": "Kate in conversation on safety, sustainability and inclusion.",
     "items": [
       {
-        "title": "Still Our Responsibility — Embedding CLOCS (2026)",
+        "title": "Still Our Responsibility: Embedding CLOCS (2026)",
         "tag": "Major Projects Association (MPA)",
         "url": "https://majorprojects.org/resources/still-our-responsibility-embedding-clocs-and-safer-logistics-into-major-projects/"
       },
       {
-        "title": "Interview with Kate Cairns — road safety campaigner",
+        "title": "Interview with Kate Cairns, road safety campaigner",
         "tag": "ITT",
         "url": "https://podcasts.apple.com/gb/podcast/episode-3-an-interview-with-kate-cairns-road/id1422738957?i=1000422420465"
       },
@@ -52,7 +52,7 @@
         "url": "https://www.agabajer.com/culture-lab-podcast/we-need-actions-not-just-words-with-kate-cairns/"
       },
       {
-        "title": "Women in Construction — who benefits?",
+        "title": "Women in Construction: who benefits?",
         "tag": "ATT",
         "url": "https://activetrainingteam.co.uk/insights/episode-5-women-in-construction/"
       },
@@ -65,9 +65,9 @@
     ]
   },
   "photos": {
-    "expo": "Safety & Health Expo — Keynote",
-    "congress": "Global Engineering Congress — Keynote",
-    "radio": "LBC 97.3FM — Live Interview"
+    "expo": "Safety & Health Expo keynote",
+    "congress": "Global Engineering Congress keynote",
+    "radio": "LBC 97.3FM live interview"
   },
   "cta": {
     "heading": "Book Kate to speak.",
@@ -75,7 +75,7 @@
     "button": "Check availability"
   },
   "seo": {
-    "title": "Keynote Speaking, Podcasts & Webinars · Kate Cairns",
+    "title": "Keynote Speaking, Podcasts & Webinars | Kate Cairns",
     "description": "Book Kate Cairns as a keynote speaker: high-impact, evidence-led, deeply human keynotes for conferences, leadership days and safety stand-downs."
   }
 }
