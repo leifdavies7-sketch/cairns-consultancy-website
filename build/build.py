@@ -627,7 +627,7 @@ def home_page():
           </figcaption>"""
 
     offers = "\n".join(f"""          <article class="offer reveal d{i + 1}">
-            <div class="offer-top"><span class="tag">{t(s['step'])}</span><span class="offer-icon">{SERVICE_ICONS.get(plain(s['slug']), MIC)}</span></div>
+            <div class="offer-top"><span class="tag">{t(s['step'])}</span></div>
             <h3>{t(s['title'])}</h3>
             <p class="meta">{keep_hyphenated(t(s['service']))}</p>
             <p class="desc">{keep_hyphenated(t(s['description']))}</p>
@@ -929,7 +929,6 @@ def services_page():
         slug_ = attr(s["slug"])
         cards.append(f"""          <article class="journey-card reveal d{i + 1}" id="{slug_}" aria-labelledby="{slug_}-title">
             <div class="journey-top">
-              <span class="journey-icon">{SERVICE_ICONS.get(plain(s['slug']), MIC)}</span>
               <span class="journey-step">{t(s['step'])}</span>
             </div>
             <h3 class="journey-title" id="{slug_}-title">{t(s['title'])}</h3>
