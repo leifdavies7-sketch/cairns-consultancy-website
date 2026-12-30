@@ -626,18 +626,15 @@ def home_page():
             {opt('span', quote['name'], ' class="hero-quote-by"')}{role}
           </figcaption>"""
 
+    # Each card opens with its aim ("Awareness of our blind spots") from the Home page's three aims.
+    aims = [" ".join(x for x in (t(a["word"]), t(a["detail"])) if x) for a in challenge["steps"]]
     offers = "\n".join(f"""          <article class="offer reveal d{i + 1}">
             <div class="offer-top"><span class="tag">{t(s['step'])}</span><h3>{t(s['title'])}</h3></div>
+            {f'<p class="aim">{aims[i]}</p>' if i < len(aims) and aims[i] else ''}
             <p class="meta">{keep_hyphenated(t(s['service']))}</p>
             <p class="desc">{keep_hyphenated(t(s['description']))}</p>
             <div class="offer-foot"><a class="btn btn--accent" href="contact?service={attr(s['slug'])}">{t(service_cta(s))}</a></div>
           </article>""" for i, s in enumerate(SERVICES))
-
-    rows = "\n".join(f"""            <li class="reveal d{i + 1}">
-              <span class="num">{i + 1:02d}</span>
-              <h3>{t(step['word'])}{opt('span', step['detail'], ' class="sub"')}</h3>
-              <p>{keep_hyphenated(t(service_label(SERVICES[i], ': '))) if i < len(SERVICES) else ''}</p>
-            </li>""" for i, step in enumerate(challenge["steps"]))
 
     items = tm["items"]
     slides = "\n\n".join(slide(i, item, len(items)) for i, item in enumerate(items))
@@ -674,9 +671,6 @@ def home_page():
           <p class="kicker reveal">{t(challenge['kicker'])}</p>
           <h2 id="gap-title" class="reveal">{t(challenge['heading'])}</h2>
           <p class="lede intro reveal">{t(challenge['intro'])}</p>
-          <ol class="rows rows--map">
-{rows}
-          </ol>
         </div>
       </div>
     </section>

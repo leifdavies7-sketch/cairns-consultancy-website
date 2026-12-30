@@ -152,19 +152,19 @@ content:
             type: text
             required: true
           - name: steps
-            label: The three steps
-            description: The service shown beside each step comes from the Services page.
+            label: The three aims
+            description: Shown at the top of the Inspire, Align and Embed cards, in that order.
             type: object
             list:
               min: 3
               max: 3
             fields:
               - name: word
-                label: Step
+                label: Aim, for example Awareness
                 type: string
                 required: true
               - name: detail
-                label: Words under the step
+                label: Words after it
                 type: string
       - name: framework
         label: How we work together
