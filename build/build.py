@@ -1534,7 +1534,7 @@ def media_page():
           {opt('p', articles['intro'])}
         </div>
         <div class="reveal d1">
-          <div class="strand-filter" role="group" aria-label="Filter articles by strand" hidden>
+          <div class="strand-filter" role="group" aria-label="Filter articles by pillar" hidden>
             <button type="button" data-strand-filter="all" aria-pressed="true">All</button>
 {strand_buttons}
           </div>

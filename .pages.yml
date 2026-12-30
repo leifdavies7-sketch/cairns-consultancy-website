@@ -487,7 +487,7 @@ content:
             required: true
       - name: engage
         label: How clients engage Kate (white band under the three cards)
-        description: Its own white band, straight after the Inspire → Align → Embed cards. Delete all the stages to hide it.
+        description: Its own white band, straight after the Inspire → Align → Embed cards. Delete all the tiers to hide it.
         type: object
         fields:
           - name: heading
@@ -497,7 +497,7 @@ content:
             label: Text under the heading
             type: text
           - name: stages
-            label: The stages
+            label: The tiers
             description: One column each, left to right. Three at most.
             type: object
             list:
@@ -507,7 +507,7 @@ content:
                 summary: '{label}'
             fields:
               - name: label
-                label: Small label, for example Stage 1 · Inspire
+                label: "Small label, for example Tier 1: Inspire"
                 type: string
               - name: format
                 label: Format, for example Online Leadership & Team Keynote
@@ -516,7 +516,7 @@ content:
                 label: Length, for example 60–75 mins
                 type: string
               - name: text
-                label: What happens in this stage
+                label: What happens in this tier
                 type: text
       - name: services
         label: The three services (Inspire, Align, Embed)
@@ -1114,7 +1114,7 @@ content:
             required: true
       - name: articles
         label: Written work (articles and papers)
-        description: The list with the strand buttons above it.
+        description: The list with the pillar buttons above it.
         type: object
         fields:
           - name: kicker
@@ -1146,8 +1146,8 @@ content:
                 type: string
                 required: true
               - name: strand
-                label: Strand
-                description: Which strand the article belongs to. It shows as a small icon before where it was published, a leaf for Sustainability, a hard hat for Safety or a handshake for Inclusivity. The buttons above the list show each icon with its name, and show only the articles of the strand chosen.
+                label: Pillar
+                description: Which pillar the article belongs to. It shows as a small icon before where it was published, a leaf for Sustainability, a hard hat for Safety or a handshake for Inclusivity. The buttons above the list show each icon with its name, and show only the articles of the strand chosen.
                 type: select
                 required: true
                 options:
