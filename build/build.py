@@ -929,8 +929,8 @@ def services_page():
         cards.append(f"""          <article class="journey-card reveal d{i + 1}" id="{slug_}" aria-labelledby="{slug_}-title">
             <div class="journey-top">
               <span class="journey-step">{t(s['step'])}</span>
+              <h3 class="journey-title" id="{slug_}-title">{t(s['title'])}</h3>
             </div>
-            <h3 class="journey-title" id="{slug_}-title">{t(s['title'])}</h3>
             <p class="journey-service">{keep_hyphenated(t(s['service']))}</p>
             <p class="journey-desc">{keep_hyphenated(t(s['description']))}</p>
             <p class="journey-list-head">{t(s['list_heading'])}</p>
