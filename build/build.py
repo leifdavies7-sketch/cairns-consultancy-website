@@ -1519,29 +1519,17 @@ def media_page():
     </section>
 """
     out += media_watch(p["watch"])
-    # "On this page" sits under the As Featured In list and leads to the sections below it
-    jump = [("outcomes", outcomes["heading"]), ("articles", articles["heading"])]
-    jump = "\n".join(f'            <li><a href="#{i}">{t(h)}</a></li>' for i, h in jump)
-    out += f"""
-    <!-- ═════════════ JUMP LINKS ═════════════ -->
-    <nav class="jump" aria-label="On this page">
-      <div class="container">
-        <ul>
-{jump}
-        </ul>
-      </div>
-    </nav>
-
-"""
     strand_buttons = "\n".join(f'            <button type="button" data-strand-filter="{k}" aria-pressed="false">{STRAND_ICONS[k]}{v}</button>'
                                for k, v in STRAND_NAMES.items())
     if article_rows:
         out += f"""
     <!-- ═════════════ ARTICLES, WITH THE STRAND FILTER ═════════════ -->
     <section class="section bg-paper" id="articles" aria-labelledby="articles-title">
+      <div class="container">
+        {opt('p', articles.get('kicker', ''), ' class="kicker print-kicker reveal"')}
+      </div>
       <div class="container split">
         <div class="split-head reveal">
-          {opt('p', articles.get('kicker', ''), ' class="kicker"')}
           <h2 id="articles-title">{t(articles['heading'])}</h2>
           {opt('p', articles['intro'])}
         </div>

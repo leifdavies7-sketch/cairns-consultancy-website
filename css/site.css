@@ -815,11 +815,6 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 /* ---------- Impact: the line under a figure (when it was announced, or who announced it) ---------- */
 .stat-detail { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
 
-/* ---------- Media: jump links ---------- */
-.jump { background: var(--paper); border-bottom: 1px solid var(--line); }
-.jump ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; padding-block: 0.9rem; }
-.jump a { display: inline-block; padding-block: 0.3rem; border-bottom: 2px solid transparent; font-size: 0.95rem; font-weight: 600; color: var(--charcoal); transition: color 0.2s, border-color 0.2s; }
-.jump a:hover { color: var(--green-ink); border-bottom-color: var(--green); }
 
 .media-photo { margin-top: 2rem; max-width: 26rem; }
 .media-photo img { display: block; width: 100%; height: auto; }
@@ -882,6 +877,7 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
    Without JavaScript the browser's own player shows in place of the bar. */
 .listen { text-align: center; }
 .listen-kicker { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+.print-kicker { margin-bottom: clamp(1.5rem, 3vw, 2rem); text-align: center; }
 .listen-card { max-width: 25rem; margin-inline: auto; text-align: left; background: var(--white); box-shadow: 0 20px 44px -26px rgba(38, 46, 51, 0.4); }
 .listen-photo { overflow: hidden; }
 .listen-photo img { width: 100%; height: auto; }
@@ -994,7 +990,6 @@ a.qual-body:hover .qual-out svg { transform: translate(3px, -3px); }
 /* (rules for Media go here) */
 .press-meta { grid-area: source; display: flex; align-items: center; gap: 0.7rem; }
 .press-list li[hidden] { display: none; }
-.jump { background: var(--white); border-bottom: 0; }   /* the bar is not a section; the outcomes box below it is white too, so it keeps the bar's line off */
 
 /* Watch: the film (with chapters) and the TV clips */
 .watch-cards--media { align-items: flex-start; }
