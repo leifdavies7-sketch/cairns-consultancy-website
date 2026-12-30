@@ -364,14 +364,14 @@ html.menu-open { overflow: hidden; }
 /* ---------- Three offerings (home) ---------- */
 .offerings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
 .offer { display: flex; flex-direction: column; border-top: 1px solid rgba(141, 198, 63, 0.6); padding-top: 1.9rem; }
-.offer-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.offer-top { display: flex; align-items: center; gap: 0.9rem; }   /* the number sits beside its title */
 .offer-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--green-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tag {
   display: inline-block; padding: 0.4rem 0.85rem; border-radius: 100px;
   background: rgba(141, 198, 63, 0.16); color: var(--green-light);
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.2;
 }
-.offer h3 { margin-top: 1.5rem; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); letter-spacing: 0.07em; text-transform: uppercase; color: var(--white); }
+.offer h3 { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); letter-spacing: 0.07em; text-transform: uppercase; color: var(--white); }
 .offer .meta { margin-top: 0.4rem; font-weight: 600; color: var(--green-light); }
 .offer .desc { margin-top: 1.1rem; margin-bottom: 1.75rem; color: rgba(255, 255, 255, 0.8); }
 .offer-foot { margin-top: auto; padding-top: 1.4rem; border-top: 1px solid var(--line-dark); display: flex; }   /* pinned to the bottom, so the rule and button line up across cards whatever the description's length */

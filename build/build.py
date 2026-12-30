@@ -627,8 +627,7 @@ def home_page():
           </figcaption>"""
 
     offers = "\n".join(f"""          <article class="offer reveal d{i + 1}">
-            <div class="offer-top"><span class="tag">{t(s['step'])}</span></div>
-            <h3>{t(s['title'])}</h3>
+            <div class="offer-top"><span class="tag">{t(s['step'])}</span><h3>{t(s['title'])}</h3></div>
             <p class="meta">{keep_hyphenated(t(s['service']))}</p>
             <p class="desc">{keep_hyphenated(t(s['description']))}</p>
             <div class="offer-foot"><a class="btn btn--accent" href="contact?service={attr(s['slug'])}">{t(service_cta(s))}</a></div>
